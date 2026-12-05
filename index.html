@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>English Stars Adventure ✨ | منصة نجوم الإنجليزية</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         body {
@@ -59,7 +60,7 @@
                 English Stars Adventure
             </h1>
             <p class="text-xs sm:text-sm text-slate-600 font-bold mb-4">
-                أهلاً بكِ يا نجمة! أدخلي بياناتكِ للانطلاق إلى جزر المغامرة 🏝️✨
+                أهلاً بكِ يا نجمة! أدخلي بريدكِ الإلكتروني أو اسم المستخدم وكلمة المرور 🏝️✨
             </p>
 
             <!-- معاينة الأفاتار في شاشة الدخول -->
@@ -67,15 +68,15 @@
 
             <form id="login-form" class="space-y-3 text-right">
                 <div>
-                    <label class="block text-xs font-black text-purple-900 mb-1 mr-1">اسم المستخدم (Username):</label>
-                    <input id="login-username" type="text" required placeholder="أدخلي اسم المستخدم..." class="w-full p-3 rounded-2xl border-2 border-slate-900 bg-sky-50 font-black text-sm focus:outline-none focus:bg-white">
+                    <label class="block text-xs font-black text-purple-900 mb-1 mr-1">البريد الإلكتروني أو اسم المستخدم:</label>
+                    <input id="login-username" type="text" required placeholder="مثال: student@stars.edu أو star01" class="w-full p-3 rounded-2xl border-2 border-slate-900 bg-sky-50 font-black text-sm focus:outline-none focus:bg-white">
                 </div>
                 <div>
                     <label class="block text-xs font-black text-purple-900 mb-1 mr-1">كلمة المرور (Password):</label>
                     <input id="login-password" type="password" required placeholder="أدخلي كلمة المرور..." class="w-full p-3 rounded-2xl border-2 border-slate-900 bg-sky-50 font-black text-sm focus:outline-none focus:bg-white">
                 </div>
                 <p id="login-error" class="hidden text-xs font-black text-rose-600 bg-rose-50 p-2.5 rounded-xl border border-rose-300 text-center"></p>
-                <button type="submit" id="login-submit-btn" class="w-full py-3.5 bg-gradient-to-r from-emerald-400 to-teal-500 text-white font-black text-base game-btn">
+                <button type="submit" id="login-submit-btn" class="w-full py-3.5 bg-gradient-to-r from-emerald-400 to-teal-500 text-white font-black text-base rounded-2xl game-btn">
                     دخول عالم المغامرات 🚀
                 </button>
             </form>
@@ -88,7 +89,7 @@
     </div>
 
     <!-- نافذة الباركود (QR Code Modal) -->
-    <div id="qr-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div id="qr-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-[32px] p-6 max-w-sm w-full game-card text-center border-4 border-slate-900 relative">
             <button type="button" id="close-qr-btn" class="w-9 h-9 rounded-full bg-rose-500 text-white font-black border-2 border-slate-900 absolute top-4 left-4 flex items-center justify-center shadow">✕</button>
             <div class="inline-block bg-amber-300 border-2 border-slate-900 px-3 py-1 rounded-full text-[11px] font-black mb-2">
@@ -110,14 +111,15 @@
         </div>
     </div>
 
-    <!-- نافذة رمز المعلمة السري -->
+    <!-- نافذة تسجيل دخول المعلمة عبر Supabase Auth -->
     <div id="teacher-pin-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-[32px] p-6 max-w-xs w-full game-card text-center border-4 border-slate-900">
+        <div class="bg-white rounded-[32px] p-6 max-w-sm w-full game-card text-center border-4 border-slate-900">
             <div class="text-4xl mb-2">👩‍🏫🔐</div>
-            <h3 class="text-lg font-black text-purple-900 mb-1">بوابة المعلمة</h3>
-            <p class="text-xs font-bold text-slate-500 mb-3">أدخلي الرمز السري للوصول للوحة التحكم</p>
-            <input id="teacher-pin-input" type="password" inputmode="numeric" placeholder="••••" class="w-full p-3 rounded-2xl border-2 border-slate-900 bg-indigo-50 font-black text-center text-lg tracking-widest mb-3 focus:outline-none focus:bg-white">
-            <p id="teacher-pin-error" class="hidden text-xs font-black text-rose-600 mb-2">الرمز السري غير صحيح!</p>
+            <h3 class="text-lg font-black text-purple-900 mb-1">بوابة المعلمة (Supabase)</h3>
+            <p class="text-xs font-bold text-slate-500 mb-3">أدخلي بريد المعلمة وكلمة المرور المسجلة في Supabase Auth</p>
+            <input id="teacher-email-input" type="email" placeholder="teacher@example.com" class="w-full p-3 rounded-2xl border-2 border-slate-900 bg-indigo-50 font-bold text-xs mb-2 focus:outline-none focus:bg-white">
+            <input id="teacher-pin-input" type="password" placeholder="كلمة المرور..." class="w-full p-3 rounded-2xl border-2 border-slate-900 bg-indigo-50 font-black text-center text-sm mb-3 focus:outline-none focus:bg-white">
+            <p id="teacher-pin-error" class="hidden text-xs font-black text-rose-600 mb-2">بيانات دخول المعلمة غير صحيحة!</p>
             <div class="flex gap-2">
                 <button type="button" id="cancel-teacher-pin-btn" class="flex-1 py-2.5 bg-slate-200 font-black text-xs rounded-xl game-btn">إلغاء</button>
                 <button type="button" id="confirm-teacher-pin-btn" class="flex-1 py-2.5 bg-indigo-500 text-white font-black text-xs rounded-xl game-btn">دخول</button>
@@ -191,7 +193,6 @@
                     <div id="days-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
                 </div>
             </section>
-
             <!-- تبويب 2: استوديو الأفاتار -->
             <section id="tab-avatar" class="hidden space-y-5">
                 <div class="bg-white rounded-[32px] p-5 sm:p-6 game-card">
@@ -273,31 +274,13 @@
             <div class="bg-white rounded-[32px] p-5 game-card flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h1 class="text-xl sm:text-2xl font-black text-purple-950">لوحة تحكم المعلمة إبتهال 👩‍🏫✨</h1>
-                    <p class="text-xs sm:text-sm font-bold text-slate-500">متابعة تقدم الطالبات وتوليد حسابات الـ 76 طالبة</p>
+                    <p class="text-xs sm:text-sm font-bold text-slate-500">متابعة تقدم الطالبات عبر Supabase (profiles & student_progress)</p>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                    <button type="button" id="gen-76-btn" class="px-4 py-2.5 bg-amber-300 font-black text-xs sm:text-sm rounded-2xl game-btn">⚡ توليد 76 حساباً</button>
+                    <button type="button" id="refresh-teacher-btn" class="px-4 py-2.5 bg-amber-300 font-black text-xs sm:text-sm rounded-2xl game-btn">🔄 تحديث البيانات</button>
                     <button type="button" id="copy-whatsapp-btn" class="px-4 py-2.5 bg-emerald-400 font-black text-xs sm:text-sm rounded-2xl game-btn">📋 نسخ للواتساب</button>
                     <button type="button" id="print-cards-btn" class="px-4 py-2.5 bg-sky-300 font-black text-xs sm:text-sm rounded-2xl game-btn">🖨️ طباعة البطاقات</button>
                     <button type="button" id="teacher-logout-btn" class="px-4 py-2.5 bg-rose-400 text-white font-black text-xs sm:text-sm rounded-2xl game-btn">خروج</button>
-                </div>
-            </div>
-
-            <!-- إضافة طالبة جديدة -->
-            <div class="bg-white rounded-[32px] p-5 game-card">
-                <h2 class="text-base font-black text-slate-900 mb-3">إضافة حساب طالبة جديدة ➕</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                    <input id="new-student-name" type="text" placeholder="اسم الطالبة (مثال: سارة أحمد)" class="p-3 rounded-xl border-2 border-slate-900 text-xs font-bold">
-                    <input id="new-student-user" type="text" placeholder="اسم المستخدم (مثال: sara5)" class="p-3 rounded-xl border-2 border-slate-900 text-xs font-bold">
-                    <input id="new-student-pass" type="text" placeholder="كلمة المرور (مثال: 1122)" class="p-3 rounded-xl border-2 border-slate-900 text-xs font-bold">
-                    <div class="flex gap-2">
-                        <select id="new-student-class" class="p-3 rounded-xl border-2 border-slate-900 text-xs font-black bg-sky-50">
-                            <option value="5A">5A</option>
-                            <option value="5B">5B</option>
-                            <option value="5C">5C</option>
-                        </select>
-                        <button type="button" id="add-single-student-btn" class="flex-1 bg-purple-600 text-white font-black text-xs rounded-xl game-btn">إضافة</button>
-                    </div>
                 </div>
             </div>
 
@@ -305,16 +288,15 @@
             <div id="printable-cards-area" class="bg-white rounded-[32px] p-5 game-card">
                 <div class="flex items-center justify-between mb-3">
                     <h2 class="text-base font-black text-slate-900">قائمة الطالبات المسجلات (<span id="teacher-total-count">0</span>)</h2>
-                    <span id="cloud-sync-badge" class="text-xs font-black text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full border border-emerald-400">☁️ متصل بالسحابة ومُزامن</span>
+                    <span id="cloud-sync-badge" class="text-xs font-black text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full border border-emerald-400">☁️ متصل بـ Supabase</span>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-right border-collapse text-xs sm:text-sm">
                         <thead>
                             <tr class="bg-purple-100 border-b-2 border-slate-900">
                                 <th class="p-3 font-black">اسم الطالبة</th>
+                                <th class="p-3 font-black">البريد الإلكتروني</th>
                                 <th class="p-3 font-black">الفصل</th>
-                                <th class="p-3 font-black">اسم المستخدم</th>
-                                <th class="p-3 font-black">كلمة المرور</th>
                                 <th class="p-3 font-black">النجوم ⭐</th>
                                 <th class="p-3 font-black">الأيام المنجزة</th>
                             </tr>
@@ -325,76 +307,131 @@
             </div>
         </div>
     </div>
-
-    <!-- ================= 6. البرمجة الكاملة والمنطق ================= -->
+    <!-- ================= 6. البرمجة الكاملة والربط مع Supabase ================= -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        const SUPABASE_URL = 'https://pbubtnmoaulnrgowhkkh.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_n55EDUbAjaDfyBCX48W9Rw_tY5AyEv9';
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
         var allStudentsCache = [];
-        var cloudDb = null;
-        var cloudUser = null;
-        var appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        var authUserId = null;
+        var authUserEmail = '';
 
-        async function initCloudStorage() {
+        function normalizeEmailInput(inputVal) {
+            var clean = (inputVal || '').trim().toLowerCase();
+            if (!clean) return '';
+            if (clean.indexOf('@') === -1) {
+                return clean + '@stars.edu.sa';
+            }
+            return clean;
+        }
+
+        async function loadTasksFromSupabase() {
             try {
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
-                var firebaseConfig = JSON.parse(__firebase_config);
-                var app = initializeApp(firebaseConfig);
-                var auth = getAuth(app);
-                cloudDb = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    var cred = await signInWithCustomToken(auth, __initial_auth_token);
-                    cloudUser = cred.user;
-                } else {
-                    var anonCred = await signInAnonymously(auth);
-                    cloudUser = anonCred.user;
+                const { data, error } = await supabase.from('tasks').select('*');
+                if (!error && Array.isArray(data) && data.length > 0) {
+                    console.log('Loaded tasks from Supabase:', data.length);
                 }
-
-                if (!cloudUser) return;
-                var studentsCol = collection(cloudDb, 'artifacts', appId, 'public', 'data', 'students');
-                onSnapshot(studentsCol, function(snapshot) {
-                    var list = [];
-                    snapshot.forEach(function(docSnap) {
-                        list.push(docSnap.data());
-                    });
-                    allStudentsCache = list;
-
-                    if (currentUser && currentUser.username) {
-                        var updatedMe = allStudentsCache.find(function(s) {
-                            return s.username && s.username.toLowerCase() === currentUser.username.toLowerCase();
-                        });
-                        if (updatedMe && !document.getElementById('student-app').classList.contains('hidden')) {
-                            currentUser = JSON.parse(JSON.stringify(updatedMe));
-                            updateStudentUI();
-                        }
-                    }
-
-                    if (!document.getElementById('teacher-app').classList.contains('hidden')) {
-                        renderTeacherPanel();
-                    }
-                }, function(err) {
-                    console.error('Cloud sync error:', err);
-                });
             } catch (e) {
-                console.error('Cloud init fallback:', e);
+                console.warn('Tasks table fallback to built-in WORLDS_DATA:', e);
             }
         }
 
-        async function saveStudentToCloud(studentObj) {
-            if (!cloudDb || !cloudUser || !studentObj || !studentObj.username) return;
+        async function loadUserCloudData(user) {
+            authUserId = user.id;
+            authUserEmail = user.email || '';
+
+            let profile = null;
             try {
-                var docId = studentObj.username.toLowerCase();
-                var studentRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'students', docId);
-                await setDoc(studentRef, JSON.parse(JSON.stringify(studentObj)));
-            } catch (e) {
-                console.error('Save student error:', e);
+                const { data } = await supabase
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', user.id)
+                    .maybeSingle();
+                profile = data;
+            } catch (e) {}
+
+            let settingsRow = null;
+            try {
+                const { data } = await supabase
+                    .from('student_settings')
+                    .select('*')
+                    .eq('student_id', user.id)
+                    .maybeSingle();
+                settingsRow = data;
+            } catch (e) {}
+
+            let progressRow = null;
+            try {
+                const { data } = await supabase
+                    .from('student_progress')
+                    .select('*')
+                    .eq('student_id', user.id)
+                    .maybeSingle();
+                progressRow = data;
+            } catch (e) {}
+
+            const role = (profile && profile.role) || (user.user_metadata && user.user_metadata.role) || 'student';
+
+            if (role === 'teacher') {
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('student-app').classList.add('hidden');
+                document.getElementById('teacher-app').classList.remove('hidden');
+                await renderTeacherPanel();
+                return;
             }
+
+            currentUser = {
+                id: user.id,
+                email: authUserEmail,
+                name: (profile && (profile.full_name || profile.name)) || authUserEmail.split('@')[0] || 'طالبة',
+                username: authUserEmail.split('@')[0] || '',
+                classRoom: (profile && (profile.class_room || profile.classroom || profile.grade)) || '5A',
+                stars: (progressRow && typeof progressRow.stars === 'number') ? progressRow.stars : 0,
+                gems: (progressRow && typeof progressRow.gems === 'number') ? progressRow.gems : 0,
+                crowns: (progressRow && typeof progressRow.crowns === 'number') ? progressRow.crowns : 0,
+                unlockedItems: (settingsRow && settingsRow.unlocked_items) || { skin: ['fair'], hair: ['buns'], outfit: ['hoodie'], accessory: ['none'] },
+                avatar: (settingsRow && settingsRow.avatar) || { skin: 'fair', hair: 'buns', outfit: 'hoodie', accessory: 'none' },
+                currentWorld: (progressRow && progressRow.current_world) || 'sound_island',
+                unlocked: (progressRow && progressRow.unlocked_days) || { sound_island: 1, word_island: 1, story_city: 1, grammar_cavern: 1, quiz_arena: 1 },
+                completed: (progressRow && progressRow.completed_days) || { sound_island: [], word_island: [], story_city: [], grammar_cavern: [], quiz_arena: [] },
+                reviewBox: (progressRow && progressRow.review_box) || []
+            };
+            ensureUserDefaults();
+            enterStudentMode();
         }
 
-        initCloudStorage();
+        async function saveCurrentStudentCloud() {
+            if (!authUserId) return;
+            ensureUserDefaults();
+
+            try {
+                await supabase.from('student_settings').upsert({
+                    student_id: authUserId,
+                    avatar: currentUser.avatar,
+                    unlocked_items: currentUser.unlockedItems,
+                    updated_at: new Date().toISOString()
+                }, { onConflict: 'student_id' });
+            } catch (e) {
+                console.error('Error saving student_settings:', e);
+            }
+
+            try {
+                await supabase.from('student_progress').upsert({
+                    student_id: authUserId,
+                    stars: currentUser.stars || 0,
+                    gems: currentUser.gems || 0,
+                    crowns: currentUser.crowns || 0,
+                    current_world: currentUser.currentWorld || 'sound_island',
+                    unlocked_days: currentUser.unlocked,
+                    completed_days: currentUser.completed,
+                    review_box: currentUser.reviewBox,
+                    updated_at: new Date().toISOString()
+                }, { onConflict: 'student_id' });
+            } catch (e) {
+                console.error('Error saving student_progress:', e);
+            }
+        }
 
         /* -------- أ. المؤثرات الصوتية والموسيقى (Web Audio API) -------- */
         var soundSystem = {
@@ -426,9 +463,7 @@
                     osc.stop(this.ctx.currentTime + duration);
                 } catch (e) {}
             },
-            playClick: function() {
-                this.playTone(580, 'triangle', 0.09, 0.1);
-            },
+            playClick: function() { this.playTone(580, 'triangle', 0.09, 0.1); },
             playJump: function() {
                 this.playTone(340, 'sine', 0.12, 0.12);
                 var self = this;
@@ -610,218 +645,6 @@
                 { id: 'cat_ears', label: 'طوق أذني القطة 🐱' }
             ]
         };
-
-        /* -------- د. بيانات المستخدم الحالية (صفرية عند البداية) -------- */
-        var currentUser = {
-            name: 'طالبة جديدة',
-            username: '',
-            password: '',
-            classRoom: '5A',
-            stars: 0,
-            gems: 0,
-            crowns: 0,
-            unlockedItems: { skin: ['fair'], hair: ['buns'], outfit: ['hoodie'], accessory: ['none'] },
-            avatar: { skin: 'fair', hair: 'buns', outfit: 'hoodie', accessory: 'none' },
-            currentWorld: 'sound_island',
-            unlocked: { sound_island: 1, word_island: 1, story_city: 1, grammar_cavern: 1, quiz_arena: 1 },
-            completed: { sound_island: [], word_island: [], story_city: [], grammar_cavern: [], quiz_arena: [] },
-            reviewBox: []
-        };
-
-        function saveCurrentStudentCloud() {
-            if (!currentUser || !currentUser.username) return;
-            var u = currentUser.username.toLowerCase();
-            var idx = allStudentsCache.findIndex(function(s) { return s.username && s.username.toLowerCase() === u; });
-            if (idx !== -1) {
-                allStudentsCache[idx] = JSON.parse(JSON.stringify(currentUser));
-            } else {
-                allStudentsCache.push(JSON.parse(JSON.stringify(currentUser)));
-            }
-            saveStudentToCloud(currentUser);
-        }
-
-        function getBuiltInOrCachedStudent(u, p) {
-            var cached = allStudentsCache.find(function(s) {
-                return s.username && s.username.toLowerCase() === u && String(s.password) === String(p);
-            });
-            if (cached) return JSON.parse(JSON.stringify(cached));
-
-            var match = u.match(/^star(\d{2})$/);
-            if (match) {
-                var num = parseInt(match[1], 10);
-                if (num >= 1 && num <= 76) {
-                    var expectedPass = String(1000 + num * 13);
-                    if (p === expectedPass) {
-                        var classes = ['5A', '5B', '5C'];
-                        return {
-                            name: 'طالبة ' + match[1],
-                            username: u,
-                            password: expectedPass,
-                            classRoom: classes[(num - 1) % 3],
-                            stars: 0,
-                            gems: 0,
-                            crowns: 0,
-                            unlockedItems: { skin: ['fair'], hair: ['buns'], outfit: ['hoodie'], accessory: ['none'] },
-                            avatar: { skin: 'fair', hair: 'buns', outfit: 'hoodie', accessory: 'none' },
-                            currentWorld: 'sound_island',
-                            unlocked: { sound_island: 1, word_island: 1, story_city: 1, grammar_cavern: 1, quiz_arena: 1 },
-                            completed: { sound_island: [], word_island: [], story_city: [], grammar_cavern: [], quiz_arena: [] },
-                            reviewBox: []
-                        };
-                    }
-                }
-            }
-            return null;
-        }
-
-        window.doLogin = function(user, pass) {
-            soundSystem.playClick();
-            var u = (user || '').trim().toLowerCase();
-            var p = (pass || '').trim();
-            var err = document.getElementById('login-error');
-            if (err) err.classList.add('hidden');
-
-            if (u === 'teacher') {
-                if (p === '0000') {
-                    document.getElementById('login-screen').classList.add('hidden');
-                    document.getElementById('student-app').classList.add('hidden');
-                    document.getElementById('teacher-app').classList.remove('hidden');
-                    renderTeacherPanel();
-                    return;
-                } else {
-                    if (err) {
-                        err.textContent = 'كلمة مرور المعلمة غير صحيحة!';
-                        err.classList.remove('hidden');
-                    }
-                    return;
-                }
-            }
-
-            var foundStudent = getBuiltInOrCachedStudent(u, p);
-            if (foundStudent) {
-                currentUser = foundStudent;
-                ensureUserDefaults();
-                saveCurrentStudentCloud();
-                enterStudentMode();
-                return;
-            }
-
-            if (err) {
-                err.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة! تأكدي من البيانات المدخلة.';
-                err.classList.remove('hidden');
-            }
-        };
-
-        function ensureUserDefaults() {
-            if (!currentUser.unlockedItems) currentUser.unlockedItems = { skin: ['fair'], hair: ['buns'], outfit: ['hoodie'], accessory: ['none'] };
-            if (!currentUser.avatar) currentUser.avatar = { skin: 'fair', hair: 'buns', outfit: 'hoodie', accessory: 'none' };
-            if (!currentUser.unlocked) currentUser.unlocked = { sound_island: 1, word_island: 1, story_city: 1, grammar_cavern: 1, quiz_arena: 1 };
-            if (!currentUser.completed) currentUser.completed = { sound_island: [], word_island: [], story_city: [], grammar_cavern: [], quiz_arena: [] };
-            if (!currentUser.reviewBox) currentUser.reviewBox = [];
-        }
-
-        function enterStudentMode() {
-            document.getElementById('login-screen').classList.add('hidden');
-            document.getElementById('teacher-app').classList.add('hidden');
-            document.getElementById('student-app').classList.remove('hidden');
-            updateStudentUI();
-        }
-
-        function doLogout() {
-            soundSystem.playClick();
-            document.getElementById('student-app').classList.add('hidden');
-            document.getElementById('teacher-app').classList.add('hidden');
-            document.getElementById('login-screen').classList.remove('hidden');
-            document.getElementById('login-username').value = '';
-            document.getElementById('login-password').value = '';
-        }
-
-        /* -------- هـ. رسم الأفاتار الكرتوني SVG بكل تفاصيله -------- */
-        function renderAvatarSVG(av) {
-            var config = av || currentUser.avatar || { skin: 'fair', hair: 'buns', outfit: 'hoodie', accessory: 'none' };
-            var skinObj = AVATAR_ITEMS.skin.find(function(s) { return s.id === config.skin; }) || AVATAR_ITEMS.skin[0];
-            var hairObj = AVATAR_ITEMS.hair.find(function(h) { return h.id === config.hair; }) || AVATAR_ITEMS.hair[0];
-            var outfitObj = AVATAR_ITEMS.outfit.find(function(o) { return o.id === config.outfit; }) || AVATAR_ITEMS.outfit[0];
-            var acc = config.accessory || 'none';
-
-            var backLayers = '';
-            if (acc === 'wings') {
-                backLayers += '<path d="M40 125 C10 95, 10 155, 48 150 Z" fill="#f9a8d4" stroke="#1e1b4b" stroke-width="4"/><path d="M160 125 C190 95, 190 155, 152 150 Z" fill="#f9a8d4" stroke="#1e1b4b" stroke-width="4"/>';
-            }
-            if (acc === 'cape') {
-                backLayers += '<path d="M52 135 L30 198 L170 198 L148 135 Z" fill="#ef4444" stroke="#1e1b4b" stroke-width="4"/>';
-            }
-            if (hairObj.style === 'long') {
-                backLayers += '<path d="M46 85 Q38 155 50 185 L150 185 Q162 155 154 85 Z" fill="' + hairObj.color + '" stroke="#1e1b4b" stroke-width="4"/>';
-            } else if (hairObj.style === 'bob') {
-                backLayers += '<path d="M44 82 Q38 135 55 148 L145 148 Q162 135 156 82 Z" fill="' + hairObj.color + '" stroke="#1e1b4b" stroke-width="4"/>';
-            } else if (hairObj.style === 'pigtails') {
-                backLayers += '<circle cx="38" cy="112" r="20" fill="' + hairObj.color + '" stroke="#1e1b4b" stroke-width="4"/><circle cx="162" cy="112" r="20" fill="' + hairObj.color + '" stroke="#1e1b4b" stroke-width="4"/>';
-            } else if (hairObj.style === 'ponytail') {
-                backLayers += '<path d="M135 55 Q180 65 170 125 Q155 115 142 85 Z" fill="' + hairObj.color + '" stroke="#1e1b4b" stroke-width="4"/>';
-            } else if (hairObj.style === 'curly') {
-                backLayers += '<circle cx="46" cy="95" r="18" fill="' + hairObj.color + '" stroke="#1e1b4b" stroke-width="4"/><circle cx="154" cy="95" r="18" fill="' + hairObj.color + '" stroke="#1e1b4b" stroke-width="4"/><circle cx="45" cy="122" r="16" fill="' + hairObj.color + '" stroke="#1e1b4b" stroke-width="4"/><circle cx="155" cy="122" r="16" fill="' + hairObj.color + '" stroke="#1e1b4b" stroke-width="4"/>';
-            }
-
-            var topHair = '';
-            if (hairObj.style === 'buns') {
-                topHair += '<circle cx="55" cy="48" r="20" fill="' + hairObj.color + '" stroke="#1e1b4b" stroke-width="4"/><circle cx="145" cy="48" r="20" fill="' + hairObj.color + '" stroke="#1e1b4b" stroke-width="4"/>';
-            }
-            topHair += '<path d="M48 92 C48 42, 152 42, 152 92 C135 74, 115 74, 100 84 C85 74, 65 74, 48 92 Z" fill="' + hairObj.color + '" stroke="#1e1b4b" stroke-width="4"/>';
-
-            var outfitSVG = '<path d="M54 142 C54 128, 146 128, 146 142 L156 198 L44 198 Z" fill="' + outfitObj.top + '" stroke="#1e1b4b" stroke-width="4"/>';
-            if (outfitObj.style === 'overall') {
-                outfitSVG += '<rect x="68" y="146" width="64" height="52" rx="8" fill="' + outfitObj.accent + '" stroke="#1e1b4b" stroke-width="3"/><circle cx="76" cy="154" r="4" fill="#fde047"/><circle cx="124" cy="154" r="4" fill="#fde047"/>';
-            } else if (outfitObj.style === 'dress') {
-                outfitSVG += '<path d="M72 136 L100 156 L128 136" fill="none" stroke="' + outfitObj.accent + '" stroke-width="5"/><circle cx="100" cy="168" r="7" fill="' + outfitObj.accent + '" stroke="#1e1b4b" stroke-width="2"/>';
-            } else if (outfitObj.style === 'uniform') {
-                outfitSVG += '<path d="M78 134 L100 162 L122 134 Z" fill="#ffffff" stroke="#1e1b4b" stroke-width="3"/><path d="M95 146 L105 146 L102 174 L98 174 Z" fill="' + outfitObj.accent + '"/>';
-            } else {
-                outfitSVG += '<path d="M84 140 Q100 155 116 140" fill="none" stroke="' + outfitObj.accent + '" stroke-width="4"/><circle cx="100" cy="166" r="8" fill="' + outfitObj.accent + '"/>';
-            }
-
-            var accSVG = '';
-            if (acc === 'crown') {
-                accSVG = '<path d="M72 46 L78 24 L92 38 L100 20 L108 38 L122 24 L128 46 Z" fill="#facc15" stroke="#1e1b4b" stroke-width="3.5"/>';
-            } else if (acc === 'bow') {
-                accSVG = '<path d="M100 44 L78 30 L78 56 Z M100 44 L122 30 L122 56 Z" fill="#fb7185" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="100" cy="44" r="7" fill="#ffe4e6" stroke="#1e1b4b" stroke-width="3"/>';
-            } else if (acc === 'glasses') {
-                accSVG = '<circle cx="80" cy="96" r="14" fill="rgba(255,255,255,0.35)" stroke="#1e1b4b" stroke-width="3.5"/><circle cx="120" cy="96" r="14" fill="rgba(255,255,255,0.35)" stroke="#1e1b4b" stroke-width="3.5"/><line x1="94" y1="96" x2="106" y2="96" stroke="#1e1b4b" stroke-width="3.5"/>';
-            } else if (acc === 'headphones') {
-                accSVG = '<path d="M44 92 C44 36, 156 36, 156 92" fill="none" stroke="#38bdf8" stroke-width="8"/><rect x="34" y="80" width="14" height="28" rx="7" fill="#f43f5e" stroke="#1e1b4b" stroke-width="3"/><rect x="152" y="80" width="14" height="28" rx="7" fill="#f43f5e" stroke="#1e1b4b" stroke-width="3"/>';
-            } else if (acc === 'flowers') {
-                accSVG = '<circle cx="72" cy="52" r="7" fill="#f472b6" stroke="#1e1b4b" stroke-width="2.5"/><circle cx="100" cy="48" r="8" fill="#fde047" stroke="#1e1b4b" stroke-width="2.5"/><circle cx="128" cy="52" r="7" fill="#60a5fa" stroke="#1e1b4b" stroke-width="2.5"/>';
-            } else if (acc === 'cat_ears') {
-                accSVG = '<path d="M60 54 L68 28 L86 48 Z" fill="#1e1b4b"/><path d="M140 54 L132 28 L114 48 Z" fill="#1e1b4b"/>';
-            } else if (acc === 'wand') {
-                accSVG = '<line x1="162" y1="185" x2="178" y2="125" stroke="#92400e" stroke-width="5"/><polygon points="178,112 182,122 192,122 184,128 187,138 178,132 169,138 172,128 164,122 174,122" fill="#facc15" stroke="#1e1b4b" stroke-width="2"/>';
-            }
-
-            return '<svg viewBox="0 0 200 200" class="w-full h-full">' +
-                backLayers +
-                '<rect x="90" y="122" width="20" height="22" rx="8" fill="' + skinObj.hex + '" stroke="#1e1b4b" stroke-width="4"/>' +
-                outfitSVG +
-                '<circle cx="48" cy="98" r="9" fill="' + skinObj.hex + '" stroke="#1e1b4b" stroke-width="3.5"/>' +
-                '<circle cx="152" cy="98" r="9" fill="' + skinObj.hex + '" stroke="#1e1b4b" stroke-width="3.5"/>' +
-                '<rect x="50" y="48" width="100" height="86" rx="44" fill="' + skinObj.hex + '" stroke="#1e1b4b" stroke-width="4"/>' +
-                topHair +
-                '<circle cx="80" cy="96" r="7" fill="#1e1b4b"/><circle cx="82" cy="93" r="2.5" fill="#ffffff"/>' +
-                '<circle cx="120" cy="96" r="7" fill="#1e1b4b"/><circle cx="122" cy="93" r="2.5" fill="#ffffff"/>' +
-                '<ellipse cx="67" cy="108" rx="8" ry="4.5" fill="' + skinObj.blush + '" opacity="0.65"/>' +
-                '<ellipse cx="133" cy="108" rx="8" ry="4.5" fill="' + skinObj.blush + '" opacity="0.65"/>' +
-                '<path d="M91 112 Q100 121 109 112" fill="none" stroke="#1e1b4b" stroke-width="3.5" stroke-linecap="round"/>' +
-                accSVG +
-            '</svg>';
-        }
-
-        function refreshAllAvatars() {
-            var svg = renderAvatarSVG(currentUser.avatar);
-            ['login-avatar-preview', 'header-avatar', 'map-mini-avatar', 'studio-avatar-stage'].forEach(function(id) {
-                var el = document.getElementById(id);
-                if (el) el.innerHTML = svg;
-            });
-        }
-
         /* -------- و. فتح مكافأة أزياء تلقائية بعد إنجاز أي يوم -------- */
         function unlockNextRewardItem() {
             ensureUserDefaults();
@@ -1003,7 +826,7 @@
             }
         }
 
-        function completeDaySuccess(world, dayObj) {
+        async function completeDaySuccess(world, dayObj) {
             soundSystem.playSuccess();
             document.getElementById('mission-modal').classList.add('hidden');
 
@@ -1024,7 +847,7 @@
                 currentUser.stars = (currentUser.stars || 0) + 2;
             }
 
-            saveCurrentStudentCloud();
+            await saveCurrentStudentCloud();
             updateStudentUI();
 
             showFeedback(
@@ -1035,12 +858,12 @@
             );
         }
 
-        function addToReviewBox(word, hint) {
+        async function addToReviewBox(word, hint) {
             ensureUserDefaults();
             var exists = currentUser.reviewBox.some(function(item) { return item.word === word; });
             if (!exists) {
                 currentUser.reviewBox.push({ word: word, hint: hint });
-                saveCurrentStudentCloud();
+                await saveCurrentStudentCloud();
                 renderReviewBox();
             }
         }
@@ -1073,11 +896,11 @@
                     soundSystem.playClick();
                     speakEnglish(item.word);
                 };
-                row.querySelector('.rev-done-btn').onclick = function() {
+                row.querySelector('.rev-done-btn').onclick = async function() {
                     soundSystem.playSuccess();
                     currentUser.reviewBox.splice(idx, 1);
                     currentUser.stars = (currentUser.stars || 0) + 3;
-                    saveCurrentStudentCloud();
+                    await saveCurrentStudentCloud();
                     updateStudentUI();
                 };
                 list.appendChild(row);
@@ -1137,10 +960,10 @@
                     card.className = 'p-3 rounded-2xl border-2 border-slate-900 text-center transition ' + (isEquipped ? 'bg-amber-300 ring-2 ring-purple-600 font-black' : 'bg-sky-50 hover:bg-sky-100 font-bold');
                     card.innerHTML = '<div class="text-xs text-slate-900">' + item.label + '</div>' +
                         '<div class="text-[10px] mt-1 ' + (isEquipped ? 'text-purple-900' : 'text-emerald-700') + '">' + (isEquipped ? 'مُرتدى حالياً ✨' : 'اضغطي للارتداء') + '</div>';
-                    card.onclick = function() {
+                    card.onclick = async function() {
                         soundSystem.playJump();
                         currentUser.avatar[currentAvatarCategory] = item.id;
-                        saveCurrentStudentCloud();
+                        await saveCurrentStudentCloud();
                         refreshAllAvatars();
                         renderAvatarStudio();
                         jumpAvatar();
@@ -1166,7 +989,7 @@
             stage.classList.add('avatar-jump');
         }
 
-        function randomizeAvatar() {
+        async function randomizeAvatar() {
             ensureUserDefaults();
             ['skin', 'hair', 'outfit', 'accessory'].forEach(function(cat) {
                 var owned = currentUser.unlockedItems[cat] || [];
@@ -1174,7 +997,7 @@
                     currentUser.avatar[cat] = owned[Math.floor(Math.random() * owned.length)];
                 }
             });
-            saveCurrentStudentCloud();
+            await saveCurrentStudentCloud();
             refreshAllAvatars();
             renderAvatarStudio();
             jumpAvatar();
@@ -1207,112 +1030,78 @@
             });
         }
 
-        /* -------- لوحة تحكم المعلمة (76 حساباً) -------- */
-        function renderTeacherPanel() {
+        /* -------- لوحة تحكم المعلمة عبر Supabase -------- */
+        async function renderTeacherPanel() {
             var tbody = document.getElementById('teacher-students-tbody');
+            tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center font-bold text-slate-400">جاري تحميل بيانات الطالبات من Supabase...</td></tr>';
+
+            let profilesList = [];
+            let progressList = [];
+            try {
+                const { data: pData } = await supabase.from('profiles').select('*');
+                if (Array.isArray(pData)) profilesList = pData;
+            } catch (e) {}
+
+            try {
+                const { data: prData } = await supabase.from('student_progress').select('*');
+                if (Array.isArray(prData)) progressList = prData;
+            } catch (e) {}
+
+            var progressMap = {};
+            progressList.forEach(function(pr) {
+                progressMap[pr.student_id] = pr;
+            });
+
+            allStudentsCache = profilesList
+                .filter(function(p) { return (p.role || 'student') !== 'teacher'; })
+                .map(function(p) {
+                    var pr = progressMap[p.id] || {};
+                    var totalDone = 0;
+                    if (pr.completed_days) {
+                        Object.keys(pr.completed_days).forEach(function(k) {
+                            totalDone += (pr.completed_days[k] || []).length;
+                        });
+                    }
+                    return {
+                        id: p.id,
+                        name: p.full_name || p.name || (p.email ? p.email.split('@')[0] : 'طالبة'),
+                        email: p.email || '',
+                        classRoom: p.class_room || p.classroom || p.grade || '5A',
+                        stars: pr.stars || 0,
+                        totalDone: totalDone
+                    };
+                });
+
             document.getElementById('teacher-total-count').textContent = allStudentsCache.length;
             tbody.innerHTML = '';
 
             if (allStudentsCache.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center font-bold text-slate-400">لا توجد حسابات معروضة حالياً. اضغطي على "توليد 76 حساباً" أعلاه لإنشاء حسابات الطالبات فوراً!</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center font-bold text-slate-400">لا توجد حسابات طالبات في جدول profiles بعد.</td></tr>';
                 return;
             }
 
             allStudentsCache.forEach(function(st) {
-                var totalDone = 0;
-                if (st.completed) {
-                    Object.keys(st.completed).forEach(function(k) {
-                        totalDone += (st.completed[k] || []).length;
-                    });
-                }
                 var tr = document.createElement('tr');
                 tr.className = 'hover:bg-sky-50';
                 tr.innerHTML =
                     '<td class="p-3 font-black text-slate-900">' + st.name + '</td>' +
-                    '<td class="p-3 font-bold">' + (st.classRoom || '5A') + '</td>' +
-                    '<td class="p-3 font-black en-font text-purple-800">' + st.username + '</td>' +
-                    '<td class="p-3 font-black en-font text-emerald-700">' + st.password + '</td>' +
-                    '<td class="p-3 font-black">' + (st.stars || 0) + ' ⭐</td>' +
-                    '<td class="p-3 font-bold">' + totalDone + ' / 30</td>';
+                    '<td class="p-3 font-bold en-font text-purple-800">' + st.email + '</td>' +
+                    '<td class="p-3 font-bold">' + st.classRoom + '</td>' +
+                    '<td class="p-3 font-black">' + st.stars + ' ⭐</td>' +
+                    '<td class="p-3 font-bold">' + st.totalDone + ' / 30</td>';
                 tbody.appendChild(tr);
             });
-        }
-
-        async function generate76CloudAccounts() {
-            soundSystem.playClick();
-            var classes = ['5A', '5B', '5C'];
-            var generated = [];
-            for (var i = 1; i <= 76; i++) {
-                var numStr = i < 10 ? '0' + i : '' + i;
-                var uname = 'star' + numStr;
-                var pass = '' + (1000 + i * 13);
-                var cls = classes[(i - 1) % 3];
-                var studentObj = {
-                    name: 'طالبة ' + numStr,
-                    username: uname,
-                    password: pass,
-                    classRoom: cls,
-                    stars: 0,
-                    gems: 0,
-                    crowns: 0,
-                    unlockedItems: { skin: ['fair'], hair: ['buns'], outfit: ['hoodie'], accessory: ['none'] },
-                    avatar: { skin: 'fair', hair: 'buns', outfit: 'hoodie', accessory: 'none' },
-                    currentWorld: 'sound_island',
-                    unlocked: { sound_island: 1, word_island: 1, story_city: 1, grammar_cavern: 1, quiz_arena: 1 },
-                    completed: { sound_island: [], word_island: [], story_city: [], grammar_cavern: [], quiz_arena: [] },
-                    reviewBox: []
-                };
-                generated.push(studentObj);
-                saveStudentToCloud(studentObj);
-            }
-            allStudentsCache = generated;
-            renderTeacherPanel();
-            showFeedback('🎉👩‍🏫', 'تم توليد 76 حساباً وحفظها سحابياً!', 'أصبحت جميع الحسابات صفرية ومتاحة للطالبات من أي جهاز!');
-        }
-
-        async function addSingleStudentCloud() {
-            soundSystem.playClick();
-            var name = document.getElementById('new-student-name').value.trim();
-            var uname = document.getElementById('new-student-user').value.trim().toLowerCase();
-            var pass = document.getElementById('new-student-pass').value.trim();
-            var cls = document.getElementById('new-student-class').value;
-            if (!name || !uname || !pass) {
-                showFeedback('⚠️', 'بيانات ناقصة', 'يرجى كتابة اسم الطالبة واسم المستخدم وكلمة المرور.');
-                return;
-            }
-            var studentObj = {
-                name: name,
-                username: uname,
-                password: pass,
-                classRoom: cls,
-                stars: 0,
-                gems: 0,
-                crowns: 0,
-                unlockedItems: { skin: ['fair'], hair: ['buns'], outfit: ['hoodie'], accessory: ['none'] },
-                avatar: { skin: 'fair', hair: 'buns', outfit: 'hoodie', accessory: 'none' },
-                currentWorld: 'sound_island',
-                unlocked: { sound_island: 1, word_island: 1, story_city: 1, grammar_cavern: 1, quiz_arena: 1 },
-                completed: { sound_island: [], word_island: [], story_city: [], grammar_cavern: [], quiz_arena: [] },
-                reviewBox: []
-            };
-            allStudentsCache.unshift(studentObj);
-            await saveStudentToCloud(studentObj);
-            document.getElementById('new-student-name').value = '';
-            document.getElementById('new-student-user').value = '';
-            document.getElementById('new-student-pass').value = '';
-            renderTeacherPanel();
-            showFeedback('✅', 'تمت إضافة الطالبة وحفظها!', 'تم حفظ حساب (' + name + ') سحابياً ويمكنها الدخول الآن من أي جهاز.');
         }
 
         function copyAccountsForWhatsApp() {
             soundSystem.playClick();
             if (allStudentsCache.length === 0) {
-                showFeedback('ℹ️', 'لا توجد حسابات', 'اضغطي على زر توليد 76 حساباً أولاً.');
+                showFeedback('ℹ️', 'لا توجد بيانات', 'لا توجد حسابات معروضة للنسخ حالياً.');
                 return;
             }
-            var lines = ['🌟 بيانات الدخول لمنصة English Stars Adventure 🌟', ''];
+            var lines = ['🌟 قائمة طالبات منصة English Stars Adventure 🌟', ''];
             allStudentsCache.forEach(function(st) {
-                lines.push('👤 ' + st.name + ' (' + (st.classRoom || '5A') + ') | المستخدم: ' + st.username + ' | الرمز: ' + st.password);
+                lines.push('👤 ' + st.name + ' (' + st.classRoom + ') | ' + st.email + ' | ⭐ ' + st.stars);
             });
             var text = lines.join('\n');
             var ta = document.createElement('textarea');
@@ -1321,7 +1110,7 @@
             ta.select();
             document.execCommand('copy');
             document.body.removeChild(ta);
-            showFeedback('📋✅', 'تم النسخ بنجاح!', 'تم نسخ جميع حسابات الطالبات وكلمات المرور للحافظة، يمكنكِ لصقها في الواتساب مباشرة!');
+            showFeedback('📋✅', 'تم النسخ بنجاح!', 'تم نسخ قائمة الطالبات للحافظة، يمكنكِ لصقها في الواتساب مباشرة!');
         }
 
         /* -------- ي. تهيئة وربط جميع الأزرار عند تحميل الصفحة -------- */
@@ -1341,6 +1130,7 @@
         function initAppBindings() {
             refreshAllAvatars();
             updateQRCodeImage();
+            loadTasksFromSupabase();
 
             var qrInput = document.getElementById('qr-url-input');
             if (qrInput) {
@@ -1388,9 +1178,10 @@
             document.getElementById('quick-teacher-btn').onclick = function() {
                 soundSystem.playClick();
                 document.getElementById('teacher-pin-error').classList.add('hidden');
+                document.getElementById('teacher-email-input').value = '';
                 document.getElementById('teacher-pin-input').value = '';
                 document.getElementById('teacher-pin-modal').classList.remove('hidden');
-                document.getElementById('teacher-pin-input').focus();
+                document.getElementById('teacher-email-input').focus();
             };
 
             document.getElementById('cancel-teacher-pin-btn').onclick = function() {
@@ -1398,15 +1189,20 @@
                 document.getElementById('teacher-pin-modal').classList.add('hidden');
             };
 
-            document.getElementById('confirm-teacher-pin-btn').onclick = function() {
+            document.getElementById('confirm-teacher-pin-btn').onclick = async function() {
                 soundSystem.playClick();
-                var pin = document.getElementById('teacher-pin-input').value.trim();
-                if (pin === '0000') {
-                    document.getElementById('teacher-pin-modal').classList.add('hidden');
-                    doLogin('teacher', '0000');
-                } else {
+                var tEmail = (document.getElementById('teacher-email-input').value || '').trim();
+                var tPass = (document.getElementById('teacher-pin-input').value || '').trim();
+                const { data, error } = await supabase.auth.signInWithPassword({
+                    email: tEmail,
+                    password: tPass
+                });
+                if (error || !data || !data.user) {
                     document.getElementById('teacher-pin-error').classList.remove('hidden');
+                    return;
                 }
+                document.getElementById('teacher-pin-modal').classList.add('hidden');
+                await loadUserCloudData(data.user);
             };
 
             document.getElementById('bgm-toggle-btn').onclick = function() {
@@ -1434,8 +1230,7 @@
                 document.getElementById('feedback-modal').classList.add('hidden');
             };
 
-            document.getElementById('gen-76-btn').onclick = generate76CloudAccounts;
-            document.getElementById('add-single-student-btn').onclick = addSingleStudentCloud;
+            document.getElementById('refresh-teacher-btn').onclick = renderTeacherPanel;
             document.getElementById('copy-whatsapp-btn').onclick = copyAccountsForWhatsApp;
             document.getElementById('print-cards-btn').onclick = function() {
                 soundSystem.playClick();
