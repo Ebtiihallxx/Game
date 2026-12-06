@@ -1087,68 +1087,88 @@ async function saveCurrentStudentCloud() {
         }
 
         /* -------- لوحة تحكم المعلمة عبر Supabase -------- */
-        async function renderTeacherPanel() {
-            var tbody = document.getElementById('teacher-students-tbody');
-            tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center font-bold text-slate-400">جاري تحميل بيانات الطالبات من Supabase...</td></tr>';
+async function renderTeacherPanel() {
+    var tbody = document.getElementById('teacher-students-tbody');
 
-            let profilesList = [];
-            let progressList = [];
-            try {
-                const { data: pData } = await supabase.from('profiles').select('*');
-                if (Array.isArray(pData)) profilesList = pData;
-            } catch (e) {}
+    tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center font-bold text-slate-400">جاري تحميل بيانات الطالبات...</td></tr>';
 
-            try {
-                const { data: prData } = await supabase.from('student_progress').select('*');
-                if (Array.isArray(prData)) progressList = prData;
-            } catch (e) {}
+    try {
+        const { data: profilesList, error: profileError } = await supabase
+            .from('profiles')
+            .select('id, username, display_name, class_name, stars');
 
-            var progressMap = {};
-            progressList.forEach(function(pr) {
-                progressMap[pr.student_id] = pr;
+        if (profileError) throw profileError;
+
+        const { data: settingsList, error: settingsError } = await supabase
+            .from('student_settings')
+            .select('student_id, completed');
+
+        if (settingsError) throw settingsError;
+
+        var settingsMap = {};
+
+        (settingsList || []).forEach(function(row) {
+            settingsMap[row.student_id] = row.completed || {};
+        });
+
+        allStudentsCache = (profilesList || []).map(function(p) {
+            var completed = settingsMap[p.id] || {};
+            var totalDone = 0;
+
+            Object.keys(completed).forEach(function(key) {
+                if (Array.isArray(completed[key])) {
+                    totalDone += completed[key].length;
+                }
             });
 
-            allStudentsCache = profilesList
-                .filter(function(p) { return (p.role || 'student') !== 'teacher'; })
-                .map(function(p) {
-                    var pr = progressMap[p.id] || {};
-                    var totalDone = 0;
-                    if (pr.completed_days) {
-                        Object.keys(pr.completed_days).forEach(function(k) {
-                            totalDone += (pr.completed_days[k] || []).length;
-                        });
-                    }
-                    return {
-                        id: p.id,
-                        name: p.full_name || p.name || (p.email ? p.email.split('@')[0] : 'طالبة'),
-                        email: p.email || '',
-                        classRoom: p.class_room || p.classroom || p.grade || '5A',
-                        stars: pr.stars || 0,
-                        totalDone: totalDone
-                    };
-                });
+            return {
+                id: p.id,
+                name: p.display_name || p.username || 'طالبة',
+                email: p.username || '',
+                classRoom: p.class_name || 'خامس أ',
+                stars: Number(p.stars) || 0,
+                totalDone: totalDone
+            };
+        });
 
-            document.getElementById('teacher-total-count').textContent = allStudentsCache.length;
-            tbody.innerHTML = '';
+        document.getElementById('teacher-total-count').textContent =
+            allStudentsCache.length;
 
-            if (allStudentsCache.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center font-bold text-slate-400">لا توجد حسابات طالبات في جدول profiles بعد.</td></tr>';
-                return;
-            }
+        tbody.innerHTML = '';
 
-            allStudentsCache.forEach(function(st) {
-                var tr = document.createElement('tr');
-                tr.className = 'hover:bg-sky-50';
-                tr.innerHTML =
-                    '<td class="p-3 font-black text-slate-900">' + st.name + '</td>' +
-                    '<td class="p-3 font-bold en-font text-purple-800">' + st.email + '</td>' +
-                    '<td class="p-3 font-bold">' + st.classRoom + '</td>' +
-                    '<td class="p-3 font-black">' + st.stars + ' ⭐</td>' +
-                    '<td class="p-3 font-bold">' + st.totalDone + ' / 30</td>';
-                tbody.appendChild(tr);
-            });
+        if (allStudentsCache.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center font-bold text-slate-400">لا توجد حسابات طالبات حتى الآن.</td></tr>';
+            return;
         }
 
+        allStudentsCache.forEach(function(st) {
+            var tr = document.createElement('tr');
+            tr.className = 'hover:bg-sky-50';
+
+            var values = [
+                st.name,
+                st.email,
+                st.classRoom,
+                st.stars + ' ⭐',
+                st.totalDone + ' / 30'
+            ];
+
+            values.forEach(function(value, index) {
+                var td = document.createElement('td');
+                td.className = 'p-3 font-bold';
+                td.textContent = value;
+                tr.appendChild(td);
+            });
+
+            tbody.appendChild(tr);
+        });
+
+    } catch (error) {
+        console.error('Teacher panel error:', error);
+
+        tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center font-bold text-red-500">تعذر تحميل بيانات الطالبات. تحققي من صلاحيات المعلمة.</td></tr>';
+    }
+}
         function copyAccountsForWhatsApp() {
             soundSystem.playClick();
             if (allStudentsCache.length === 0) {
