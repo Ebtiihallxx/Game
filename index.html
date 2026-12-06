@@ -337,101 +337,157 @@
             }
         }
 
-        async function loadUserCloudData(user) {
-            authUserId = user.id;
-            authUserEmail = user.email || '';
+        
+async function loadUserCloudData(user) {
+    authUserId = user.id;
+    authUserEmail = user.email || '';
 
-            let profile = null;
-            try {
-                const { data } = await supabase
-                    .from('profiles')
-                    .select('*')
-                    .eq('id', user.id)
-                    .maybeSingle();
-                profile = data;
-            } catch (e) {}
+    const { data: profile, error: profileError } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', user.id)
+        .maybeSingle();
 
-            let settingsRow = null;
-            try {
-                const { data } = await supabase
-                    .from('student_settings')
-                    .select('*')
-                    .eq('student_id', user.id)
-                    .maybeSingle();
-                settingsRow = data;
-            } catch (e) {}
+    if (profileError) throw profileError;
 
-            let progressRow = null;
-            try {
-                const { data } = await supabase
-                    .from('student_progress')
-                    .select('*')
-                    .eq('student_id', user.id)
-                    .maybeSingle();
-                progressRow = data;
-            } catch (e) {}
+    const { data: settingsRow, error: settingsError } = await supabase
+        .from('student_settings')
+        .select('*')
+        .eq('student_id', user.id)
+        .maybeSingle();
 
-            const role = (profile && profile.role) || (user.user_metadata && user.user_metadata.role) || 'student';
+    if (settingsError) throw settingsError;
 
-            if (role === 'teacher') {
-                document.getElementById('login-screen').classList.add('hidden');
-                document.getElementById('student-app').classList.add('hidden');
-                document.getElementById('teacher-app').classList.remove('hidden');
-                await renderTeacherPanel();
-                return;
-            }
+    const role = (user.app_metadata && user.app_metadata.role) ||
+        (user.user_metadata && user.user_metadata.role) || 'student';
 
-            currentUser = {
-                id: user.id,
-                email: authUserEmail,
-                name: (profile && (profile.full_name || profile.name)) || authUserEmail.split('@')[0] || 'طالبة',
-                username: authUserEmail.split('@')[0] || '',
-                classRoom: (profile && (profile.class_room || profile.classroom || profile.grade)) || '5A',
-                stars: (progressRow && typeof progressRow.stars === 'number') ? progressRow.stars : 0,
-                gems: (progressRow && typeof progressRow.gems === 'number') ? progressRow.gems : 0,
-                crowns: (progressRow && typeof progressRow.crowns === 'number') ? progressRow.crowns : 0,
-                unlockedItems: (settingsRow && settingsRow.unlocked_items) || { skin: ['fair'], hair: ['buns'], outfit: ['hoodie'], accessory: ['none'] },
-                avatar: (settingsRow && settingsRow.avatar) || { skin: 'fair', hair: 'buns', outfit: 'hoodie', accessory: 'none' },
-                currentWorld: (progressRow && progressRow.current_world) || 'sound_island',
-                unlocked: (progressRow && progressRow.unlocked_days) || { sound_island: 1, word_island: 1, story_city: 1, grammar_cavern: 1, quiz_arena: 1 },
-                completed: (progressRow && progressRow.completed_days) || { sound_island: [], word_island: [], story_city: [], grammar_cavern: [], quiz_arena: [] },
-                reviewBox: (progressRow && progressRow.review_box) || []
-            };
-            ensureUserDefaults();
-            enterStudentMode();
-        }
+    if (role === 'teacher') {
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('student-app').classList.add('hidden');
+        document.getElementById('teacher-app').classList.remove('hidden');
+        await renderTeacherPanel();
+        return;
+    }
 
-        async function saveCurrentStudentCloud() {
-            if (!authUserId) return;
-            ensureUserDefaults();
+    if (!profile) {
+        throw new Error('حساب الطالبة غير مربوط بملفها.');
+    }
 
-            try {
-                await supabase.from('student_settings').upsert({
-                    student_id: authUserId,
-                    avatar: currentUser.avatar,
-                    unlocked_items: currentUser.unlockedItems,
-                    updated_at: new Date().toISOString()
-                }, { onConflict: 'student_id' });
-            } catch (e) {
-                console.error('Error saving student_settings:', e);
-            }
+    currentUser = {
+        id: user.id,
+        email: authUserEmail,
+        name: profile.display_name || profile.username || 'طالبة',
+        username: profile.username || '',
+        classRoom: profile.class_name || 'خامس أ',
+        stars: Number(profile.stars) || 0,
+        gems: Number(profile.gems) || 0,
+        crowns: Number(profile.crowns) || 0,
 
-            try {
-                await supabase.from('student_progress').upsert({
-                    student_id: authUserId,
-                    stars: currentUser.stars || 0,
-                    gems: currentUser.gems || 0,
-                    crowns: currentUser.crowns || 0,
-                    current_world: currentUser.currentWorld || 'sound_island',
-                    unlocked_days: currentUser.unlocked,
-                    completed_days: currentUser.completed,
-                    review_box: currentUser.reviewBox,
-                    updated_at: new Date().toISOString()
-                }, { onConflict: 'student_id' });
-            } catch (e) {
-                console.error('Error saving student_progress:', e);
-            }
-        }
+        avatar: settingsRow?.avatar || {
+            skin: 'fair',
+            hair: 'buns',
+            outfit: 'hoodie',
+            accessory: 'none'
+        },
+
+        unlockedItems: settingsRow?.unlocked_items || {
+            skin: ['fair'],
+            hair: ['buns'],
+            outfit: ['hoodie'],
+            accessory: ['none']
+        },
+
+        currentWorld: settingsRow?.current_world || 'sound_island',
+
+        unlocked: {
+            sound_island: 1,
+            word_island: 1,
+            story_city: 1,
+            grammar_cavern: 1,
+            quiz_arena: 1
+        },
+
+        completed: settingsRow?.completed || {
+            sound_island: [],
+            word_island: [],
+            story_city: [],
+            grammar_cavern: [],
+            quiz_arena: []
+        },
+
+        reviewBox: settingsRow?.review_box || []
+    };
+
+    ensureUserDefaults();
+    enterStudentMode();
+}
+
+async function doLogin(username, password) {
+    const loginError = document.getElementById('login-error');
+    loginError.classList.add('hidden');
+
+    const email = normalizeEmailInput(username);
+
+    if (!email || !password) {
+        loginError.textContent = 'اكتبي اسم المستخدم وكلمة المرور';
+        loginError.classList.remove('hidden');
+        return;
+    }
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (error || !data?.user) {
+        loginError.textContent = 'بيانات الدخول غير صحيحة أو الحساب غير مفعّل';
+        loginError.classList.remove('hidden');
+        return;
+    }
+
+    try {
+        await loadUserCloudData(data.user);
+    } catch (err) {
+        console.error(err);
+        await supabase.auth.signOut();
+        loginError.textContent = err.message || 'تعذر تحميل البيانات';
+        loginError.classList.remove('hidden');
+    }
+}
+
+async function saveCurrentStudentCloud() {
+    if (!authUserId || !currentUser) return;
+
+    ensureUserDefaults();
+
+    const { error: profileError } = await supabase
+        .from('profiles')
+        .update({
+            stars: Number(currentUser.stars) || 0,
+            gems: Number(currentUser.gems) || 0,
+            crowns: Number(currentUser.crowns) || 0
+        })
+        .eq('id', authUserId);
+
+    if (profileError) {
+        console.error('Profile save:', profileError);
+    }
+
+    const { error: settingsError } = await supabase
+        .from('student_settings')
+        .upsert({
+            student_id: authUserId,
+            avatar: currentUser.avatar,
+            current_world: currentUser.currentWorld || 'sound_island',
+            unlocked_items: currentUser.unlockedItems,
+            completed: currentUser.completed,
+            review_box: currentUser.reviewBox
+        }, { onConflict: 'student_id' });
+
+    if (settingsError) {
+        console.error('Settings save:', settingsError);
+    }
+}
 
         /* -------- أ. المؤثرات الصوتية والموسيقى (Web Audio API) -------- */
         var soundSystem = {
