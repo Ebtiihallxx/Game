@@ -1,370 +1,2792 @@
-<!-- ... existing code ... -->
-            <form id="login-form" class="space-y-3 text-right">
-                <div>
-                    <label class="block text-xs font-black text-purple-900 mb-1 mr-1">اسم المستخدم (Username):</label>
-                    <input id="login-username" type="text" required placeholder="أدخلي اسم المستخدم..." class="w-full p-3 rounded-2xl border-2 border-slate-900 bg-sky-50 font-black text-sm focus:outline-none focus:bg-white">
-                </div>
-                <div>
-                    <label class="block text-xs font-black text-purple-900 mb-1 mr-1">كلمة المرور (Password):</label>
-                    <input id="login-password" type="password" required placeholder="أدخلي كلمة المرور..." class="w-full p-3 rounded-2xl border-2 border-slate-900 bg-sky-50 font-black text-sm focus:outline-none focus:bg-white">
-                </div>
-                <p id="login-error" class="hidden text-xs font-black text-rose-600 bg-rose-50 p-2.5 rounded-xl border border-rose-300 text-center"></p>
-                <button type="submit" id="login-submit-btn" class="w-full py-3.5 bg-gradient-to-r from-emerald-400 to-teal-500 text-white font-black text-base game-btn">
-                    دخول عالم المغامرات 🚀
-                </button>
-            </form>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOP STARS 5 - رحلة التميز والفاقد التعليمي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1E293B;
+            --sky: #38BDF8;
+            --meadow: #4ADE80;
+            --sun: #FACC15;
+            --coral: #FB7185;
+            --lavender: #A78BFA;
+            --cream: #FFFBEB;
+        }
 
-            <div class="mt-4 flex gap-2">
-                <button type="button" id="quick-student-btn" class="flex-1 py-2.5 bg-pink-100 border-2 border-slate-900 rounded-xl font-black text-xs game-btn">👧🏽 تجربة طالبة (star01)</button>
-                <button type="button" id="quick-teacher-btn" class="flex-1 py-2.5 bg-indigo-100 border-2 border-slate-900 rounded-xl font-black text-xs game-btn">👩‍🏫 دخول المعلمة (خاص)</button>
+        body {
+            font-family: 'Cairo', sans-serif;
+            color: var(--ink);
+            background-color: #7DD3FC;
+            background-image:
+                radial-gradient(circle at 12% 14%, rgba(255, 255, 255, 0.8) 0 42px, transparent 43px),
+                radial-gradient(circle at 17% 13%, rgba(255, 255, 255, 0.8) 0 54px, transparent 55px),
+                radial-gradient(circle at 23% 14%, rgba(255, 255, 255, 0.8) 0 38px, transparent 39px),
+                radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.74) 0 45px, transparent 46px),
+                radial-gradient(circle at 84% 17%, rgba(255, 255, 255, 0.74) 0 58px, transparent 59px),
+                radial-gradient(circle at 90% 18%, rgba(255, 255, 255, 0.74) 0 36px, transparent 37px),
+                linear-gradient(180deg, #38BDF8 0%, #7DD3FC 48%, #BAE6FD 76%, #86EFAC 76.5%, #4ADE80 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .en-font {
+            font-family: 'Fredoka', sans-serif;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        .game-panel {
+            border: 3.5px solid #1E293B;
+            box-shadow: 0 6px 0 #1E293B;
+            border-radius: 26px;
+        }
+
+        .game-card-sm {
+            border: 3px solid #1E293B;
+            box-shadow: 0 4px 0 #1E293B;
+            border-radius: 20px;
+        }
+
+        .game-btn {
+            border: 3px solid #1E293B;
+            box-shadow: 0 4px 0 #1E293B;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .game-btn:hover:not(:disabled) {
+            filter: brightness(1.04);
+            transform: translateY(-1px);
+            box-shadow: 0 5px 0 #1E293B;
+        }
+
+        .game-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #1E293B;
+        }
+
+        .game-btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        @keyframes floatBob {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes popScale {
+            0% { transform: scale(0.84); opacity: 0; }
+            70% { transform: scale(1.04); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .float-bob {
+            animation: floatBob 3s ease-in-out infinite;
+        }
+
+        .pop-in {
+            animation: popScale 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E0F2FE;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #38BDF8;
+            border: 2px solid #1E293B;
+            border-radius: 999px;
+        }
+
+        @media print {
+            body {
+                background: #FFFFFF !important;
+            }
+            header, footer, .no-print {
+                display: none !important;
+            }
+            #screen-teacher {
+                display: block !important;
+            }
+            .game-panel, .game-card-sm {
+                box-shadow: none !important;
+                border: 1.5px solid #1E293B !important;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between">
+
+    <!-- TOP GAME HUD HEADER -->
+    <header class="sticky top-0 z-40 bg-[#FFFBEB]/95 backdrop-blur border-b-[3.5px] border-[#1E293B] px-3 sm:px-6 py-2.5 shadow-sm">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+            <!-- Brand & School Badge -->
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchScreen('avatar')">
+                <div id="brand-logo-box" class="w-11 h-11 rounded-2xl bg-[#FACC15] border-[3px] border-[#1E293B] flex items-center justify-center shrink-0"></div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="en-font font-bold text-base sm:text-xl text-[#1E293B] tracking-wide">TOP STARS 5</span>
+                        <span class="bg-[#4ADE80] text-[#1E293B] text-[11px] font-black px-2.5 py-0.5 rounded-full border-2 border-[#1E293B]">رواد الإبداع</span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs font-bold text-[#475569]">رحلة التميز والفاقد التعليمي • إشراف أ. ابتهال باوزير</p>
+                </div>
+            </div>
+
+            <!-- Active Student Pill -->
+            <div id="hud-student-pill" class="hidden items-center gap-2.5 bg-[#E0F2FE] border-[2.5px] border-[#1E293B] px-3 py-1 rounded-2xl">
+                <div id="hud-mini-avatar" class="w-9 h-9 rounded-xl bg-white border-2 border-[#1E293B] overflow-hidden shrink-0"></div>
+                <div class="leading-tight">
+                    <div class="flex items-center gap-1.5">
+                        <span id="hud-student-name" class="font-black text-xs sm:text-sm text-[#1E293B]">طالبة</span>
+                        <span id="hud-student-class" class="en-font text-[11px] font-bold bg-[#FACC15] px-1.5 py-0.2 rounded-md border border-[#1E293B]">5A</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-[11px] font-black text-[#0369A1]">
+                        <span class="inline-flex items-center gap-1"><span id="hud-star-icon" class="w-3.5 h-3.5 inline-block"></span><span id="hud-stars-count">0</span></span>
+                        <span class="inline-flex items-center gap-1"><span id="hud-gift-icon" class="w-3.5 h-3.5 inline-block"></span><span id="hud-gifts-count">0</span> هدية</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Navigation Buttons -->
+            <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <button onclick="switchScreen('avatar')" id="nav-btn-avatar" class="game-btn bg-[#38BDF8] text-[#1E293B] font-black text-xs sm:text-sm px-3 py-2 rounded-2xl flex items-center gap-1.5">
+                    <span class="w-5 h-5" id="nav-icon-avatar"></span>
+                    <span class="hidden sm:inline">شخصيتي</span>
+                </button>
+
+                <button onclick="switchScreen('map')" id="nav-btn-map" class="game-btn bg-[#4ADE80] text-[#1E293B] font-black text-xs sm:text-sm px-3 py-2 rounded-2xl flex items-center gap-1.5">
+                    <span class="w-5 h-5" id="nav-icon-map"></span>
+                    <span>خريطة الجزر</span>
+                </button>
+
+                <button onclick="openDictionaryModal()" class="game-btn bg-[#A78BFA] text-[#1E293B] font-black text-xs sm:text-sm px-3 py-2 rounded-2xl flex items-center gap-1.5">
+                    <span class="w-5 h-5" id="nav-icon-dict"></span>
+                    <span class="hidden md:inline">القاموس (31+9)</span>
+                </button>
+
+                <button onclick="openShareModal('student')" id="nav-btn-share" class="game-btn bg-[#A7F3D0] text-[#1E293B] font-black text-xs sm:text-sm px-3 py-2 rounded-2xl flex items-center gap-1.5">
+                    <span class="w-5 h-5" id="nav-icon-share"></span>
+                    <span class="hidden sm:inline">مشاركة البيانات</span>
+                </button>
+
+                <button onclick="openTeacherGate()" id="nav-btn-teacher" class="game-btn bg-[#FACC15] text-[#1E293B] font-black text-xs sm:text-sm px-3 py-2 rounded-2xl flex items-center gap-1.5">
+                    <span class="w-5 h-5" id="nav-icon-teacher"></span>
+                    <span class="hidden md:inline">لوحة المعلمة</span>
+                </button>
+
+                <button onclick="toggleAudioMute()" title="كتم / تشغيل المؤثرات الصوتية" class="game-btn bg-white text-[#1E293B] p-2 rounded-2xl flex items-center justify-center">
+                    <span class="w-5 h-5" id="nav-icon-sound"></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- TOAST NOTIFICATION BANNER -->
+    <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-full max-w-md px-4"></div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-6">
+
+        <!-- ========================================================= -->
+        <!-- SCREEN 1: AVATAR STUDIO & SAVED PROFILES                  -->
+        <!-- ========================================================= -->
+        <section id="screen-avatar" class="space-y-6">
+            <!-- Returning Student Saved Profiles Card -->
+            <div id="saved-profiles-banner" class="hidden game-panel bg-[#FEF9C3] p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <div id="icon-saved-folder" class="w-9 h-9 shrink-0"></div>
+                        <div>
+                            <h2 class="font-black text-sm sm:text-base text-[#1E293B]">ملفات الطالبات المحفوظة على هذا الجهاز</h2>
+                            <p class="text-xs font-bold text-[#475569]">اختاري بطاقتكِ لإكمال رحلتكِ من حيث توقفتِ دون إعادة أي مرحلة</p>
+                        </div>
+                    </div>
+                    <button onclick="prepareNewStudentForm()" class="game-btn bg-[#38BDF8] text-[#1E293B] font-black text-xs px-3.5 py-2 rounded-2xl">
+                        + طالبة جديدة
+                    </button>
+                </div>
+                <div id="saved-profiles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            </div>
+
+            <!-- Main Avatar Studio Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left/Top: Live Character Stage -->
+                <div class="lg:col-span-5 game-panel bg-[#FFFBEB] p-5 sm:p-6 flex flex-col items-center text-center space-y-4">
+                    <div class="w-full flex items-center justify-between">
+                        <span class="bg-[#38BDF8] text-[#1E293B] font-black text-xs px-3 py-1 rounded-full border-2 border-[#1E293B]">استوديو توكا بوكا</span>
+                        <span id="studio-unlocked-badge" class="bg-[#FACC15] text-[#1E293B] font-black text-xs px-3 py-1 rounded-full border-2 border-[#1E293B]">الهدايا المفتوحة: 0</span>
+                    </div>
+
+                    <!-- Live SVG Avatar Canvas -->
+                    <div id="avatar-preview-frame" class="w-60 h-64 sm:w-64 sm:h-72 rounded-[30px] border-[3.5px] border-[#1E293B] shadow-inner overflow-hidden flex items-center justify-center relative bg-[#BAE6FD]">
+                        <div id="avatar-live-svg" class="w-full h-full float-bob"></div>
+                    </div>
+
+                    <!-- Gift Incentive Strip -->
+                    <div class="w-full bg-[#DCFCE7] border-[2.5px] border-[#1E293B] rounded-2xl p-3 flex items-center gap-3 text-right">
+                        <div id="banner-gift-icon" class="w-10 h-10 shrink-0"></div>
+                        <p class="text-xs font-black text-[#1E293B] leading-relaxed">
+                            مكافأة كل جزيرة: مع كل مرحلة تُنهينها تحصلين فوراً على تسريحة شعر أو زي أو إكسسوار جديد لشخصيتكِ!
+                        </p>
+                    </div>
+
+                    <!-- Student Name & Class Form -->
+                    <div class="w-full space-y-3 pt-1 text-right">
+                        <div>
+                            <label class="block text-xs font-black text-[#1E293B] mb-1">اسم الطالبة البطلة:</label>
+                            <input type="text" id="student-name-input" placeholder="اكتبي اسمكِ الثلاثي هنا..."
+                                class="w-full px-4 py-3 rounded-2xl border-[3px] border-[#1E293B] bg-white font-black text-sm text-[#1E293B] focus:outline-none focus:ring-4 focus:ring-[#38BDF8]/40">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-[#1E293B] mb-1">الفصل الدراسي (الصف الخامس):</label>
+                            <div class="grid grid-cols-3 gap-2.5" id="class-selector-group">
+                                <button type="button" onclick="selectClassSection('5A')" data-cls="5A" class="class-choice-btn game-btn bg-[#FACC15] text-[#1E293B] en-font font-bold py-2.5 rounded-2xl text-base">5A</button>
+                                <button type="button" onclick="selectClassSection('5B')" data-cls="5B" class="class-choice-btn game-btn bg-white text-[#1E293B] en-font font-bold py-2.5 rounded-2xl text-base">5B</button>
+                                <button type="button" onclick="selectClassSection('5C')" data-cls="5C" class="class-choice-btn game-btn bg-white text-[#1E293B] en-font font-bold py-2.5 rounded-2xl text-base">5C</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                            <button onclick="saveProfileAndGoDiagnostic()" class="game-btn bg-[#FB7185] text-[#1E293B] font-black text-xs sm:text-sm py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2">
+                                <span id="btn-icon-compass" class="w-5 h-5"></span>
+                                <span>حفظ وبدء التشخيص</span>
+                            </button>
+                            <button onclick="saveProfileAndGoMap()" class="game-btn bg-[#4ADE80] text-[#1E293B] font-black text-xs sm:text-sm py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2">
+                                <span id="btn-icon-rocket" class="w-5 h-5"></span>
+                                <span>حفظ ودخول الجزر</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right/Bottom: Customization Wardrobe Tabs -->
+                <div class="lg:col-span-7 game-panel bg-[#FFFBEB] p-5 sm:p-6 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[#1E293B] pb-3">
+                        <h1 class="font-black text-lg sm:text-2xl text-[#1E293B]">صمّمي شخصيتكِ وخزانة الهدايا</h1>
+                        <div class="flex gap-2">
+                            <button onclick="openDictionaryModal()" class="game-btn bg-[#A78BFA] text-[#1E293B] font-black text-xs px-3 py-2 rounded-xl flex items-center gap-1.5">
+                                <span id="btn-icon-book" class="w-4 h-4"></span>
+                                <span>المفردات والقواعد</span>
+                            </button>
+                            <button onclick="openShareModal('student')" class="game-btn bg-[#BAE6FD] text-[#1E293B] font-black text-xs px-3 py-2 rounded-xl flex items-center gap-1.5">
+                                <span id="btn-icon-share-sm" class="w-4 h-4"></span>
+                                <span>استعادة برمز</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Skin Tone Selector -->
+                    <div class="space-y-2">
+                        <h3 class="font-black text-sm text-[#1E293B]">1. لون البشرة:</h3>
+                        <div id="wardrobe-skin-grid" class="flex flex-wrap gap-3"></div>
+                    </div>
+
+                    <!-- Hairstyles Selector -->
+                    <div class="space-y-2">
+                        <h3 class="font-black text-sm text-[#1E293B]">2. تسريحة الشعر (تُفتح هدايا إضافية مع المراحل):</h3>
+                        <div id="wardrobe-hair-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                    </div>
+
+                    <!-- Outfits Selector -->
+                    <div class="space-y-2">
+                        <h3 class="font-black text-sm text-[#1E293B]">3. الأزياء والملابس:</h3>
+                        <div id="wardrobe-outfit-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                    </div>
+
+                    <!-- Accessories Selector -->
+                    <div class="space-y-2">
+                        <h3 class="font-black text-sm text-[#1E293B]">4. الإكسسوارات والتيجان والنظارات:</h3>
+                        <div id="wardrobe-acc-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                    </div>
+
+                    <!-- Island Backdrop Selector -->
+                    <div class="space-y-2">
+                        <h3 class="font-black text-sm text-[#1E293B]">5. خلفية البطاقة:</h3>
+                        <div id="wardrobe-bg-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SCREEN 2: DIAGNOSTIC PRE-TEST (التشخيص القبلي)            -->
+        <!-- ========================================================= -->
+        <section id="screen-diagnostic" class="hidden space-y-6">
+            <div class="game-panel bg-[#FFFBEB] p-5 sm:p-7 max-w-4xl mx-auto space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-[#1E293B] pb-4">
+                    <div class="flex items-center gap-3">
+                        <div id="diag-header-icon" class="w-12 h-12 shrink-0"></div>
+                        <div>
+                            <h2 class="font-black text-lg sm:text-2xl text-[#1E293B]">مهمة التشخيص القبلي السريع</h2>
+                            <p class="text-xs sm:text-sm font-bold text-[#475569]">يحدد المهارات التي تحتاجين فيها إلى دعم بصري إضافي في الجزر</p>
+                        </div>
+                    </div>
+                    <button onclick="switchScreen('map')" class="game-btn bg-[#E2E8F0] text-[#1E293B] font-black text-xs px-3.5 py-2 rounded-2xl">
+                        تخطي إلى الخريطة
+                    </button>
+                </div>
+
+                <div id="diag-quiz-area" class="space-y-4"></div>
+
+                <div id="diag-result-area" class="hidden bg-[#DCFCE7] border-[3px] border-[#1E293B] rounded-3xl p-5 sm:p-6 text-center space-y-4 pop-in">
+                    <div id="diag-trophy-icon" class="w-16 h-16 mx-auto"></div>
+                    <h3 id="diag-result-title" class="font-black text-xl text-[#1E293B]">اكتمل التشخيص بنجاح!</h3>
+                    <p id="diag-result-desc" class="text-sm font-bold text-[#334155]"></p>
+                    <div id="diag-weak-badges" class="flex flex-wrap justify-center gap-2"></div>
+                    <button onclick="switchScreen('map')" class="game-btn bg-[#4ADE80] text-[#1E293B] font-black text-sm sm:text-base px-6 py-3 rounded-2xl">
+                        انطلقي إلى خريطة الـ 20 يوماً
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SCREEN 3: 20-DAY ADVENTURE MAP & 5 DAILY ISLANDS          -->
+        <!-- ========================================================= -->
+        <section id="screen-map" class="hidden space-y-6">
+            <!-- Top Adventure Progress & Time-Lock Banner -->
+            <div class="game-panel bg-[#FFFBEB] p-4 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div id="map-header-icon" class="w-12 h-12 shrink-0"></div>
+                        <div>
+                            <h2 class="font-black text-lg sm:text-2xl text-[#1E293B]">خريطة المغامرات (20 يوماً • 100 جزيرة)</h2>
+                            <p class="text-xs sm:text-sm font-bold text-[#475569]">أكملي الجزر الخمس لكل يوم لتحصلي على 5 هدايا يومية وتفتحي اليوم التالي غداً</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="switchScreen('diagnostic')" class="game-btn bg-[#FACC15] text-[#1E293B] font-black text-xs px-3.5 py-2 rounded-2xl">
+                            التشخيص القبلي
+                        </button>
+                        <button onclick="openDictionaryModal()" class="game-btn bg-[#A78BFA] text-[#1E293B] font-black text-xs px-3.5 py-2 rounded-2xl">
+                            قاموس 31 كلمة + 9 قواعد
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Overall Progress Bar -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs font-black text-[#1E293B]">
+                        <span id="map-progress-label">الإنجاز الكلي: 0 من 100 جزيرة</span>
+                        <span id="map-unlocked-day-label">اليوم المفتوح حالياً: اليوم 1</span>
+                    </div>
+                    <div class="w-full h-5 bg-[#E2E8F0] rounded-full border-[2.5px] border-[#1E293B] overflow-hidden p-0.5">
+                        <div id="map-progress-bar" class="h-full bg-gradient-to-l from-[#4ADE80] via-[#38BDF8] to-[#FACC15] rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Daily Time-Lock Status Box -->
+                <div id="daily-lock-banner" class="hidden bg-[#FEF3C7] border-[2.5px] border-[#1E293B] rounded-2xl p-3.5 flex items-center gap-3">
+                    <div id="lock-banner-icon" class="w-9 h-9 shrink-0"></div>
+                    <p id="daily-lock-text" class="text-xs sm:text-sm font-black text-[#1E293B]"></p>
+                </div>
+
+                <!-- Legend of the 5 Daily Islands -->
+                <div id="banner-islands-strip" class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1"></div>
+            </div>
+
+            <!-- Selected Day 5-Islands Hub -->
+            <div id="active-day-hub" class="game-panel bg-[#E0F2FE] p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[#1E293B] pb-3">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span id="hub-day-badge" class="bg-[#FACC15] text-[#1E293B] font-black text-xs px-3 py-1 rounded-full border-2 border-[#1E293B]">اليوم 1</span>
+                            <h3 id="hub-day-title" class="font-black text-lg sm:text-xl text-[#1E293B]">مغامرة البداية</h3>
+                            <span id="hub-support-badge" class="hidden bg-[#FB7185] text-white font-black text-xs px-3 py-1 rounded-full border-2 border-[#1E293B]">مسار دعم بصري مفعّل</span>
+                        </div>
+                        <p id="hub-day-grammar-info" class="en-font text-xs sm:text-sm font-bold text-[#0369A1] mt-1 text-right"></p>
+                    </div>
+                    <button onclick="openGrammarHelperForDay(selectedDayNumber)" class="game-btn bg-[#FACC15] text-[#1E293B] font-black text-xs sm:text-sm px-4 py-2 rounded-2xl flex items-center gap-1.5">
+                        <span id="btn-icon-bulb" class="w-5 h-5"></span>
+                        <span>المساعدة البصرية للقاعدة</span>
+                    </button>
+                </div>
+
+                <!-- 5 Island Cards Grid -->
+                <div id="five-islands-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5"></div>
+            </div>
+
+            <!-- 20-Day World Selector Grid -->
+            <div class="game-panel bg-[#FFFBEB] p-5 sm:p-6 space-y-4">
+                <h3 class="font-black text-base sm:text-lg text-[#1E293B]">اختاري اليوم من رحلة الـ 20 يوماً:</h3>
+                <div id="twenty-days-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SCREEN 4: ACTIVE ISLAND STAGE PLAYER                      -->
+        <!-- ========================================================= -->
+        <section id="screen-stage" class="hidden space-y-5">
+            <div class="game-panel bg-[#FFFBEB] p-5 sm:p-7 max-w-4xl mx-auto space-y-5">
+                <!-- Stage Header -->
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-[#1E293B] pb-4">
+                    <div class="flex items-center gap-3">
+                        <div id="stage-island-icon" class="w-12 h-12 shrink-0"></div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span id="stage-day-pill" class="bg-[#38BDF8] text-[#1E293B] en-font font-bold text-xs px-2.5 py-0.5 rounded-full border-2 border-[#1E293B]">Day 1</span>
+                                <h2 id="stage-title" class="en-font font-bold text-lg sm:text-xl text-[#1E293B]">Vocabulary Island</h2>
+                            </div>
+                            <p id="stage-subtitle" class="en-font text-xs font-semibold text-[#475569]"></p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button onclick="openGrammarHelperForDay(activeStageContext.day)" class="game-btn bg-[#FACC15] text-[#1E293B] en-font font-bold text-xs px-3.5 py-2 rounded-2xl">
+                            Grammar Hint
+                        </button>
+                        <button onclick="exitStageToMap()" class="game-btn bg-[#FCA5A5] text-[#1E293B] font-black text-xs px-3.5 py-2 rounded-2xl">
+                            رجوع للخريطة
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Stage Content Area (100% English) -->
+                <div id="stage-dynamic-body" class="space-y-5" dir="ltr"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SCREEN 5: TEACHER DASHBOARD (لوحة تحكم المعلمة)           -->
+        <!-- ========================================================= -->
+        <section id="screen-teacher" class="hidden space-y-6">
+            <div class="game-panel bg-[#FFFBEB] p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-[#1E293B] pb-4">
+                    <div class="flex items-center gap-3">
+                        <div id="teacher-header-icon" class="w-12 h-12 shrink-0"></div>
+                        <div>
+                            <h2 class="font-black text-lg sm:text-2xl text-[#1E293B]">لوحة متابعة المعلمة — أ. ابتهال باوزير</h2>
+                            <p class="text-xs sm:text-sm font-bold text-[#475569]">مدارس رواد الإبداع • تقارير الأداء الفردية والجماعية لمشروع TOP STARS 5</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 no-print">
+                        <label class="flex items-center gap-2 bg-[#FEF9C3] border-[2.5px] border-[#1E293B] px-3.5 py-2 rounded-2xl cursor-pointer select-none">
+                            <input type="checkbox" id="teacher-preview-checkbox" onchange="onToggleTeacherPreview()" class="w-4 h-4 accent-[#16A34A]">
+                            <span class="text-xs font-black text-[#1E293B]">وضع المعاينة للمعلمة (فتح الـ 20 يوماً)</span>
+                        </label>
+                        <button onclick="openShareModal('class')" class="game-btn bg-[#BAE6FD] text-[#1E293B] font-black text-xs px-3.5 py-2 rounded-2xl">
+                            مشاركة بيانات الفصل
+                        </button>
+                        <button onclick="exportJSONBackup()" class="game-btn bg-[#E9D5FF] text-[#1E293B] font-black text-xs px-3.5 py-2 rounded-2xl">
+                            تصدير JSON
+                        </button>
+                        <button onclick="exportCSVReport()" class="game-btn bg-[#4ADE80] text-[#1E293B] font-black text-xs px-3.5 py-2 rounded-2xl">
+                            تصدير Excel/CSV
+                        </button>
+                        <button onclick="window.print()" class="game-btn bg-[#FACC15] text-[#1E293B] font-black text-xs px-3.5 py-2 rounded-2xl">
+                            طباعة التقرير
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Teacher Quick Import Box for Student Share Codes -->
+                <div class="bg-[#E0F2FE] border-[2.5px] border-[#1E293B] rounded-2xl p-4 space-y-2.5 no-print">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-black text-sm text-[#1E293B]">استيراد رمز مشاركة طالبة من المنزل أو ملف JSON</h3>
+                            <p class="text-xs font-bold text-[#334155]">الصقي رمز المشاركة (TS5:...) أو رابط البيانات الذي أرسلته الطالبة لإضافتها وتحديث تقدمها فوراً في سجل الفصل.</p>
+                        </div>
+                        <label class="game-btn bg-white text-[#1E293B] font-black text-xs px-3.5 py-2 rounded-2xl cursor-pointer">
+                            <span>استيراد ملف JSON</span>
+                            <input type="file" accept=".json,application/json" onchange="importJSONFile(event)" class="hidden">
+                        </label>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="teacher-import-code-input" placeholder="الصقي هنا رمز المشاركة (TS5:...) أو رابط البيانات..."
+                            class="flex-1 px-4 py-2.5 rounded-2xl border-[2.5px] border-[#1E293B] bg-white text-xs sm:text-sm font-bold text-[#1E293B] focus:outline-none">
+                        <button onclick="importCodeToTeacherDashboard()" class="game-btn bg-[#4ADE80] text-[#1E293B] font-black text-xs sm:text-sm px-5 py-2.5 rounded-2xl">
+                            دمج في سجل الفصل
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Class Filter & Summary KPIs -->
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs font-black text-[#1E293B]">تصفية حسب الفصل:</label>
+                        <select id="teacher-class-select" onchange="renderTeacherDashboard()" class="px-3.5 py-2 rounded-xl border-[2.5px] border-[#1E293B] bg-white font-black text-xs text-[#1E293B]">
+                            <option value="ALL">جميع الفصول (5A / 5B / 5C)</option>
+                            <option value="5A">الصف 5A</option>
+                            <option value="5B">الصف 5B</option>
+                            <option value="5C">الصف 5C</option>
+                        </select>
+                    </div>
+                    <span id="teacher-count-badge" class="bg-[#FACC15] text-[#1E293B] font-black text-xs px-3 py-1.5 rounded-full border-2 border-[#1E293B]">إجمالي الطالبات: 0</span>
+                </div>
+
+                <div id="teacher-kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+
+                <!-- Grammar Mastery Analytics -->
+                <div class="bg-white border-[2.5px] border-[#1E293B] rounded-2xl p-4 space-y-3">
+                    <h3 class="font-black text-sm sm:text-base text-[#1E293B]">تحليل إتقان القواعد الـ 9 ومؤشرات الدعم العلاجي</h3>
+                    <div id="teacher-skills-bars" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+                </div>
+
+                <!-- Students Table -->
+                <div class="overflow-x-auto border-[2.5px] border-[#1E293B] rounded-2xl bg-white">
+                    <table class="w-full text-right border-collapse text-xs sm:text-sm">
+                        <thead class="bg-[#FACC15] border-b-[2.5px] border-[#1E293B] font-black text-[#1E293B]">
+                            <tr>
+                                <th class="p-3">اسم الطالبة</th>
+                                <th class="p-3">الفصل</th>
+                                <th class="p-3">اليوم المفتوح</th>
+                                <th class="p-3">الجزر المنجزة</th>
+                                <th class="p-3">النجوم</th>
+                                <th class="p-3">الهدايا</th>
+                                <th class="p-3">التشخيص</th>
+                                <th class="p-3">مهارات الدعم</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-students-tbody" class="divide-y divide-[#CBD5E1] font-bold"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: STAGE COMPLETION & AUTOMATIC GIFT UNLOCK MODAL   -->
+    <!-- ========================================================= -->
+    <div id="gift-unlock-modal" class="fixed inset-0 z-50 hidden bg-[#1E293B]/70 flex items-center justify-center p-4">
+        <div class="game-panel bg-[#FFFBEB] w-full max-w-md p-6 text-center space-y-4 pop-in">
+            <div class="flex justify-center">
+                <div id="gift-modal-badge-icon" class="w-16 h-16"></div>
+            </div>
+            <h3 class="font-black text-xl sm:text-2xl text-[#1E293B]">أحسنتِ يا بطلة! اكتملت الجزيرة</h3>
+            <p id="gift-modal-stars-text" class="text-sm font-black text-[#16A34A]">حصلتِ على +10 نجوم!</p>
+
+            <div id="gift-modal-item-box" class="bg-[#FEF9C3] border-[3px] border-[#1E293B] rounded-3xl p-4 space-y-2">
+                <span class="inline-block bg-[#FB7185] text-white text-xs font-black px-3 py-0.5 rounded-full border-2 border-[#1E293B]">هدية جديدة لشخصيتكِ</span>
+                <div id="gift-modal-item-svg" class="w-24 h-24 mx-auto"></div>
+                <h4 id="gift-modal-item-name" class="font-black text-base text-[#1E293B]">تاج النجوم الذهبي</h4>
+                <p id="gift-modal-item-cat" class="text-xs font-bold text-[#475569]">إكسسوار شخصية</p>
+            </div>
+
+            <div class="flex gap-2.5 pt-1">
+                <button onclick="wearUnlockedGiftNow()" class="game-btn flex-1 bg-[#FACC15] text-[#1E293B] font-black text-xs sm:text-sm py-3 rounded-2xl">
+                    ارتداء الهدية الآن
+                </button>
+                <button onclick="closeGiftModalAndReturnMap()" class="game-btn flex-1 bg-[#4ADE80] text-[#1E293B] font-black text-xs sm:text-sm py-3 rounded-2xl">
+                    متابعة الرحلة
+                </button>
             </div>
         </div>
     </div>
-<!-- ... existing code ... -->
-        var STORAGE_KEY = 'english_stars_adventure_db_v4';
-        var allStudentsCache = [];
 
-        function loadLocalStudents() {
-            try {
-                var raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    var parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed)) allStudentsCache = parsed;
-                }
-            } catch (e) {}
-        }
+    <!-- ========================================================= -->
+    <!-- MODAL 2: VOCABULARY (31) & GRAMMAR (9) DICTIONARY MODAL   -->
+    <!-- ========================================================= -->
+    <div id="dictionary-modal" class="fixed inset-0 z-50 hidden bg-[#1E293B]/70 flex items-center justify-center p-3 sm:p-5">
+        <div class="game-panel bg-[#FFFBEB] w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden pop-in">
+            <div class="p-4 sm:p-5 bg-[#E9D5FF] border-b-[3px] border-[#1E293B] flex items-center justify-between gap-2">
+                <div>
+                    <h3 class="font-black text-base sm:text-xl text-[#1E293B]">قاموس المنهج التفاعلي (31 كلمة + 9 قواعد)</h3>
+                    <p class="text-xs font-bold text-[#334155]">اضغطي على أي بطاقة للاستماع إلى النطق الإنجليزي الصحيح ومشاهدة الشرح البصري</p>
+                </div>
+                <button onclick="closeDictionaryModal()" class="game-btn bg-[#FCA5A5] text-[#1E293B] w-10 h-10 rounded-2xl font-black">✕</button>
+            </div>
 
-        function saveLocalStudents() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(allStudentsCache));
-            } catch (e) {}
-        }
+            <div class="p-3 bg-white border-b-2 border-[#1E293B] flex gap-2">
+                <button onclick="switchDictTab('vocab')" id="dict-tab-vocab" class="game-btn flex-1 bg-[#38BDF8] text-[#1E293B] font-black text-xs sm:text-sm py-2.5 rounded-2xl">
+                    المفردات الأساسية (31 كلمة)
+                </button>
+                <button onclick="switchDictTab('grammar')" id="dict-tab-grammar" class="game-btn flex-1 bg-white text-[#1E293B] font-black text-xs sm:text-sm py-2.5 rounded-2xl">
+                    القواعد النحوية (9 قواعد)
+                </button>
+            </div>
 
-        loadLocalStudents();
+            <div id="dictionary-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-4"></div>
+        </div>
+    </div>
 
-        /* -------- أ. المؤثرات الصوتية والموسيقى (Web Audio API) -------- -->
-<!-- ... existing code ... -->
-        var AVATAR_ITEMS = {
-            skin: [
-                { id: 'fair', label: 'فاتح مشرق', hex: '#ffdfc4', blush: '#fda4af' },
-                { id: 'ivory', label: 'عاجي ناعم', hex: '#ffe8d6', blush: '#f9a8d4' },
-                { id: 'warm', label: 'حنطي دافئ', hex: '#f3c18a', blush: '#fb7185' },
-                { id: 'honey', label: 'عسلي ذهبي', hex: '#e5a96c', blush: '#f43f5e' },
-                { id: 'tan', label: 'قمحي جميل', hex: '#d18e54', blush: '#e11d48' },
-                { id: 'deep', label: 'أسمر ملكي', hex: '#8d5524', blush: '#be123c' }
-            ],
-            hair: [
-                { id: 'buns', label: 'كعكتين توكا السماوية', color: '#2dd4bf', style: 'buns' },
-                { id: 'bangs', label: 'شعر ناعم بغرة', color: '#1e1b4b', style: 'bangs' },
-                { id: 'pigtails', label: 'ضفائر وردية مرحة', color: '#f472b6', style: 'pigtails' },
-                { id: 'curly', label: 'كيرلي كراميل منفوش', color: '#b45309', style: 'curly' },
-                { id: 'long_gold', label: 'شعر ذهبي طويل', color: '#facc15', style: 'long' },
-                { id: 'bob_purple', label: 'قصة بوب بنفسجية', color: '#a855f7', style: 'bob' },
-                { id: 'ponytail', label: 'ذيل حصان مرتفع', color: '#38bdf8', style: 'ponytail' },
-                { id: 'braids_red', label: 'ضفيرتين كرزية', color: '#e11d48', style: 'pigtails' },
-                { id: 'buns_pink', label: 'كعكتين فراولة', color: '#fb7185', style: 'buns' },
-                { id: 'long_mint', label: 'شعر حورية البحر', color: '#34d399', style: 'long' }
-            ],
-            outfit: [
-                { id: 'hoodie', label: 'هودي توكا الوردي', top: '#fbcfe8', accent: '#f43f5e', style: 'hoodie' },
-                { id: 'mint', label: 'أوفرول النعناع', top: '#34d399', accent: '#059669', style: 'overall' },
-                { id: 'princess', label: 'فستان الأميرة البنفسجي', top: '#c084fc', accent: '#fde047', style: 'dress' },
-                { id: 'uniform', label: 'زي النجوم المدرسي', top: '#38bdf8', accent: '#1e1b4b', style: 'uniform' },
-                { id: 'yellow_star', label: 'سويتر الشمس المشرقة', top: '#fde047', accent: '#f97316', style: 'hoodie' },
-                { id: 'cherry_dress', label: 'فستان الكرز الأحمر', top: '#fb7185', accent: '#fff1f2', style: 'dress' },
-                { id: 'sky_overall', label: 'أوفرول السماء الأزرق', top: '#7dd3fc', accent: '#0284c7', style: 'overall' },
-                { id: 'lavender_dress', label: 'فستان الخزامى', top: '#ddd6fe', accent: '#7c3aed', style: 'dress' },
-                { id: 'peach_hoodie', label: 'هودي الخوخ اللطيف', top: '#fed7aa', accent: '#ea580c', style: 'hoodie' },
-                { id: 'royal_navy', label: 'زي القائدة الملكي', top: '#312e81', accent: '#facc15', style: 'uniform' }
-            ],
-            accessory: [
-                { id: 'none', label: 'بدون إكسسوار' },
-                { id: 'crown', label: 'تاج الذهب الملكي 👑' },
-                { id: 'bow', label: 'فيونكة توكا الكبيرة 🎀' },
-                { id: 'glasses', label: 'نظارة النجوم الذكية 👓' },
-                { id: 'headphones', label: 'سماعات الاستماع 🎧' },
-                { id: 'flowers', label: 'إكليل الزهور الربيعي 🌸' },
-                { id: 'wings', label: 'أجنحة الفراشة السحرية 🦋' },
-                { id: 'wand', label: 'عصا النجمة السحرية 🪄' },
-                { id: 'cape', label: 'رداء البطلة الخارقة 🦸‍♀️' },
-                { id: 'cat_ears', label: 'طوق أذني القطة 🐱' }
-            ]
+    <!-- ========================================================= -->
+    <!-- MODAL 3: TEACHER PIN GATE (NO PIN HINT DISPLAYED)         -->
+    <!-- ========================================================= -->
+    <div id="teacher-pin-modal" class="fixed inset-0 z-50 hidden bg-[#1E293B]/70 flex items-center justify-center p-4">
+        <div class="game-panel bg-[#FFFBEB] w-full max-w-sm p-6 text-center space-y-4 pop-in">
+            <div id="pin-modal-icon" class="w-14 h-14 mx-auto"></div>
+            <h3 class="font-black text-lg text-[#1E293B]">دخول لوحة المعلمة</h3>
+            <p class="text-xs font-bold text-[#475569]">أدخلي الرمز السري الخاص بالمعلمة للمتابعة</p>
+            <input type="password" id="teacher-pin-input" maxlength="8" placeholder="••••"
+                onkeydown="if(event.key==='Enter') checkTeacherPin()"
+                class="w-full text-center en-font text-xl font-bold py-2.5 rounded-2xl border-[3px] border-[#1E293B] bg-white focus:outline-none">
+            <div class="flex gap-2">
+                <button onclick="checkTeacherPin()" class="game-btn flex-1 bg-[#4ADE80] text-[#1E293B] font-black py-3 rounded-2xl">دخول</button>
+                <button onclick="document.getElementById('teacher-pin-modal').classList.add('hidden')" class="game-btn bg-white text-[#1E293B] font-black px-4 py-3 rounded-2xl">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 4: DATA SHARING, TRANSFER & RESTORE MODAL           -->
+    <!-- ========================================================= -->
+    <div id="share-data-modal" class="fixed inset-0 z-50 hidden bg-[#1E293B]/70 flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="game-panel bg-[#FFFBEB] w-full max-w-2xl p-5 sm:p-6 space-y-4 max-h-[92vh] overflow-y-auto pop-in my-auto">
+            <div class="flex items-center justify-between border-b-[3px] border-[#1E293B] pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div id="share-modal-header-icon" class="w-10 h-10 shrink-0"></div>
+                    <div>
+                        <h3 id="share-modal-title" class="font-black text-base sm:text-xl text-[#1E293B]">مشاركة ونقل بيانات الطالبة</h3>
+                        <p id="share-modal-subtitle" class="text-xs font-bold text-[#475569]">انقلي تقدمكِ بين الأجهزة أو أرسلي التقرير إلى أ. ابتهال باوزير</p>
+                    </div>
+                </div>
+                <button onclick="closeShareModal()" class="game-btn bg-[#FCA5A5] text-[#1E293B] w-10 h-10 rounded-2xl font-black">✕</button>
+            </div>
+
+            <!-- Mode Switcher -->
+            <div class="flex gap-2">
+                <button onclick="setShareMode('student')" id="share-tab-student" class="game-btn flex-1 bg-[#4ADE80] text-[#1E293B] font-black text-xs sm:text-sm py-2.5 rounded-2xl">
+                    بيانات وتقرير الطالبة
+                </button>
+                <button onclick="setShareMode('class')" id="share-tab-class" class="game-btn flex-1 bg-white text-[#1E293B] font-black text-xs sm:text-sm py-2.5 rounded-2xl">
+                    مشاركة بيانات الفصل
+                </button>
+            </div>
+
+            <!-- Share Code Box -->
+            <div class="bg-[#E0F2FE] border-[2.5px] border-[#1E293B] rounded-2xl p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="text-xs font-black text-[#1E293B]">رمز المشاركة السريع (لنقل التقدم أو إرساله للمعلمة):</span>
+                    <button onclick="copyShareCode()" class="game-btn bg-[#FACC15] text-[#1E293B] text-xs font-black px-3.5 py-1.5 rounded-xl">
+                        نسخ الرمز
+                    </button>
+                </div>
+                <textarea id="share-code-textarea" rows="3" readonly
+                    class="w-full p-2.5 rounded-xl border-2 border-[#1E293B] bg-white en-font text-xs font-bold text-[#1E293B] break-all focus:outline-none"></textarea>
+            </div>
+
+            <!-- Formatted Report Box -->
+            <div class="bg-[#F3E8FF] border-[2.5px] border-[#1E293B] rounded-2xl p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="text-xs font-black text-[#1E293B]">نص التقرير المنسق (واتساب / رابط مباشر):</span>
+                    <div class="flex gap-1.5 flex-wrap">
+                        <button onclick="copyFormattedReport()" class="game-btn bg-white text-[#1E293B] text-xs font-black px-3 py-1.5 rounded-xl">
+                            نسخ التقرير
+                        </button>
+                        <button onclick="shareViaWhatsApp()" class="game-btn bg-[#4ADE80] text-[#1E293B] text-xs font-black px-3 py-1.5 rounded-xl">
+                            واتساب
+                        </button>
+                        <button onclick="copyDataLink()" class="game-btn bg-[#38BDF8] text-[#1E293B] text-xs font-black px-3 py-1.5 rounded-xl">
+                            نسخ الرابط
+                        </button>
+                    </div>
+                </div>
+                <textarea id="share-formatted-text" rows="5" readonly
+                    class="w-full p-2.5 rounded-xl border-2 border-[#1E293B] bg-white text-xs font-bold text-[#1E293B] leading-relaxed focus:outline-none"></textarea>
+            </div>
+
+            <!-- Restore / Paste Code Box -->
+            <div class="bg-[#DCFCE7] border-[2.5px] border-[#1E293B] rounded-2xl p-3.5 space-y-2">
+                <label class="block text-xs font-black text-[#1E293B]">استعادة بيانات طالبة على هذا الجهاز (الصقي رمز المشاركة أو الرابط):</label>
+                <textarea id="restore-code-textarea" rows="2" placeholder="الصقي هنا رمز المشاركة (TS5:...) أو رابط البيانات..."
+                    class="w-full p-2.5 rounded-xl border-2 border-[#1E293B] bg-white en-font text-xs font-bold text-[#1E293B] focus:outline-none"></textarea>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="restoreStudentFromCode()" class="game-btn bg-[#4ADE80] text-[#1E293B] font-black text-xs sm:text-sm px-4 py-2 rounded-2xl">
+                        استعادة وتفعيل الطالبة
+                    </button>
+                    <button onclick="sendCurrentStudentToTeacherRecords()" class="game-btn bg-[#FACC15] text-[#1E293B] font-black text-xs sm:text-sm px-4 py-2 rounded-2xl">
+                        تجهيز الرمز للمعلمة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#FFFBEB] border-t-[3.5px] border-[#1E293B] py-4 px-4 text-center text-xs font-black text-[#334155] mt-8 no-print">
+        مشروع معالجة الفاقد التعليمي لمادة اللغة الإنجليزية • منهج <span class="en-font font-bold">TOP STARS 5</span> • مدارس رواد الإبداع • إشراف المعلمة: أ. ابتهال باوزير
+    </footer>
+
+    <script>
+    /* =======================================================================
+       1. CUSTOM CARTOON SVG GRAPHICS LIBRARY (ZERO EMOJIS ANYWHERE)
+    ======================================================================= */
+    function gameIcon(type, cls = 'w-full h-full') {
+        const icons = {
+            star: `<svg viewBox="0 0 64 64" class="${cls}"><polygon points="32,5 40,22 59,24 45,37 48,56 32,47 16,56 19,37 5,24 24,22" fill="#FACC15" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/><circle cx="27" cy="30" r="2.2" fill="#1E293B"/><circle cx="37" cy="30" r="2.2" fill="#1E293B"/><path d="M29 36 Q32 39 35 36" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+            gift: `<svg viewBox="0 0 64 64" class="${cls}"><rect x="12" y="26" width="40" height="30" rx="6" fill="#FB7185" stroke="#1E293B" stroke-width="3.5"/><rect x="8" y="18" width="48" height="10" rx="4" fill="#FACC15" stroke="#1E293B" stroke-width="3.5"/><rect x="28" y="18" width="8" height="38" fill="#38BDF8" stroke="#1E293B" stroke-width="3"/><path d="M32 18 C20 6, 12 16, 24 18 Z" fill="#4ADE80" stroke="#1E293B" stroke-width="3"/><path d="M32 18 C44 6, 52 16, 40 18 Z" fill="#4ADE80" stroke="#1E293B" stroke-width="3"/></svg>`,
+            avatar: `<svg viewBox="0 0 64 64" class="${cls}"><circle cx="32" cy="24" r="14" fill="#FDE68A" stroke="#1E293B" stroke-width="3.5"/><path d="M14 54 C14 41, 50 41, 50 54 Z" fill="#38BDF8" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/><circle cx="27" cy="23" r="2.2" fill="#1E293B"/><circle cx="37" cy="23" r="2.2" fill="#1E293B"/><path d="M28 29 Q32 33 36 29" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+            islandMap: `<svg viewBox="0 0 64 64" class="${cls}"><ellipse cx="32" cy="48" rx="26" ry="9" fill="#38BDF8" stroke="#1E293B" stroke-width="3.5"/><path d="M14 47 C18 33, 46 33, 50 47 Z" fill="#FACC15" stroke="#1E293B" stroke-width="3.5"/><path d="M32 37 C30 26, 33 20, 36 16" fill="none" stroke="#92400E" stroke-width="4" stroke-linecap="round"/><path d="M36 16 C25 12, 20 19, 25 22" fill="#4ADE80" stroke="#1E293B" stroke-width="2.5"/><path d="M36 16 C46 11, 51 18, 45 22" fill="#4ADE80" stroke="#1E293B" stroke-width="2.5"/></svg>`,
+            book: `<svg viewBox="0 0 64 64" class="${cls}"><path d="M10 14 L32 19 L54 14 L54 50 L32 55 L10 50 Z" fill="#A78BFA" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/><line x1="32" y1="19" x2="32" y2="55" stroke="#1E293B" stroke-width="3.5"/><line x1="16" y1="26" x2="27" y2="28" stroke="#FFF" stroke-width="3" stroke-linecap="round"/><line x1="37" y1="28" x2="48" y2="26" stroke="#FFF" stroke-width="3" stroke-linecap="round"/></svg>`,
+            share: `<svg viewBox="0 0 64 64" class="${cls}"><circle cx="47" cy="15" r="8" fill="#4ADE80" stroke="#1E293B" stroke-width="3.5"/><circle cx="17" cy="32" r="8" fill="#FACC15" stroke="#1E293B" stroke-width="3.5"/><circle cx="47" cy="49" r="8" fill="#38BDF8" stroke="#1E293B" stroke-width="3.5"/><line x1="24" y1="28" x2="40" y2="19" stroke="#1E293B" stroke-width="3.5"/><line x1="24" y1="36" x2="40" y2="45" stroke="#1E293B" stroke-width="3.5"/></svg>`,
+            teacher: `<svg viewBox="0 0 64 64" class="${cls}"><rect x="10" y="12" width="44" height="32" rx="6" fill="#4ADE80" stroke="#1E293B" stroke-width="3.5"/><line x1="22" y1="44" x2="16" y2="55" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/><line x1="42" y1="44" x2="48" y2="55" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/><path d="M20 28 L28 35 L44 21" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+            sound: `<svg viewBox="0 0 64 64" class="${cls}"><polygon points="14,24 26,24 38,14 38,50 26,40 14,40" fill="#38BDF8" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/><path d="M45 23 C50 28, 50 36, 45 41" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/><path d="M51 17 C59 25, 59 39, 51 47" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+            muted: `<svg viewBox="0 0 64 64" class="${cls}"><polygon points="14,24 26,24 38,14 38,50 26,40 14,40" fill="#CBD5E1" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/><line x1="44" y1="24" x2="56" y2="40" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/><line x1="56" y1="24" x2="44" y2="40" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/></svg>`,
+            compass: `<svg viewBox="0 0 64 64" class="${cls}"><circle cx="32" cy="32" r="24" fill="#FACC15" stroke="#1E293B" stroke-width="3.5"/><circle cx="32" cy="32" r="17" fill="#FFF" stroke="#1E293B" stroke-width="2.5"/><polygon points="32,17 38,32 32,47 26,32" fill="#FB7185" stroke="#1E293B" stroke-width="2.5"/></svg>`,
+            rocket: `<svg viewBox="0 0 64 64" class="${cls}"><path d="M32 8 C44 18, 46 36, 40 46 L24 46 C18 36, 20 18, 32 8 Z" fill="#FB7185" stroke="#1E293B" stroke-width="3.5"/><circle cx="32" cy="27" r="6" fill="#E0F2FE" stroke="#1E293B" stroke-width="3"/><polygon points="24,38 14,48 24,46" fill="#FACC15" stroke="#1E293B" stroke-width="3"/><polygon points="40,38 50,48 40,46" fill="#FACC15" stroke="#1E293B" stroke-width="3"/></svg>`,
+            bulb: `<svg viewBox="0 0 64 64" class="${cls}"><path d="M22 38 C16 32, 16 18, 32 14 C48 18, 48 32, 42 38 L39 45 L25 45 Z" fill="#FACC15" stroke="#1E293B" stroke-width="3.5"/><rect x="25" y="45" width="14" height="8" rx="3" fill="#94A3B8" stroke="#1E293B" stroke-width="3"/></svg>`,
+            lock: `<svg viewBox="0 0 64 64" class="${cls}"><path d="M22 28 V20 C22 12, 42 12, 42 20 V28" fill="none" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/><rect x="15" y="28" width="34" height="26" rx="7" fill="#FB923C" stroke="#1E293B" stroke-width="3.5"/><circle cx="32" cy="40" r="3.5" fill="#1E293B"/></svg>`,
+            check: `<svg viewBox="0 0 64 64" class="${cls}"><circle cx="32" cy="32" r="24" fill="#4ADE80" stroke="#1E293B" stroke-width="3.5"/><path d="M20 33 L28 41 L45 23" fill="none" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+            vocabIsland: `<svg viewBox="0 0 64 64" class="${cls}"><rect x="10" y="14" width="44" height="36" rx="9" fill="#38BDF8" stroke="#1E293B" stroke-width="3.5"/><text x="32" y="39" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#FFF" stroke="#1E293B" stroke-width="1.2">ABC</text></svg>`,
+            grammarIsland: `<svg viewBox="0 0 64 64" class="${cls}"><path d="M14 52 V24 L22 16 L30 24 L34 24 L42 16 L50 24 V52 Z" fill="#A78BFA" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/><rect x="27" y="36" width="10" height="16" rx="4" fill="#FACC15" stroke="#1E293B" stroke-width="3"/></svg>`,
+            listenIsland: `<svg viewBox="0 0 64 64" class="${cls}"><path d="M16 36 V30 C16 19, 48 19, 48 30 V36" fill="none" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/><rect x="11" y="32" width="10" height="18" rx="5" fill="#FB7185" stroke="#1E293B" stroke-width="3.5"/><rect x="43" y="32" width="10" height="18" rx="5" fill="#FB7185" stroke="#1E293B" stroke-width="3.5"/></svg>`,
+            readIsland: `<svg viewBox="0 0 64 64" class="${cls}"><path d="M10 16 L32 21 L54 16 L54 48 L32 53 L10 48 Z" fill="#4ADE80" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/><line x1="32" y1="21" x2="32" y2="53" stroke="#1E293B" stroke-width="3.5"/></svg>`,
+            writeIsland: `<svg viewBox="0 0 64 64" class="${cls}"><polygon points="14,50 18,36 44,10 54,20 28,46" fill="#FACC15" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/><polygon points="14,50 18,36 28,46" fill="#FB923C" stroke="#1E293B" stroke-width="3"/></svg>`
         };
-<!-- ... existing code ... -->
-        var currentUser = {
-            name: 'طالبة جديدة',
-            username: '',
-            password: '',
-            classRoom: '5A',
+        return icons[type] || icons.star;
+    }
+
+    /* Custom Cartoon SVG Illustrations for All 31 Vocabulary Words */
+    function vocabCartoonSVG(wordKey) {
+        const map = {
+            'Surf the net': `<rect x="12" y="14" width="40" height="28" rx="5" fill="#38BDF8" stroke="#1E293B" stroke-width="3"/><circle cx="32" cy="28" r="9" fill="#FFF" stroke="#1E293B" stroke-width="2.5"/><ellipse cx="32" cy="28" rx="4" ry="9" fill="none" stroke="#1E293B" stroke-width="2"/><rect x="8" y="42" width="48" height="7" rx="3" fill="#CBD5E1" stroke="#1E293B" stroke-width="3"/>`,
+            'Brush my teeth': `<rect x="10" y="30" width="36" height="7" rx="3.5" fill="#FB7185" stroke="#1E293B" stroke-width="3"/><rect x="38" y="21" width="14" height="9" rx="2" fill="#FFF" stroke="#1E293B" stroke-width="2.5"/><circle cx="45" cy="15" r="4" fill="#7DD3FC" stroke="#1E293B" stroke-width="2"/>`,
+            'Text a friend': `<rect x="20" y="8" width="24" height="48" rx="6" fill="#A78BFA" stroke="#1E293B" stroke-width="3"/><rect x="24" y="14" width="16" height="32" rx="2" fill="#E0F2FE"/><rect x="26" y="18" width="10" height="6" rx="2" fill="#4ADE80"/><rect x="28" y="28" width="10" height="6" rx="2" fill="#FACC15"/>`,
+            'Do karate': `<path d="M20 20 L44 20 L48 44 L16 44 Z" fill="#FFF" stroke="#1E293B" stroke-width="3"/><rect x="17" y="33" width="30" height="6" fill="#1E293B"/><circle cx="32" cy="13" r="6" fill="#FDE68A" stroke="#1E293B" stroke-width="2.5"/>`,
+            'Play volleyball': `<circle cx="32" cy="32" r="20" fill="#FACC15" stroke="#1E293B" stroke-width="3.5"/><path d="M15 24 Q32 34 49 24" fill="none" stroke="#38BDF8" stroke-width="3.5"/><path d="M22 14 Q32 32 22 50" fill="none" stroke="#FB7185" stroke-width="3.5"/>`,
+            'Schedule': `<rect x="12" y="12" width="40" height="42" rx="6" fill="#FFF" stroke="#1E293B" stroke-width="3"/><rect x="12" y="12" width="40" height="11" rx="4" fill="#38BDF8" stroke="#1E293B" stroke-width="3"/><line x1="20" y1="30" x2="44" y2="30" stroke="#1E293B" stroke-width="3"/><line x1="20" y1="38" x2="44" y2="38" stroke="#1E293B" stroke-width="3"/><line x1="20" y1="46" x2="36" y2="46" stroke="#4ADE80" stroke-width="3.5"/>`,
+            'Calendar': `<rect x="12" y="14" width="40" height="38" rx="6" fill="#FFF" stroke="#1E293B" stroke-width="3"/><rect x="12" y="14" width="40" height="12" rx="4" fill="#FB7185" stroke="#1E293B" stroke-width="3"/><text x="32" y="44" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="#1E293B">20</text>`,
+            'Astronauts': `<circle cx="32" cy="26" r="15" fill="#FFF" stroke="#1E293B" stroke-width="3"/><rect x="22" y="20" width="20" height="12" rx="6" fill="#38BDF8" stroke="#1E293B" stroke-width="2.5"/><rect x="20" y="41" width="24" height="14" rx="5" fill="#E2E8F0" stroke="#1E293B" stroke-width="3"/>`,
+            'Towel': `<rect x="18" y="12" width="28" height="40" rx="5" fill="#4ADE80" stroke="#1E293B" stroke-width="3"/><line x1="18" y1="22" x2="46" y2="22" stroke="#FACC15" stroke-width="4"/><line x1="18" y1="42" x2="46" y2="42" stroke="#FACC15" stroke-width="4"/>`,
+            'Spacesuit': `<rect x="20" y="18" width="24" height="28" rx="8" fill="#FFF" stroke="#1E293B" stroke-width="3"/><circle cx="32" cy="14" r="8" fill="#7DD3FC" stroke="#1E293B" stroke-width="3"/><rect x="24" y="25" width="16" height="10" rx="3" fill="#FB923C" stroke="#1E293B" stroke-width="2.5"/>`,
+            'Competition': `<path d="M20 14 H44 V28 C44 36, 20 36, 20 28 Z" fill="#FACC15" stroke="#1E293B" stroke-width="3"/><rect x="28" y="34" width="8" height="12" fill="#FACC15" stroke="#1E293B" stroke-width="3"/><rect x="20" y="46" width="24" height="6" rx="2" fill="#FB923C" stroke="#1E293B" stroke-width="3"/>`,
+            'Planetarium': `<path d="M12 42 C12 20, 52 20, 52 42 Z" fill="#A78BFA" stroke="#1E293B" stroke-width="3"/><rect x="10" y="42" width="44" height="10" rx="4" fill="#38BDF8" stroke="#1E293B" stroke-width="3"/><circle cx="32" cy="28" r="5" fill="#FACC15"/>`,
+            'Hang out': `<circle cx="23" cy="24" r="8" fill="#FDE68A" stroke="#1E293B" stroke-width="3"/><circle cx="41" cy="24" r="8" fill="#FDBA74" stroke="#1E293B" stroke-width="3"/><path d="M13 48 C13 38, 33 38, 33 48 Z" fill="#38BDF8" stroke="#1E293B" stroke-width="3"/><path d="M31 48 C31 38, 51 38, 51 48 Z" fill="#4ADE80" stroke="#1E293B" stroke-width="3"/>`,
+            'Meet a friend': `<circle cx="22" cy="22" r="7" fill="#FDE68A" stroke="#1E293B" stroke-width="3"/><circle cx="42" cy="22" r="7" fill="#FDE68A" stroke="#1E293B" stroke-width="3"/><path d="M26 36 L38 36" stroke="#FB7185" stroke-width="5" stroke-linecap="round"/><rect x="14" y="32" width="14" height="18" rx="5" fill="#FACC15" stroke="#1E293B" stroke-width="3"/><rect x="36" y="32" width="14" height="18" rx="5" fill="#A78BFA" stroke="#1E293B" stroke-width="3"/>`,
+            'Nature': `<polygon points="24,14 12,38 36,38" fill="#4ADE80" stroke="#1E293B" stroke-width="3"/><rect x="21" y="38" width="6" height="12" fill="#92400E" stroke="#1E293B" stroke-width="2.5"/><circle cx="46" cy="18" r="7" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>`,
+            'Poisonous': `<circle cx="32" cy="32" r="19" fill="#A3E635" stroke="#1E293B" stroke-width="3"/><circle cx="26" cy="28" r="3.5" fill="#1E293B"/><circle cx="38" cy="28" r="3.5" fill="#1E293B"/><path d="M25 40 Q32 34 39 40" fill="none" stroke="#1E293B" stroke-width="3"/>`,
+            'Guide': `<circle cx="32" cy="20" r="8" fill="#FDE68A" stroke="#1E293B" stroke-width="3"/><path d="M20 16 H44 L40 10 H24 Z" fill="#FB923C" stroke="#1E293B" stroke-width="2.5"/><rect x="20" y="31" width="24" height="20" rx="6" fill="#4ADE80" stroke="#1E293B" stroke-width="3"/>`,
+            'Hike': `<polygon points="10,50 28,16 44,50" fill="#94A3B8" stroke="#1E293B" stroke-width="3"/><polygon points="28,50 42,24 56,50" fill="#4ADE80" stroke="#1E293B" stroke-width="3"/><polygon points="28,16 22,27 34,27" fill="#FFF"/>`,
+            'Elbow': `<path d="M18 16 L36 32 L20 48" fill="none" stroke="#FDE68A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 16 L36 32 L20 48" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="32" r="5" fill="#FB7185"/>`,
+            'Napkin': `<polygon points="14,44 32,14 50,44" fill="#FFF" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/><path d="M22 36 H42" stroke="#38BDF8" stroke-width="3"/>`,
+            'Medicine': `<rect x="20" y="18" width="24" height="34" rx="6" fill="#38BDF8" stroke="#1E293B" stroke-width="3"/><rect x="23" y="11" width="18" height="7" rx="2" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/><path d="M32 28 V42 M25 35 H39" stroke="#FFF" stroke-width="4" stroke-linecap="round"/>`,
+            'Sour': `<ellipse cx="32" cy="32" rx="19" ry="14" fill="#FACC15" stroke="#1E293B" stroke-width="3.5"/><circle cx="13" cy="32" r="3" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/><circle cx="51" cy="32" r="3" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>`,
+            'Germs': `<circle cx="32" cy="32" r="14" fill="#4ADE80" stroke="#1E293B" stroke-width="3"/><circle cx="28" cy="30" r="2.5" fill="#1E293B"/><circle cx="36" cy="30" r="2.5" fill="#1E293B"/><line x1="32" y1="12" x2="32" y2="18" stroke="#1E293B" stroke-width="3"/><line x1="32" y1="46" x2="32" y2="52" stroke="#1E293B" stroke-width="3"/><line x1="12" y1="32" x2="18" y2="32" stroke="#1E293B" stroke-width="3"/><line x1="46" y1="32" x2="52" y2="32" stroke="#1E293B" stroke-width="3"/>`,
+            'Secretary': `<rect x="12" y="36" width="40" height="16" rx="4" fill="#FB923C" stroke="#1E293B" stroke-width="3"/><rect x="22" y="20" width="20" height="14" rx="3" fill="#38BDF8" stroke="#1E293B" stroke-width="3"/>`,
+            'College': `<polygon points="10,26 32,14 54,26 32,38" fill="#1E293B"/><rect x="20" y="34" width="24" height="12" rx="4" fill="#A78BFA" stroke="#1E293B" stroke-width="2.5"/><line x1="50" y1="27" x2="50" y2="44" stroke="#FACC15" stroke-width="3"/>`,
+            'Check out': `<rect x="14" y="14" width="26" height="36" rx="4" fill="#4ADE80" stroke="#1E293B" stroke-width="3"/><path d="M42 32 H54 M49 26 L55 32 L49 38" fill="none" stroke="#FB7185" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
+            'Meatballs': `<ellipse cx="32" cy="42" rx="22" ry="8" fill="#E2E8F0" stroke="#1E293B" stroke-width="3"/><circle cx="24" cy="35" r="7" fill="#92400E" stroke="#1E293B" stroke-width="2.5"/><circle cx="39" cy="35" r="7" fill="#92400E" stroke="#1E293B" stroke-width="2.5"/><circle cx="32" cy="27" r="7" fill="#B45309" stroke="#1E293B" stroke-width="2.5"/>`,
+            'Bicycle rack': `<circle cx="18" cy="42" r="9" fill="none" stroke="#38BDF8" stroke-width="3.5"/><circle cx="44" cy="42" r="9" fill="none" stroke="#38BDF8" stroke-width="3.5"/><path d="M18 42 L28 28 L44 42 M28 28 H38" fill="none" stroke="#1E293B" stroke-width="3"/>`,
+            'Sidewalk': `<rect x="10" y="36" width="44" height="16" rx="4" fill="#CBD5E1" stroke="#1E293B" stroke-width="3"/><line x1="24" y1="36" x2="24" y2="52" stroke="#1E293B" stroke-width="2.5"/><line x1="40" y1="36" x2="40" y2="52" stroke="#1E293B" stroke-width="2.5"/>`,
+            'Escalator': `<polygon points="12,50 52,18 52,50" fill="#38BDF8" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/><line x1="12" y1="42" x2="46" y2="14" stroke="#FACC15" stroke-width="5" stroke-linecap="round"/>`,
+            'Picnic': `<rect x="12" y="34" width="40" height="16" rx="4" fill="#FB7185" stroke="#1E293B" stroke-width="3"/><rect x="22" y="20" width="20" height="14" rx="4" fill="#FACC15" stroke="#1E293B" stroke-width="3"/><path d="M26 20 C26 12, 38 12, 38 20" fill="none" stroke="#1E293B" stroke-width="3"/>`
+        };
+        const inner = map[wordKey] || `<circle cx="32" cy="32" r="18" fill="#FACC15" stroke="#1E293B" stroke-width="3"/>`;
+        return `<svg viewBox="0 0 64 64" class="w-full h-full">${inner}</svg>`;
+    }
+
+    /* =======================================================================
+       2. CURRICULUM DATA: ALL 31 WORDS, ALL 9 GRAMMAR RULES & 20 DAYS
+    ======================================================================= */
+    const VOCABULARY_31 = [
+        { en: 'Surf the net', ar: 'يتصفح الإنترنت', ex: 'I surf the net in the evening.' },
+        { en: 'Brush my teeth', ar: 'أفرش أسناني', ex: 'I brush my teeth every morning.' },
+        { en: 'Text a friend', ar: 'يراسل صديقاً', ex: 'She likes to text a friend after school.' },
+        { en: 'Do karate', ar: 'يمارس الكاراتيه', ex: 'They do karate on Monday.' },
+        { en: 'Play volleyball', ar: 'يلعب الكرة الطائرة', ex: 'We play volleyball at the club.' },
+        { en: 'Schedule', ar: 'جدول المواعيد', ex: 'Check your daily schedule before class.' },
+        { en: 'Calendar', ar: 'التقويم', ex: 'Mark the trip date on the calendar.' },
+        { en: 'Astronauts', ar: 'رواد الفضاء', ex: 'Astronauts travel into space in rockets.' },
+        { en: 'Towel', ar: 'منشفة', ex: 'Bring a clean towel to the pool.' },
+        { en: 'Spacesuit', ar: 'بدلة الفضاء', ex: 'An astronaut wears a white spacesuit.' },
+        { en: 'Competition', ar: 'مسابقة', ex: 'Our team won the school competition.' },
+        { en: 'Planetarium', ar: 'القبة الفلكية', ex: 'We saw bright stars at the planetarium.' },
+        { en: 'Hang out', ar: 'يقضي وقتاً ممتعاً', ex: 'Friends hang out at the park.' },
+        { en: 'Meet a friend', ar: 'يقابل صديقاً', ex: 'I will meet a friend at five.' },
+        { en: 'Nature', ar: 'الطبيعة', ex: 'We enjoy walking in green nature.' },
+        { en: 'Poisonous', ar: 'سام', ex: 'Never touch poisonous plants or snakes.' },
+        { en: 'Guide', ar: 'مرشد سياحي', ex: 'The guide showed us the safe trail.' },
+        { en: 'Hike', ar: 'يتنزه سيراً في الجبال', ex: 'We hike up the hill on weekends.' },
+        { en: 'Elbow', ar: 'المرفق (الكوع)', ex: 'She hurt her elbow while running.' },
+        { en: 'Napkin', ar: 'منديل سفرة', ex: 'Put a napkin next to your plate.' },
+        { en: 'Medicine', ar: 'دواء', ex: 'Take your medicine after lunch.' },
+        { en: 'Sour', ar: 'حامض', ex: 'Yellow lemons taste very sour.' },
+        { en: 'Germs', ar: 'جراثيم', ex: 'Wash your hands to remove germs.' },
+        { en: 'Secretary', ar: 'سكرتيرة', ex: 'The secretary answers calls at the office.' },
+        { en: 'College', ar: 'كلية / جامعة', ex: 'My older sister studies at college.' },
+        { en: 'Check out', ar: 'يستعير كتاباً / يغادر', ex: 'You can check out books from the library.' },
+        { en: 'Meatballs', ar: 'كرات اللحم', ex: 'We ate pasta with delicious meatballs.' },
+        { en: 'Bicycle rack', ar: 'حامل الدراجات', ex: 'Park your bike at the bicycle rack.' },
+        { en: 'Sidewalk', ar: 'رصيف المشاة', ex: 'Always walk safely on the sidewalk.' },
+        { en: 'Escalator', ar: 'سلم كهربائي', ex: 'Stand carefully on the mall escalator.' },
+        { en: 'Picnic', ar: 'نزهة خلوية', ex: 'Our family had a sunny picnic.' }
+    ];
+
+    const GRAMMAR_9 = [
+        {
+            id: 'Present simple',
+            title: 'Present simple',
+            ruleText: 'Use Present Simple for daily habits and routines. Add (-s / -es) with (He / She / It).',
+            formula: 'I / You / We / They + V1   |   He / She / It + V1(s)',
+            example: 'She brushes her teeth every day.',
+            question: 'Noura ______ her teeth every morning.',
+            options: ['brushes', 'brushing', 'brushed'],
+            answer: 'brushes'
+        },
+        {
+            id: 'Past simple',
+            title: 'Past simple',
+            ruleText: 'Use Past Simple for finished actions in the past (yesterday, last week).',
+            formula: 'Subject + V2 (visited / played / checked)',
+            example: 'Yesterday, we visited the planetarium.',
+            question: 'Yesterday, the students ______ the planetarium.',
+            options: ['visited', 'visit', 'visiting'],
+            answer: 'visited'
+        },
+        {
+            id: 'Present continuous',
+            title: 'Present continuous',
+            ruleText: 'Use Present Continuous for actions happening right now: (am / is / are) + Verb-ing.',
+            formula: 'am / is / are + Verb-ing',
+            example: 'Look! They are playing volleyball now.',
+            question: 'Look! Sara ______ a friend on her phone now.',
+            options: ['is texting', 'texted', 'texts'],
+            answer: 'is texting'
+        },
+        {
+            id: 'Past continuous',
+            title: 'Past continuous',
+            ruleText: 'Use Past Continuous for an action in progress at a past time: (was / were) + Verb-ing.',
+            formula: 'was / were + Verb-ing',
+            example: 'At 5 pm yesterday, we were hiking in nature.',
+            question: 'At 4 pm yesterday, they ______ in the park.',
+            options: ['were hanging out', 'hang out', 'hung out'],
+            answer: 'were hanging out'
+        },
+        {
+            id: 'Has to',
+            title: 'Has to',
+            ruleText: 'Use (has to + base verb) for obligation with singular subjects (He / She / It).',
+            formula: 'He / She / It + has to + Base Verb',
+            example: 'An astronaut has to wear a spacesuit.',
+            question: 'The secretary ______ answer the office phone.',
+            options: ['has to', 'have to', 'having to'],
+            answer: 'has to'
+        },
+        {
+            id: 'Have to',
+            title: 'Have to',
+            ruleText: 'Use (have to + base verb) for obligation with (I / You / We / They).',
+            formula: 'I / You / We / They + have to + Base Verb',
+            example: 'We have to check our schedule.',
+            question: 'We ______ wash our hands to stop germs.',
+            options: ['have to', 'has to', 'had'],
+            answer: 'have to'
+        },
+        {
+            id: 'Had to',
+            title: 'Had to',
+            ruleText: 'Use (had to + base verb) for past obligation with all subjects.',
+            formula: 'All Subjects + had to + Base Verb',
+            example: 'Yesterday, I had to take medicine.',
+            question: 'Yesterday, Ali hurt his elbow so he ______ rest.',
+            options: ['had to', 'has to', 'have to'],
+            answer: 'had to'
+        },
+        {
+            id: 'Must / mustn’t',
+            title: 'Must / mustn’t',
+            ruleText: 'Use (must) for strong rules and (mustn’t) for prohibition or danger.',
+            formula: 'Subject + must / mustn’t + Base Verb',
+            example: 'You mustn’t touch poisonous plants.',
+            question: 'You ______ touch poisonous plants in nature!',
+            options: ['mustn’t', 'must', 'has to'],
+            answer: 'mustn’t'
+        },
+        {
+            id: 'Object pronouns',
+            title: 'Object pronouns',
+            ruleText: 'Use object pronouns (me, you, him, her, it, us, them) after a verb or preposition.',
+            formula: 'Verb / Preposition + me / him / her / us / them',
+            example: 'The guide helped us on the hike.',
+            question: 'The guide showed ______ the safe mountain trail.',
+            options: ['us', 'we', 'our'],
+            answer: 'us'
+        }
+    ];
+
+    /* 20-Day Structured Plan Covering All 31 Words & All 9 Grammar Rules */
+    const TWENTY_DAYS_PLAN = [
+        { day: 1, title: 'عاداتنا اليومية', words: ['Surf the net', 'Brush my teeth'], grammarId: 'Present simple', story: 'Every morning, Maha brushes her teeth first. In the evening, she likes to surf the net with her mom.' },
+        { day: 2, title: 'أصدقاء ورياضة', words: ['Text a friend', 'Do karate'], grammarId: 'Present simple', story: 'Lama does karate every Monday. After class, she texts a friend to share her medal.' },
+        { day: 3, title: 'فريق الكرة الطائرة', words: ['Play volleyball', 'Schedule'], grammarId: 'Present continuous', story: 'Look at the school court! The girls are playing volleyball now, and the coach is checking the schedule.' },
+        { day: 4, title: 'التقويم والمسابقة', words: ['Calendar', 'Competition'], grammarId: 'Past simple', story: 'Last week, we circled the date on our calendar and joined the big school competition.' },
+        { day: 5, title: 'رحلة القبة الفلكية', words: ['Astronauts', 'Planetarium'], grammarId: 'Past simple', story: 'Yesterday, our class visited the planetarium and learned how astronauts live in space.' },
+        { day: 6, title: 'استعدادات الفضاء', words: ['Spacesuit', 'Towel'], grammarId: 'Has to', story: 'Before training, an astronaut has to wear a heavy spacesuit and carry a small towel.' },
+        { day: 7, title: 'وقت المرح مع الأصدقاء', words: ['Hang out', 'Meet a friend'], grammarId: 'Past continuous', story: 'At five o’clock yesterday, Sara was meeting a friend and they were hanging out at the garden.' },
+        { day: 8, title: 'استكشاف الطبيعة', words: ['Nature', 'Hike'], grammarId: 'Past continuous', story: 'In the morning, our family was hiking through green nature and taking photos of birds.' },
+        { day: 9, title: 'السلامة في الرحلات', words: ['Poisonous', 'Guide'], grammarId: 'Must / mustn’t', story: 'You must listen to the guide in the forest, and you mustn’t touch any poisonous plants.' },
+        { day: 10, title: 'العناية بالصحة', words: ['Elbow', 'Medicine'], grammarId: 'Had to', story: 'Yesterday, Hind fell and hurt her elbow, so she had to take medicine and rest.' },
+        { day: 11, title: 'النظافة والطعام', words: ['Napkin', 'Sour'], grammarId: 'Have to', story: 'We have to use a clean napkin at lunch, especially when eating sour lemon salad.' },
+        { day: 12, title: 'محاربة الجراثيم', words: ['Germs', 'Brush my teeth'], grammarId: 'Must / mustn’t', story: 'To stop germs, you must wash your hands and brush your teeth every day.' },
+        { day: 13, title: 'في الكلية والمكتب', words: ['Secretary', 'College'], grammarId: 'Object pronouns', story: 'At the college office, the friendly secretary greeted us and gave her a welcome map.' },
+        { day: 14, title: 'المكتبة والغداء', words: ['Check out', 'Meatballs'], grammarId: 'Past simple', story: 'After we checked out two storybooks, we ate warm meatballs for lunch.' },
+        { day: 15, title: 'السلامة في الطريق', words: ['Bicycle rack', 'Sidewalk'], grammarId: 'Have to', story: 'Students have to walk on the sidewalk and lock their bikes at the bicycle rack.' },
+        { day: 16, title: 'في المركز التجاري', words: ['Escalator', 'Schedule'], grammarId: 'Must / mustn’t', story: 'You must hold the rail on the escalator and follow your group schedule.' },
+        { day: 17, title: 'نزهة نهاية الأسبوع', words: ['Picnic', 'Nature'], grammarId: 'Object pronouns', story: 'We prepared a sunny picnic in nature, and our teacher joined us with healthy snacks.' },
+        { day: 18, title: 'مراجعة أبطال الفضاء', words: ['Astronauts', 'Spacesuit', 'Planetarium'], grammarId: 'Has to', story: 'Every astronaut has to test the spacesuit before visiting the space station or planetarium.' },
+        { day: 19, title: 'مراجعة صحتي وسلامتي', words: ['Germs', 'Medicine', 'Sidewalk'], grammarId: 'Had to', story: 'Yesterday, we had to walk carefully on the sidewalk and wash away germs before taking medicine.' },
+        { day: 20, title: 'الاحتفال الكبير بالتخرج', words: ['Competition', 'Picnic', 'Meet a friend'], grammarId: 'Present continuous', story: 'Today, we are celebrating the final competition! Everyone is meeting a friend at our victory picnic.' }
+    ];
+
+    const FIVE_ISLANDS_SPEC = [
+        { key: 'vocab', title: 'جزيرة الكلمات', desc: 'Vocabulary & Audio Match', icon: 'vocabIsland', bg: 'bg-[#BAE6FD]' },
+        { key: 'grammar', title: 'جزيرة القواعد', desc: 'Grammar & Visual Rule', icon: 'grammarIsland', bg: 'bg-[#E9D5FF]' },
+        { key: 'listen', title: 'جزيرة الاستماع', desc: 'Listen & Identify', icon: 'listenIsland', bg: 'bg-[#FECDD3]' },
+        { key: 'read', title: 'جزيرة القراءة', desc: 'Mini Story & Check', icon: 'readIsland', bg: 'bg-[#BBF7D0]' },
+        { key: 'write', title: 'جزيرة الكتابة', desc: 'Sentence Order & Spelling', icon: 'writeIsland', bg: 'bg-[#FEF08A]' }
+    ];
+
+    /* =======================================================================
+       3. AVATAR CUSTOMIZATION & AUTOMATIC UNLOCKABLE GIFTS CATALOG
+    ======================================================================= */
+    const SKIN_TONES = [
+        { id: 's1', name: 'فاتح دافئ', hex: '#FDE68A' },
+        { id: 's2', name: 'قمحي', hex: '#FCD34D' },
+        { id: 's3', name: 'حنطي', hex: '#FDBA74' },
+        { id: 's4', name: 'برونزي', hex: '#D97706' },
+        { id: 's5', name: 'أسمر جميل', hex: '#92400E' }
+    ];
+
+    const AVATAR_CATALOG = {
+        hair: [
+            { id: 'h_bob', name: 'قصة بوب لطيفة', color: '#1E293B', starter: true },
+            { id: 'h_pigtails', name: 'ضفيرتان مرحتان', color: '#78350F', starter: true },
+            { id: 'h_long', name: 'شعر طويل منسدل', color: '#451A03', starter: false },
+            { id: 'h_ponytail', name: 'ذيل حصان رياضي', color: '#B45309', starter: false },
+            { id: 'h_curls', name: 'تموجات ذهبية', color: '#D97706', starter: false },
+            { id: 'h_starbraid', name: 'تسريحة النجوم', color: '#581C87', starter: false }
+        ],
+        outfit: [
+            { id: 'o_sky', name: 'زي السماء المرح', color: '#38BDF8', accent: '#FACC15', starter: true },
+            { id: 'o_meadow', name: 'فستان المروج', color: '#4ADE80', accent: '#FFFFFF', starter: true },
+            { id: 'o_coral', name: 'سترة المغامرة', color: '#FB7185', accent: '#FACC15', starter: false },
+            { id: 'o_purple', name: 'زي الفلكية', color: '#A78BFA', accent: '#38BDF8', starter: false },
+            { id: 'o_sunny', name: 'طقم الشمس المشرق', color: '#FACC15', accent: '#FB923C', starter: false },
+            { id: 'o_royal', name: 'فستان التميز الملكي', color: '#818CF8', accent: '#FACC15', starter: false }
+        ],
+        acc: [
+            { id: 'a_none', name: 'بدون إكسسوار', starter: true },
+            { id: 'a_bow', name: 'فيونكة البطلة', starter: true },
+            { id: 'a_crown', name: 'تاج النجوم الذهبي', starter: false },
+            { id: 'a_glasses', name: 'نظارة المستكشفة', starter: false },
+            { id: 'a_headset', name: 'سماعة الصوتيات', starter: false },
+            { id: 'a_astro', name: 'خوذة الفضاء', starter: false }
+        ],
+        bg: [
+            { id: 'bg_sky', name: 'سماء الجزر', hex: '#BAE6FD' },
+            { id: 'bg_meadow', name: 'مروج الربيع', hex: '#BBF7D0' },
+            { id: 'bg_sun', name: 'شمس الصباح', hex: '#FEF08A' },
+            { id: 'bg_lavender', name: 'حديقة البنفسج', hex: '#E9D5FF' }
+        ]
+    };
+
+    const ALL_GIFT_POOL = [
+        ...AVATAR_CATALOG.hair.filter(x => !x.starter).map(x => ({ ...x, category: 'hair', catLabel: 'تسريحة شعر جديدة' })),
+        ...AVATAR_CATALOG.outfit.filter(x => !x.starter).map(x => ({ ...x, category: 'outfit', catLabel: 'زي جديد للشخصية' })),
+        ...AVATAR_CATALOG.acc.filter(x => !x.starter).map(x => ({ ...x, category: 'acc', catLabel: 'إكسسوار مميز' }))
+    ];
+
+    function renderCharacterSVG(av, small = false) {
+        const skinObj = SKIN_TONES.find(s => s.id === av.skin) || SKIN_TONES[0];
+        const hairObj = AVATAR_CATALOG.hair.find(h => h.id === av.hair) || AVATAR_CATALOG.hair[0];
+        const outObj = AVATAR_CATALOG.outfit.find(o => o.id === av.outfit) || AVATAR_CATALOG.outfit[0];
+        const skin = skinObj.hex;
+        const hCol = hairObj.color;
+
+        let backHair = '';
+        let frontHair = '';
+        if (av.hair === 'h_bob') {
+            backHair = `<path d="M52 88 C52 44, 148 44, 148 88 L152 135 C135 142, 65 142, 48 135 Z" fill="${hCol}" stroke="#1E293B" stroke-width="4.5"/>`;
+            frontHair = `<path d="M58 84 C65 56, 135 56, 142 84 C122 72, 78 72, 58 84 Z" fill="${hCol}" stroke="#1E293B" stroke-width="4"/>`;
+        } else if (av.hair === 'h_pigtails') {
+            backHair = `
+                <circle cx="46" cy="86" r="22" fill="${hCol}" stroke="#1E293B" stroke-width="4.5"/>
+                <circle cx="154" cy="86" r="22" fill="${hCol}" stroke="#1E293B" stroke-width="4.5"/>
+                <path d="M56 84 C56 44, 144 44, 144 84 Z" fill="${hCol}" stroke="#1E293B" stroke-width="4.5"/>`;
+            frontHair = `<path d="M60 82 Q100 64 140 82 Q120 55 100 55 Q80 55 60 82 Z" fill="${hCol}" stroke="#1E293B" stroke-width="4"/>`;
+        } else if (av.hair === 'h_long') {
+            backHair = `<path d="M50 86 C50 40, 150 40, 150 86 L158 178 C130 186, 70 186, 42 178 Z" fill="${hCol}" stroke="#1E293B" stroke-width="4.5"/>`;
+            frontHair = `<path d="M58 84 C70 55, 130 55, 142 84 C118 70, 82 70, 58 84 Z" fill="${hCol}" stroke="#1E293B" stroke-width="4"/>`;
+        } else if (av.hair === 'h_ponytail') {
+            backHair = `
+                <path d="M132 58 C166 52, 174 102, 152 126 C140 112, 136 86, 132 58 Z" fill="${hCol}" stroke="#1E293B" stroke-width="4.5"/>
+                <path d="M56 86 C56 44, 144 44, 144 86 Z" fill="${hCol}" stroke="#1E293B" stroke-width="4.5"/>`;
+            frontHair = `<path d="M58 84 C72 56, 128 56, 142 84 Q100 72 58 84 Z" fill="${hCol}" stroke="#1E293B" stroke-width="4"/>`;
+        } else if (av.hair === 'h_curls') {
+            backHair = `
+                <circle cx="52" cy="96" r="18" fill="${hCol}" stroke="#1E293B" stroke-width="4"/>
+                <circle cx="148" cy="96" r="18" fill="${hCol}" stroke="#1E293B" stroke-width="4"/>
+                <circle cx="54" cy="124" r="18" fill="${hCol}" stroke="#1E293B" stroke-width="4"/>
+                <circle cx="146" cy="124" r="18" fill="${hCol}" stroke="#1E293B" stroke-width="4"/>
+                <path d="M56 84 C56 42, 144 42, 144 84 Z" fill="${hCol}" stroke="#1E293B" stroke-width="4.5"/>`;
+            frontHair = `<path d="M60 82 Q100 62 140 82 Q125 52 100 52 Q75 52 60 82 Z" fill="${hCol}" stroke="#1E293B" stroke-width="4"/>`;
+        } else {
+            backHair = `<path d="M50 86 C50 40, 150 40, 150 86 L154 164 L46 164 Z" fill="${hCol}" stroke="#1E293B" stroke-width="4.5"/>`;
+            frontHair = `<path d="M58 84 C72 56, 128 56, 142 84 Q100 68 58 84 Z" fill="${hCol}" stroke="#1E293B" stroke-width="4"/>
+                        <polygon points="100,45 104,54 114,55 106,61 108,71 100,66 92,71 94,61 86,55 96,54" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>`;
+        }
+
+        let accSVG = '';
+        if (av.acc === 'a_bow') {
+            accSVG = `
+                <path d="M100 50 C82 34, 72 52, 92 56 Z" fill="#FB7185" stroke="#1E293B" stroke-width="3.5"/>
+                <path d="M100 50 C118 34, 128 52, 108 56 Z" fill="#FB7185" stroke="#1E293B" stroke-width="3.5"/>
+                <circle cx="100" cy="51" r="6" fill="#FACC15" stroke="#1E293B" stroke-width="3"/>`;
+        } else if (av.acc === 'a_crown') {
+            accSVG = `<polygon points="72,54 78,30 90,44 100,24 110,44 122,30 128,54" fill="#FACC15" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>`;
+        } else if (av.acc === 'a_glasses') {
+            accSVG = `
+                <circle cx="83" cy="96" r="14" fill="#E0F2FE" fill-opacity="0.45" stroke="#1E293B" stroke-width="3.5"/>
+                <circle cx="117" cy="96" r="14" fill="#E0F2FE" fill-opacity="0.45" stroke="#1E293B" stroke-width="3.5"/>
+                <line x1="97" y1="96" x2="103" y2="96" stroke="#1E293B" stroke-width="3.5"/>`;
+        } else if (av.acc === 'a_headset') {
+            accSVG = `
+                <path d="M54 94 V82 C54 44, 146 44, 146 82 V94" fill="none" stroke="#1E293B" stroke-width="6"/>
+                <rect x="44" y="84" width="14" height="24" rx="7" fill="#38BDF8" stroke="#1E293B" stroke-width="3.5"/>
+                <rect x="142" y="84" width="14" height="24" rx="7" fill="#38BDF8" stroke="#1E293B" stroke-width="3.5"/>`;
+        } else if (av.acc === 'a_astro') {
+            accSVG = `<circle cx="100" cy="94" r="54" fill="#7DD3FC" fill-opacity="0.25" stroke="#1E293B" stroke-width="4"/>`;
+        }
+
+        return `
+        <svg viewBox="0 0 200 215" class="w-full h-full">
+            ${backHair}
+            <!-- Shoulders & Outfit -->
+            <path d="M46 205 C48 156, 152 156, 154 205 Z" fill="${outObj.color}" stroke="#1E293B" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M82 158 L100 176 L118 158" fill="${outObj.accent}" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+            <polygon points="100,178 104,186 113,187 106,193 108,201 100,197 92,201 94,193 87,187 96,186" fill="${outObj.accent}" stroke="#1E293B" stroke-width="2.5"/>
+            <!-- Neck -->
+            <rect x="90" y="136" width="20" height="24" rx="8" fill="${skin}" stroke="#1E293B" stroke-width="4"/>
+            <!-- Toca Boca Style Head -->
+            <rect x="58" y="56" width="84" height="86" rx="40" fill="${skin}" stroke="#1E293B" stroke-width="4.5"/>
+            ${frontHair}
+            <!-- Rosy Cheeks -->
+            <ellipse cx="74" cy="110" rx="7" ry="4.5" fill="#FB7185" fill-opacity="0.55"/>
+            <ellipse cx="126" cy="110" rx="7" ry="4.5" fill="#FB7185" fill-opacity="0.55"/>
+            <!-- Cute Eyes -->
+            <circle cx="83" cy="96" r="6" fill="#1E293B"/>
+            <circle cx="81" cy="94" r="2.2" fill="#FFFFFF"/>
+            <circle cx="117" cy="96" r="6" fill="#1E293B"/>
+            <circle cx="115" cy="94" r="2.2" fill="#FFFFFF"/>
+            <!-- Happy Smile -->
+            <path d="M91 114 Q100 123 109 114" fill="none" stroke="#1E293B" stroke-width="3.8" stroke-linecap="round"/>
+            ${accSVG}
+        </svg>`;
+    }
+
+    function renderGiftPreviewSVG(gift) {
+        if (gift.category === 'hair') {
+            return renderCharacterSVG({ skin: 's1', hair: gift.id, outfit: 'o_sky', acc: 'a_none', bg: 'bg_sky' });
+        }
+        if (gift.category === 'outfit') {
+            return renderCharacterSVG({ skin: 's1', hair: 'h_bob', outfit: gift.id, acc: 'a_none', bg: 'bg_sky' });
+        }
+        return renderCharacterSVG({ skin: 's1', hair: 'h_bob', outfit: 'o_sky', acc: gift.id, bg: 'bg_sky' });
+    }
+
+    /* =======================================================================
+       4. WEB AUDIO SOUND EFFECTS (NON-MUSICAL CLAPPING/CHIMES) & TTS
+    ======================================================================= */
+    let audioMuted = false;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+        if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+        return audioCtx;
+    }
+
+    function toggleAudioMute() {
+        audioMuted = !audioMuted;
+        document.getElementById('nav-icon-sound').innerHTML = gameIcon(audioMuted ? 'muted' : 'sound');
+        showToast(audioMuted ? 'تم كتم المؤثرات الصوتية' : 'تم تفعيل المؤثرات الصوتية');
+    }
+
+    function playClapChime() {
+        if (audioMuted) return;
+        try {
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            for (let i = 0; i < 6; i++) {
+                const start = now + i * 0.075;
+                const bufferSize = ctx.sampleRate * 0.05;
+                const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let j = 0; j < bufferSize; j++) {
+                    data[j] = (Math.random() * 2 - 1) * Math.exp(-j / (bufferSize * 0.35));
+                }
+                const noise = ctx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 1100 + (i % 3) * 250;
+
+                const gain = ctx.createGain();
+                gain.gain.setValueAtTime(0.28, start);
+                gain.gain.exponentialRampToValueAtTime(0.01, start + 0.05);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+                noise.start(start);
+            }
+        } catch (e) {}
+    }
+
+    function playGentleBump() {
+        if (audioMuted) return;
+        try {
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(190, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(120, ctx.currentTime + 0.16);
+            gain.gain.setValueAtTime(0.2, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.17);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.18);
+        } catch (e) {}
+    }
+
+    function speakEnglish(text, rate = 0.95) {
+        if (!('speechSynthesis' in window)) {
+            showToast('المتصفح لا يدعم النطق الصوتي الآلي', 'warn');
+            return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = rate;
+        utter.pitch = 1.08;
+        window.speechSynthesis.speak(utter);
+    }
+
+    /* =======================================================================
+       5. PERSISTENT STATE MANAGEMENT (LOCALSTORAGE)
+    ======================================================================= */
+    const STORAGE_KEY = 'TOP_STARS_5_ADVENTURE_STATE_V2';
+
+    const SAMPLE_RECORDS = [
+        { name: 'سارة الغامدي', classSection: '5A', diagnosticScore: 8, unlockedDay: 6, stagesDone: 25, stars: 260, giftsCount: 12, weakRules: ['Has to'], isSample: true },
+        { name: 'جود القحطاني', classSection: '5B', diagnosticScore: 6, unlockedDay: 4, stagesDone: 17, stars: 180, giftsCount: 10, weakRules: ['Past simple', 'Must / mustn’t'], isSample: true },
+        { name: 'ليان الشهري', classSection: '5C', diagnosticScore: 9, unlockedDay: 8, stagesDone: 36, stars: 375, giftsCount: 12, weakRules: [], isSample: true }
+    ];
+
+    let appState = {
+        activeId: null,
+        students: []
+    };
+
+    let draftAvatar = {
+        skin: 's1',
+        hair: 'h_bob',
+        outfit: 'o_sky',
+        acc: 'a_bow',
+        bg: 'bg_sky'
+    };
+
+    let draftClassSection = '5A';
+    let selectedDayNumber = 1;
+    let previewAllDays = false;
+    let activeStageContext = null;
+    let lastUnlockedGift = null;
+
+    function todayDateString() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+    }
+
+    function newStudentRecord(name, classSection) {
+        return {
+            id: 'stu_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            name: name.trim(),
+            classSection: classSection || '5A',
             stars: 0,
-            gems: 0,
-            crowns: 0,
-            unlockedItems: { skin: ['fair'], hair: ['buns'], outfit: ['hoodie'], accessory: ['none'] },
-            avatar: { skin: 'fair', hair: 'buns', outfit: 'hoodie', accessory: 'none' },
-            currentWorld: 'sound_island',
-            unlocked: { sound_island: 1, word_island: 1, story_city: 1, grammar_cavern: 1, quiz_arena: 1 },
-            completed: { sound_island: [], word_island: [], story_city: [], grammar_cavern: [], quiz_arena: [] },
-            reviewBox: []
+            diagnosticDone: false,
+            diagnosticScore: 0,
+            weakRules: [],
+            unlockedDay: 1,
+            completedDateForDay: null,
+            completedStages: {},
+            unlockedGifts: [],
+            avatar: JSON.parse(JSON.stringify(draftAvatar))
         };
+    }
 
-        function saveCurrentStudentCloud() {
-            if (!currentUser || !currentUser.username) return;
-            var u = currentUser.username.toLowerCase();
-            var idx = allStudentsCache.findIndex(function(s) { return s.username && s.username.toLowerCase() === u; });
-            if (idx !== -1) {
-                allStudentsCache[idx] = JSON.parse(JSON.stringify(currentUser));
-            } else {
-                allStudentsCache.push(JSON.parse(JSON.stringify(currentUser)));
-            }
-            saveLocalStudents();
-        }
-
-        function getBuiltInOrCachedStudent(u, p) {
-            var cached = allStudentsCache.find(function(s) {
-                return s.username && s.username.toLowerCase() === u && String(s.password) === String(p);
-            });
-            if (cached) return JSON.parse(JSON.stringify(cached));
-
-            var match = u.match(/^star(\d{2})$/);
-            if (match) {
-                var num = parseInt(match[1], 10);
-                if (num >= 1 && num <= 76) {
-                    var expectedPass = String(1000 + num * 13);
-                    if (p === expectedPass) {
-                        var classes = ['5A', '5B', '5C'];
-                        return {
-                            name: 'طالبة ' + match[1],
-                            username: u,
-                            password: expectedPass,
-                            classRoom: classes[(num - 1) % 3],
-                            stars: 0,
-                            gems: 0,
-                            crowns: 0,
-                            unlockedItems: { skin: ['fair'], hair: ['buns'], outfit: ['hoodie'], accessory: ['none'] },
-                            avatar: { skin: 'fair', hair: 'buns', outfit: 'hoodie', accessory: 'none' },
-                            currentWorld: 'sound_island',
-                            unlocked: { sound_island: 1, word_island: 1, story_city: 1, grammar_cavern: 1, quiz_arena: 1 },
-                            completed: { sound_island: [], word_island: [], story_city: [], grammar_cavern: [], quiz_arena: [] },
-                            reviewBox: []
-                        };
-                    }
+    function loadAppState() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && Array.isArray(parsed.students)) {
+                    appState = parsed;
                 }
             }
+        } catch (e) {}
+    }
+
+    function saveAppState() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (e) {}
+    }
+
+    function currentStudent() {
+        if (!appState.activeId) return null;
+        return appState.students.find(s => s.id === appState.activeId) || null;
+    }
+
+    function checkCalendarDailyUnlock(stu) {
+        if (!stu) return;
+        const today = todayDateString();
+        if (stu.completedDateForDay && stu.completedDateForDay < today && stu.unlockedDay < 20) {
+            stu.unlockedDay += 1;
+            stu.completedDateForDay = null;
+            saveAppState();
+        }
+    }
+
+    function totalStagesDone(stu) {
+        if (!stu || !stu.completedStages) return 0;
+        return Object.keys(stu.completedStages).length;
+    }
+
+    function showToast(msg, type = 'ok') {
+        const container = document.getElementById('toast-container');
+        const bg = type === 'warn' ? 'bg-[#FCA5A5]' : type === 'info' ? 'bg-[#38BDF8]' : 'bg-[#4ADE80]';
+        const el = document.createElement('div');
+        el.className = `${bg} text-[#1E293B] border-[3px] border-[#1E293B] shadow-[0_4px_0_#1E293B] rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-black text-center pop-in`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+            el.style.opacity = '0';
+            el.style.transition = 'opacity 0.25s';
+            setTimeout(() => el.remove(), 260);
+        }, 2800);
+    }
+
+    /* =======================================================================
+       6. SCREEN NAVIGATION & TOP HUD REFRESH
+    ======================================================================= */
+    function switchScreen(screenName) {
+        const screens = ['avatar', 'diagnostic', 'map', 'stage', 'teacher'];
+        screens.forEach(s => {
+            document.getElementById(`screen-${s}`).classList.add('hidden');
+        });
+        document.getElementById(`screen-${screenName}`).classList.remove('hidden');
+
+        if (screenName === 'avatar') {
+            renderSavedProfilesList();
+            renderAvatarScreen();
+        } else if (screenName === 'diagnostic') {
+            renderDiagnosticScreen();
+        } else if (screenName === 'map') {
+            renderMapScreen();
+        } else if (screenName === 'teacher') {
+            renderTeacherDashboard();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function refreshTopBar() {
+        const stu = currentStudent();
+        const pill = document.getElementById('hud-student-pill');
+        if (!stu) {
+            pill.classList.add('hidden');
+            pill.classList.remove('flex');
+            return;
+        }
+        checkCalendarDailyUnlock(stu);
+        pill.classList.remove('hidden');
+        pill.classList.add('flex');
+        document.getElementById('hud-student-name').textContent = stu.name;
+        document.getElementById('hud-student-class').textContent = stu.classSection;
+        document.getElementById('hud-stars-count').textContent = stu.stars || 0;
+        document.getElementById('hud-gifts-count').textContent = (stu.unlockedGifts || []).length;
+        document.getElementById('hud-mini-avatar').innerHTML = renderCharacterSVG(stu.avatar, true);
+    }
+
+    /* =======================================================================
+       7. SCREEN 1: AVATAR STUDIO & WARDROBE RENDERING
+    ======================================================================= */
+    function isItemUnlocked(category, itemObj, stu) {
+        if (itemObj.starter) return true;
+        if (!stu || !Array.isArray(stu.unlockedGifts)) return false;
+        return stu.unlockedGifts.includes(itemObj.id);
+    }
+
+    function renderSavedProfilesList() {
+        const banner = document.getElementById('saved-profiles-banner');
+        const grid = document.getElementById('saved-profiles-grid');
+        if (!appState.students.length) {
+            banner.classList.add('hidden');
+            return;
+        }
+        banner.classList.remove('hidden');
+        grid.innerHTML = appState.students.map(s => {
+            const isActive = s.id === appState.activeId;
+            const done = totalStagesDone(s);
+            return `
+            <div onclick="activateSavedStudent('${s.id}')" class="game-card-sm ${isActive ? 'bg-[#BAE6FD]' : 'bg-white'} p-3 flex items-center gap-3 cursor-pointer hover:brightness-105 transition">
+                <div class="w-12 h-12 rounded-2xl bg-[#FFFBEB] border-2 border-[#1E293B] overflow-hidden shrink-0">
+                    ${renderCharacterSVG(s.avatar, true)}
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-black text-sm text-[#1E293B] truncate">${s.name}</span>
+                        <span class="en-font text-[11px] font-bold bg-[#FACC15] px-1.5 rounded border border-[#1E293B]">${s.classSection}</span>
+                    </div>
+                    <p class="text-[11px] font-bold text-[#475569]">اليوم ${s.unlockedDay} • ${done}/100 جزيرة • ${s.stars} نجمة</p>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function activateSavedStudent(id) {
+        const found = appState.students.find(s => s.id === id);
+        if (!found) return;
+        appState.activeId = found.id;
+        checkCalendarDailyUnlock(found);
+        draftAvatar = JSON.parse(JSON.stringify(found.avatar));
+        draftClassSection = found.classSection;
+        selectedDayNumber = found.unlockedDay || 1;
+        saveAppState();
+        refreshTopBar();
+        renderSavedProfilesList();
+        renderAvatarScreen();
+        showToast(`أهلاً بعودتكِ يا ${found.name}! تم تحميل تقدمكِ`);
+    }
+
+    function prepareNewStudentForm() {
+        appState.activeId = null;
+        document.getElementById('student-name-input').value = '';
+        draftAvatar = { skin: 's1', hair: 'h_bob', outfit: 'o_sky', acc: 'a_bow', bg: 'bg_sky' };
+        selectClassSection('5A');
+        refreshTopBar();
+        renderSavedProfilesList();
+        renderAvatarScreen();
+        showToast('أدخلي اسم الطالبة الجديدة وصمّمي شخصيتها', 'info');
+    }
+
+    function selectClassSection(cls) {
+        draftClassSection = cls;
+        document.querySelectorAll('.class-choice-btn').forEach(btn => {
+            const active = btn.getAttribute('data-cls') === cls;
+            btn.className = `class-choice-btn game-btn ${active ? 'bg-[#FACC15]' : 'bg-white'} text-[#1E293B] en-font font-bold py-2.5 rounded-2xl text-base`;
+        });
+    }
+
+    function selectAvatarOption(category, id) {
+        const stu = currentStudent();
+        if (category !== 'skin' && category !== 'bg') {
+            const itemObj = AVATAR_CATALOG[category].find(x => x.id === id);
+            if (itemObj && !isItemUnlocked(category, itemObj, stu)) {
+                playGentleBump();
+                showToast('هذه الهدية مغلقة! أكملي أي جزيرة لفتح هدايا جديدة', 'warn');
+                return;
+            }
+        }
+        draftAvatar[category] = id;
+        if (stu) {
+            stu.avatar = JSON.parse(JSON.stringify(draftAvatar));
+            saveAppState();
+            refreshTopBar();
+        }
+        renderAvatarScreen();
+    }
+
+    function renderAvatarScreen() {
+        const stu = currentStudent();
+        if (stu) {
+            document.getElementById('student-name-input').value = stu.name;
+            selectClassSection(stu.classSection);
+            document.getElementById('studio-unlocked-badge').textContent = `الهدايا المفتوحة: ${(stu.unlockedGifts || []).length}`;
+        } else {
+            document.getElementById('studio-unlocked-badge').textContent = 'الهدايا المفتوحة: 0';
+        }
+
+        const bgObj = AVATAR_CATALOG.bg.find(b => b.id === draftAvatar.bg) || AVATAR_CATALOG.bg[0];
+        const frame = document.getElementById('avatar-preview-frame');
+        frame.style.backgroundColor = bgObj.hex;
+        document.getElementById('avatar-live-svg').innerHTML = renderCharacterSVG(draftAvatar);
+
+        document.getElementById('wardrobe-skin-grid').innerHTML = SKIN_TONES.map(s => {
+            const active = draftAvatar.skin === s.id;
+            return `<button type="button" onclick="selectAvatarOption('skin','${s.id}')"
+                class="game-btn px-3 py-2 rounded-2xl flex items-center gap-2 ${active ? 'ring-4 ring-[#1E293B] bg-[#FACC15]' : 'bg-white'}">
+                <span class="w-5 h-5 rounded-full border-2 border-[#1E293B]" style="background:${s.hex}"></span>
+                <span class="text-xs font-black text-[#1E293B]">${s.name}</span>
+            </button>`;
+        }).join('');
+
+        ['hair', 'outfit', 'acc'].forEach(cat => {
+            const container = document.getElementById(`wardrobe-${cat}-grid`);
+            container.innerHTML = AVATAR_CATALOG[cat].map(item => {
+                const unlocked = isItemUnlocked(cat, item, stu);
+                const active = draftAvatar[cat] === item.id;
+                return `<button type="button" onclick="selectAvatarOption('${cat}','${item.id}')"
+                    class="game-btn p-2.5 rounded-2xl text-right flex items-center justify-between gap-2 ${active ? 'bg-[#FACC15]' : unlocked ? 'bg-white' : 'bg-[#E2E8F0]'}">
+                    <span class="text-xs font-black text-[#1E293B] leading-snug">${item.name}</span>
+                    <span class="w-5 h-5 shrink-0">${unlocked ? gameIcon('check') : gameIcon('lock')}</span>
+                </button>`;
+            }).join('');
+        });
+
+        document.getElementById('wardrobe-bg-grid').innerHTML = AVATAR_CATALOG.bg.map(bg => {
+            const active = draftAvatar.bg === bg.id;
+            return `<button type="button" onclick="selectAvatarOption('bg','${bg.id}')"
+                class="game-btn p-2.5 rounded-2xl flex items-center gap-2 ${active ? 'bg-[#FACC15]' : 'bg-white'}">
+                <span class="w-5 h-5 rounded-lg border-2 border-[#1E293B] shrink-0" style="background:${bg.hex}"></span>
+                <span class="text-xs font-black text-[#1E293B]">${bg.name}</span>
+            </button>`;
+        }).join('');
+    }
+
+    function ensureStudentSaved() {
+        const rawName = document.getElementById('student-name-input').value.trim();
+        if (!rawName) {
+            playGentleBump();
+            showToast('اكتبي اسم الطالبة أولاً لحفظ تقدمها', 'warn');
+            document.getElementById('student-name-input').focus();
             return null;
         }
 
-        window.doLogin = function(user, pass) {
-            soundSystem.playClick();
-            var u = (user || '').trim().toLowerCase();
-            var p = (pass || '').trim();
-            var err = document.getElementById('login-error');
-            if (err) err.classList.add('hidden');
-
-            if (u === 'teacher') {
-                if (p === '0000') {
-                    document.getElementById('login-screen').classList.add('hidden');
-                    document.getElementById('student-app').classList.add('hidden');
-                    document.getElementById('teacher-app').classList.remove('hidden');
-                    renderTeacherPanel();
-                    return;
-                } else {
-                    if (err) {
-                        err.textContent = 'كلمة مرور المعلمة غير صحيحة!';
-                        err.classList.remove('hidden');
-                    }
-                    return;
-                }
+        let stu = currentStudent();
+        if (stu) {
+            stu.name = rawName;
+            stu.classSection = draftClassSection;
+            stu.avatar = JSON.parse(JSON.stringify(draftAvatar));
+        } else {
+            const existing = appState.students.find(
+                s => s.name.toLowerCase() === rawName.toLowerCase() && s.classSection === draftClassSection
+            );
+            if (existing) {
+                stu = existing;
+                stu.avatar = JSON.parse(JSON.stringify(draftAvatar));
+                appState.activeId = stu.id;
+            } else {
+                stu = newStudentRecord(rawName, draftClassSection);
+                appState.students.unshift(stu);
+                appState.activeId = stu.id;
             }
+        }
+        checkCalendarDailyUnlock(stu);
+        selectedDayNumber = stu.unlockedDay || 1;
+        saveAppState();
+        refreshTopBar();
+        return stu;
+    }
 
-            var foundStudent = getBuiltInOrCachedStudent(u, p);
-            if (foundStudent) {
-                currentUser = foundStudent;
-                ensureUserDefaults();
-                saveCurrentStudentCloud();
-                enterStudentMode();
-                return;
-            }
+    function saveProfileAndGoDiagnostic() {
+        const stu = ensureStudentSaved();
+        if (!stu) return;
+        playClapChime();
+        showToast(`تم حفظ بطاقة ${stu.name}! لنبدأ التشخيص القبلي`);
+        switchScreen('diagnostic');
+    }
 
-            if (err) {
-                err.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة! تأكدي من البيانات المدخلة.';
-                err.classList.remove('hidden');
+    function saveProfileAndGoMap() {
+        const stu = ensureStudentSaved();
+        if (!stu) return;
+        playClapChime();
+        showToast(`أهلاً بكِ يا ${stu.name}! تقدمكِ محفوظ تلقائياً`);
+        switchScreen('map');
+    }
+
+    /* =======================================================================
+       8. SCREEN 2: DIAGNOSTIC PRE-TEST (100% ENGLISH QUESTIONS & CHOICES)
+    ======================================================================= */
+    const DIAGNOSTIC_QUESTIONS = [
+        {
+            ruleId: 'Present simple',
+            prompt: '1. Choose the correct verb: She ______ her teeth every morning.',
+            options: ['brushes', 'brushing', 'brushed'],
+            answer: 'brushes'
+        },
+        {
+            ruleId: 'Past simple',
+            prompt: '2. Choose the correct past verb: Yesterday, we ______ the planetarium.',
+            options: ['visited', 'visit', 'visiting'],
+            answer: 'visited'
+        },
+        {
+            ruleId: 'Has to',
+            prompt: '3. Complete the sentence: An astronaut ______ wear a spacesuit.',
+            options: ['has to', 'have to', 'having'],
+            answer: 'has to'
+        },
+        {
+            ruleId: 'Must / mustn’t',
+            prompt: '4. Choose the correct safety word: You ______ touch poisonous plants!',
+            options: ['mustn’t', 'must', 'have'],
+            answer: 'mustn’t'
+        },
+        {
+            ruleId: 'Object pronouns',
+            prompt: '5. Choose the correct object pronoun: The guide helped ______ on the hike.',
+            options: ['us', 'we', 'our'],
+            answer: 'us'
+        }
+    ];
+
+    let diagAnswers = {};
+
+    function renderDiagnosticScreen() {
+        diagAnswers = {};
+        document.getElementById('diag-result-area').classList.add('hidden');
+        const area = document.getElementById('diag-quiz-area');
+        area.classList.remove('hidden');
+        area.setAttribute('dir', 'ltr');
+
+        area.innerHTML = DIAGNOSTIC_QUESTIONS.map((q, idx) => `
+            <div class="bg-white border-[2.5px] border-[#1E293B] rounded-2xl p-4 space-y-3 text-left">
+                <p class="en-font font-bold text-sm sm:text-base text-[#1E293B]">${q.prompt}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    ${q.options.map(opt => `
+                        <button type="button" onclick="pickDiagAnswer(${idx}, '${opt.replace(/'/g, "\\'")}')" id="diag-opt-${idx}-${opt}"
+                            class="diag-opt-btn-${idx} game-btn bg-[#E0F2FE] text-[#1E293B] en-font font-bold py-2.5 px-4 rounded-2xl text-sm">
+                            ${opt}
+                        </button>
+                    `).join('')}
+                </div>
+            </div>
+        `).join('') + `
+            <div class="pt-2 text-center">
+                <button onclick="submitDiagnosticQuiz()" class="game-btn bg-[#4ADE80] text-[#1E293B] en-font font-bold text-base px-8 py-3.5 rounded-2xl">
+                    Submit Diagnostic Quiz
+                </button>
+            </div>
+        `;
+    }
+
+    function pickDiagAnswer(idx, opt) {
+        diagAnswers[idx] = opt;
+        document.querySelectorAll(`.diag-opt-btn-${idx}`).forEach(b => {
+            b.className = `diag-opt-btn-${idx} game-btn ${b.textContent.trim() === opt ? 'bg-[#FACC15]' : 'bg-[#E0F2FE]'} text-[#1E293B] en-font font-bold py-2.5 px-4 rounded-2xl text-sm`;
+        });
+    }
+
+    function submitDiagnosticQuiz() {
+        if (Object.keys(diagAnswers).length < DIAGNOSTIC_QUESTIONS.length) {
+            playGentleBump();
+            showToast('أجيبي عن جميع الأسئلة الخمسة أولاً', 'warn');
+            return;
+        }
+
+        let score = 0;
+        const weak = [];
+        DIAGNOSTIC_QUESTIONS.forEach((q, idx) => {
+            if (diagAnswers[idx] === q.answer) {
+                score++;
+            } else {
+                weak.push(q.ruleId);
             }
+        });
+
+        const stu = currentStudent();
+        if (stu) {
+            stu.diagnosticDone = true;
+            stu.diagnosticScore = Math.round((score / DIAGNOSTIC_QUESTIONS.length) * 9);
+            stu.weakRules = weak;
+            stu.stars += 15;
+            saveAppState();
+            refreshTopBar();
+        }
+
+        playClapChime();
+        document.getElementById('diag-quiz-area').classList.add('hidden');
+        const resBox = document.getElementById('diag-result-area');
+        resBox.classList.remove('hidden');
+        document.getElementById('diag-result-title').textContent = `نتيجتكِ في التشخيص: ${score} من ${DIAGNOSTIC_QUESTIONS.length} (+15 نجمة!)`;
+        document.getElementById('diag-result-desc').textContent = weak.length
+            ? 'تم تمييز الجزر المرتبطة بالمهارات التالية بشارة الدعم البصري لمساعدتكِ على إتقانها:'
+            : 'ممتازة! أتقنتِ جميع مهارات التشخيص الأساسية بنجاح.';
+
+        document.getElementById('diag-weak-badges').innerHTML = weak.length
+            ? weak.map(w => `<span class="bg-[#FB7185] text-white en-font font-bold text-xs px-3.5 py-1.5 rounded-full border-2 border-[#1E293B]">${w}</span>`).join('')
+            : `<span class="bg-[#4ADE80] text-[#1E293B] font-black text-xs px-4 py-1.5 rounded-full border-2 border-[#1E293B]">متقنة لجميع المهارات</span>`;
+    }
+
+    /* =======================================================================
+       9. SCREEN 3: 20-DAY MAP, TIME-LOCK & 5 DAILY ISLANDS
+    ======================================================================= */
+    function isDayUnlocked(dayNum, stu) {
+        if (previewAllDays) return true;
+        const unlocked = stu ? (stu.unlockedDay || 1) : 1;
+        return dayNum <= unlocked;
+    }
+
+    function countDayCompletedIslands(dayNum, stu) {
+        if (!stu || !stu.completedStages) return 0;
+        let count = 0;
+        FIVE_ISLANDS_SPEC.forEach(sp => {
+            if (stu.completedStages[`d${dayNum}_${sp.key}`]) count++;
+        });
+        return count;
+    }
+
+    function renderMapScreen() {
+        const stu = currentStudent();
+        if (stu) checkCalendarDailyUnlock(stu);
+
+        const doneTotal = totalStagesDone(stu);
+        const unlockedDay = stu ? (stu.unlockedDay || 1) : 1;
+
+        document.getElementById('map-progress-label').textContent = `الإنجاز الكلي: ${doneTotal} من 100 جزيرة`;
+        document.getElementById('map-unlocked-day-label').textContent = previewAllDays
+            ? 'وضع معاينة المعلمة: جميع الأيام مفتوحة'
+            : `اليوم المفتوح حالياً: اليوم ${unlockedDay} من 20`;
+        document.getElementById('map-progress-bar').style.width = `${Math.min(100, doneTotal)}%`;
+
+        const lockBanner = document.getElementById('daily-lock-banner');
+        const currentDayDoneCount = countDayCompletedIslands(unlockedDay, stu);
+        if (!previewAllDays && stu && currentDayDoneCount === 5 && unlockedDay < 20) {
+            lockBanner.classList.remove('hidden');
+            document.getElementById('daily-lock-text').textContent =
+                `أنجزتِ جميع جزر اليوم ${unlockedDay} الخمس بنجاح! سيُفتح اليوم ${unlockedDay + 1} تلقائياً غداً بإذن الله لمواصلة رحلتكِ.`;
+        } else {
+            lockBanner.classList.add('hidden');
+        }
+
+        if (selectedDayNumber > unlockedDay && !previewAllDays) {
+            selectedDayNumber = unlockedDay;
+        }
+
+        renderActiveDayHub(selectedDayNumber, stu);
+
+        const grid = document.getElementById('twenty-days-grid');
+        grid.innerHTML = TWENTY_DAYS_PLAN.map(d => {
+            const open = isDayUnlocked(d.day, stu);
+            const doneIslands = countDayCompletedIslands(d.day, stu);
+            const isSelected = d.day === selectedDayNumber;
+            const needsSupport = stu && Array.isArray(stu.weakRules) && stu.weakRules.includes(d.grammarId);
+
+            return `
+            <button type="button" onclick="selectWorldDay(${d.day})"
+                class="game-btn p-3 rounded-2xl text-right flex flex-col justify-between gap-2 ${isSelected ? 'bg-[#FACC15]' : open ? 'bg-white' : 'bg-[#E2E8F0]'}">
+                <div class="flex items-center justify-between w-full">
+                    <span class="font-black text-xs px-2.5 py-0.5 rounded-full border-2 border-[#1E293B] ${doneIslands === 5 ? 'bg-[#4ADE80]' : 'bg-[#38BDF8]'} text-[#1E293B]">
+                        اليوم ${d.day}
+                    </span>
+                    <span class="w-5 h-5">${doneIslands === 5 ? gameIcon('check') : open ? gameIcon('star') : gameIcon('lock')}</span>
+                </div>
+                <div>
+                    <div class="font-black text-xs sm:text-sm text-[#1E293B] truncate">${d.title}</div>
+                    <div class="en-font text-[11px] font-bold text-[#0369A1] truncate">${d.grammarId}</div>
+                </div>
+                <div class="flex items-center justify-between w-full pt-1 border-t border-[#CBD5E1]">
+                    <span class="text-[11px] font-black text-[#334155]">${doneIslands}/5 جزر</span>
+                    ${needsSupport ? '<span class="text-[10px] font-black bg-[#FB7185] text-white px-1.5 py-0.5 rounded-md">دعم</span>' : ''}
+                </div>
+            </button>`;
+        }).join('');
+    }
+
+    function selectWorldDay(dayNum) {
+        const stu = currentStudent();
+        if (!isDayUnlocked(dayNum, stu)) {
+            playGentleBump();
+            showToast(`اليوم ${dayNum} مغلق حالياً! يُفتح تدريجياً يوماً بعد يوم`, 'warn');
+            return;
+        }
+        selectedDayNumber = dayNum;
+        renderMapScreen();
+    }
+
+    function renderActiveDayHub(dayNum, stu) {
+        const dayPlan = TWENTY_DAYS_PLAN.find(d => d.day === dayNum) || TWENTY_DAYS_PLAN[0];
+        document.getElementById('hub-day-badge').textContent = `اليوم ${dayPlan.day}`;
+        document.getElementById('hub-day-title').textContent = dayPlan.title;
+        document.getElementById('hub-day-grammar-info').textContent =
+            `Words: ${dayPlan.words.join(' • ')}   |   Grammar: ${dayPlan.grammarId}`;
+
+        const needsSupport = stu && Array.isArray(stu.weakRules) && stu.weakRules.includes(dayPlan.grammarId);
+        const supBadge = document.getElementById('hub-support-badge');
+        if (needsSupport) supBadge.classList.remove('hidden');
+        else supBadge.classList.add('hidden');
+
+        const grid = document.getElementById('five-islands-grid');
+        grid.innerHTML = FIVE_ISLANDS_SPEC.map((isl, idx) => {
+            const stageId = `d${dayPlan.day}_${isl.key}`;
+            const completed = stu && stu.completedStages && Boolean(stu.completedStages[stageId]);
+            return `
+            <div onclick="launchIslandStage(${dayPlan.day}, '${isl.key}')"
+                class="game-btn ${isl.bg} p-4 rounded-3xl flex flex-col items-center text-center justify-between gap-2.5 cursor-pointer relative">
+                <div class="w-full flex items-center justify-between">
+                    <span class="bg-white text-[#1E293B] font-black text-[11px] px-2.5 py-0.5 rounded-full border-2 border-[#1E293B]">جزيرة ${idx + 1}</span>
+                    <span class="w-6 h-6">${completed ? gameIcon('check') : gameIcon('gift')}</span>
+                </div>
+                <div class="w-14 h-14 my-1">${gameIcon(isl.icon)}</div>
+                <div>
+                    <h4 class="font-black text-sm sm:text-base text-[#1E293B]">${isl.title}</h4>
+                    <p class="en-font text-[11px] font-bold text-[#334155] mt-0.5 leading-snug">${isl.desc}</p>
+                </div>
+                <span class="w-full py-1.5 rounded-xl border-2 border-[#1E293B] font-black text-xs ${completed ? 'bg-[#4ADE80]' : 'bg-[#FACC15]'} text-[#1E293B]">
+                    ${completed ? 'مكتملة (إعادة التدريب)' : 'ابدئي التحدي + هدية'}
+                </span>
+            </div>`;
+        }).join('');
+    }
+
+    /* =======================================================================
+       10. SCREEN 4: 5 INTERACTIVE DAILY ISLAND CHALLENGES (100% ENGLISH)
+    ======================================================================= */
+    function launchIslandStage(dayNum, islandKey) {
+        const stu = ensureStudentSaved();
+        if (!stu) return;
+
+        const dayPlan = TWENTY_DAYS_PLAN.find(d => d.day === dayNum) || TWENTY_DAYS_PLAN[0];
+        const islandSpec = FIVE_ISLANDS_SPEC.find(s => s.key === islandKey) || FIVE_ISLANDS_SPEC[0];
+        const grammarObj = GRAMMAR_9.find(g => g.id === dayPlan.grammarId) || GRAMMAR_9[0];
+
+        const engIslandTitles = {
+            vocab: 'Vocabulary Island',
+            grammar: 'Grammar Island',
+            listen: 'Listening Island',
+            read: 'Reading Island',
+            write: 'Writing Island'
         };
 
-        function ensureUserDefaults() {
-            if (!currentUser.unlockedItems) currentUser.unlockedItems = { skin: ['fair'], hair: ['buns'], outfit: ['hoodie'], accessory: ['none'] };
-            if (!currentUser.avatar) currentUser.avatar = { skin: 'fair', hair: 'buns', outfit: 'hoodie', accessory: 'none' };
-            if (!currentUser.unlocked) currentUser.unlocked = { sound_island: 1, word_island: 1, story_city: 1, grammar_cavern: 1, quiz_arena: 1 };
-            if (!currentUser.completed) currentUser.completed = { sound_island: [], word_island: [], story_city: [], grammar_cavern: [], quiz_arena: [] };
-            if (!currentUser.reviewBox) currentUser.reviewBox = [];
+        const engIslandSubtitles = {
+            vocab: 'Look at the pictures, listen, and match the correct English word.',
+            grammar: 'Read the grammar rule card and complete the sentence.',
+            listen: 'Listen carefully to the English audio and pick the matching word.',
+            read: 'Read the short English story and answer the comprehension question.',
+            write: 'Put the words in the correct order and spell the target word.'
+        };
+
+        activeStageContext = {
+            day: dayNum,
+            islandKey,
+            dayPlan,
+            islandSpec,
+            grammarObj,
+            pickedIndices: []
+        };
+
+        document.getElementById('stage-island-icon').innerHTML = gameIcon(islandSpec.icon);
+        document.getElementById('stage-day-pill').textContent = `Day ${dayNum}`;
+        document.getElementById('stage-title').textContent = `${engIslandTitles[islandKey]} — ${dayPlan.grammarId}`;
+        document.getElementById('stage-subtitle').textContent = engIslandSubtitles[islandKey];
+
+        const body = document.getElementById('stage-dynamic-body');
+
+        if (islandKey === 'vocab') {
+            renderVocabIsland(body, dayPlan);
+        } else if (islandKey === 'grammar') {
+            renderGrammarIsland(body, grammarObj);
+        } else if (islandKey === 'listen') {
+            renderListenIsland(body, dayPlan);
+        } else if (islandKey === 'read') {
+            renderReadIsland(body, dayPlan, grammarObj);
+        } else if (islandKey === 'write') {
+            renderWriteIsland(body, dayPlan, grammarObj);
         }
 
-        function enterStudentMode() {
-            document.getElementById('login-screen').classList.add('hidden');
-            document.getElementById('teacher-app').classList.add('hidden');
-            document.getElementById('student-app').classList.remove('hidden');
-            updateStudentUI();
+        switchScreen('stage');
+    }
+
+    function exitStageToMap() {
+        switchScreen('map');
+    }
+
+    /* Island 1: Vocabulary Visual Matching + Pronunciation (100% English) */
+    function renderVocabIsland(container, dayPlan) {
+        const dayWords = dayPlan.words.map(w => VOCABULARY_31.find(v => v.en === w) || VOCABULARY_31[0]);
+        const target = dayWords[0];
+        const distractors = VOCABULARY_31.filter(v => v.en !== target.en).sort(() => Math.random() - 0.5).slice(0, 2);
+        const choices = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+        container.innerHTML = `
+            <div class="bg-[#E0F2FE] border-[2.5px] border-[#1E293B] rounded-2xl p-4 space-y-3 text-left">
+                <h3 class="en-font font-bold text-sm sm:text-base text-[#1E293B]">Step 1: Tap the speaker icon to listen and learn today's words:</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    ${dayWords.map(w => `
+                        <div class="bg-white border-[2.5px] border-[#1E293B] rounded-2xl p-3.5 flex items-center gap-3">
+                            <div class="w-16 h-16 shrink-0 bg-[#FEF9C3] rounded-2xl border-2 border-[#1E293B] p-1.5">
+                                ${vocabCartoonSVG(w.en)}
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="en-font font-bold text-base text-[#1E293B]">${w.en}</div>
+                                <div class="en-font text-xs text-[#475569] mt-0.5">${w.ex}</div>
+                            </div>
+                            <button type="button" onclick="speakEnglish('${w.en.replace(/'/g, "\\'")}', 0.92)" class="game-btn bg-[#FACC15] p-2.5 rounded-xl shrink-0" title="Listen">
+                                <span class="w-5 h-5 block">${gameIcon('sound')}</span>
+                            </button>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+
+            <div class="bg-white border-[2.5px] border-[#1E293B] rounded-2xl p-4 sm:p-5 space-y-4 text-left">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="en-font font-bold text-sm sm:text-base text-[#1E293B]">
+                        Step 2: Look at the picture and choose the correct word:
+                    </h3>
+                    <button type="button" onclick="speakEnglish('${target.en.replace(/'/g, "\\'")}', 0.9)" class="game-btn bg-[#38BDF8] text-[#1E293B] en-font font-bold text-xs px-3.5 py-1.5 rounded-xl flex items-center gap-1.5">
+                        <span class="w-4 h-4">${gameIcon('sound')}</span>
+                        <span>Listen Hint</span>
+                    </button>
+                </div>
+
+                <div class="w-28 h-28 mx-auto bg-[#FEF9C3] border-[3px] border-[#1E293B] rounded-3xl p-2.5">
+                    ${vocabCartoonSVG(target.en)}
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    ${choices.map(c => `
+                        <button type="button" onclick="verifySingleChoice('${c.en.replace(/'/g, "\\'")}', '${target.en.replace(/'/g, "\\'")}')"
+                            class="game-btn bg-[#FFFBEB] p-3.5 rounded-2xl flex items-center justify-center">
+                            <span class="en-font font-bold text-sm sm:text-base text-[#1E293B]">${c.en}</span>
+                        </button>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    /* Island 2: Grammar Visual Helper + Interactive Exercise (100% English) */
+    function renderGrammarIsland(container, g) {
+        container.innerHTML = `
+            <div class="bg-[#F3E8FF] border-[2.5px] border-[#1E293B] rounded-2xl p-4 sm:p-5 space-y-2.5 text-left">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <h3 class="en-font font-bold text-base sm:text-lg text-[#1E293B]">Grammar Focus: ${g.title}</h3>
+                    <button type="button" onclick="speakEnglish('${g.example.replace(/'/g, "\\'")}', 0.9)" class="game-btn bg-[#FACC15] en-font text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                        <span class="w-4 h-4">${gameIcon('sound')}</span>
+                        <span>Listen to Example</span>
+                    </button>
+                </div>
+                <p class="en-font text-xs sm:text-sm font-semibold text-[#1E293B] leading-relaxed">${g.ruleText}</p>
+                <div class="bg-white border-2 border-[#1E293B] rounded-xl px-3.5 py-2 en-font font-bold text-xs sm:text-sm text-[#6B21A8]">
+                    ${g.formula}
+                </div>
+                <p class="en-font text-xs sm:text-sm font-bold text-[#0369A1]">Example: ${g.example}</p>
+            </div>
+
+            <div class="bg-white border-[2.5px] border-[#1E293B] rounded-2xl p-4 sm:p-5 space-y-4 text-left">
+                <h3 class="en-font font-bold text-sm sm:text-base text-[#1E293B]">Choose the correct answer to complete the sentence:</h3>
+                <div class="bg-[#FEF9C3] border-2 border-[#1E293B] rounded-2xl p-4 en-font font-bold text-base sm:text-lg text-center text-[#1E293B]">
+                    ${g.question}
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    ${g.options.map(opt => `
+                        <button type="button" onclick="verifySingleChoice('${opt.replace(/'/g, "\\'")}', '${g.answer.replace(/'/g, "\\'")}')"
+                            class="game-btn bg-[#E0F2FE] text-[#1E293B] en-font font-bold text-base py-3.5 px-4 rounded-2xl">
+                            ${opt}
+                        </button>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    /* Island 3: Listening Island (Normal + Slow English TTS, 100% English) */
+    function renderListenIsland(container, dayPlan) {
+        const targetWord = dayPlan.words[dayPlan.words.length - 1];
+        const targetObj = VOCABULARY_31.find(v => v.en === targetWord) || VOCABULARY_31[0];
+        const others = VOCABULARY_31.filter(v => v.en !== targetObj.en).sort(() => Math.random() - 0.5).slice(0, 2);
+        const options = [targetObj, ...others].sort(() => Math.random() - 0.5);
+
+        container.innerHTML = `
+            <div class="bg-[#FFE4E6] border-[2.5px] border-[#1E293B] rounded-2xl p-5 text-center space-y-3">
+                <h3 class="en-font font-bold text-base sm:text-lg text-[#1E293B]">Listen carefully and choose the matching word and picture:</h3>
+                <div class="flex flex-wrap justify-center gap-3 pt-1">
+                    <button type="button" onclick="speakEnglish('${targetObj.en.replace(/'/g, "\\'")}', 0.95)" class="game-btn bg-[#38BDF8] text-[#1E293B] en-font font-bold text-sm px-5 py-3 rounded-2xl flex items-center gap-2">
+                        <span class="w-5 h-5">${gameIcon('sound')}</span>
+                        <span>Play Normal</span>
+                    </button>
+                    <button type="button" onclick="speakEnglish('${targetObj.en.replace(/'/g, "\\'")}', 0.7)" class="game-btn bg-[#FACC15] text-[#1E293B] en-font font-bold text-sm px-5 py-3 rounded-2xl flex items-center gap-2">
+                        <span class="w-5 h-5">${gameIcon('listenIsland')}</span>
+                        <span>Play Slowly (0.7x)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                ${options.map(opt => `
+                    <button type="button" onclick="verifySingleChoice('${opt.en.replace(/'/g, "\\'")}', '${targetObj.en.replace(/'/g, "\\'")}')"
+                        class="game-btn bg-white p-4 rounded-2xl flex flex-col items-center gap-2">
+                        <div class="w-20 h-20">${vocabCartoonSVG(opt.en)}</div>
+                        <span class="en-font font-bold text-sm sm:text-base text-[#1E293B]">${opt.en}</span>
+                    </button>
+                `).join('')}
+            </div>
+        `;
+        setTimeout(() => speakEnglish(targetObj.en, 0.92), 250);
+    }
+
+    /* Island 4: Reading Island (Mini Story + Audio + Comprehension, 100% English) */
+    function renderReadIsland(container, dayPlan, grammarObj) {
+        const correctWord = dayPlan.words[0];
+        const distractors = VOCABULARY_31.filter(v => !dayPlan.words.includes(v.en)).sort(() => Math.random() - 0.5).slice(0, 2).map(v => v.en);
+        const choices = [correctWord, ...distractors].sort(() => Math.random() - 0.5);
+
+        container.innerHTML = `
+            <div class="bg-[#DCFCE7] border-[2.5px] border-[#1E293B] rounded-2xl p-5 space-y-3 text-left">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <span class="bg-white text-[#1E293B] en-font font-bold text-xs px-3 py-1 rounded-full border-2 border-[#1E293B]">Day ${dayPlan.day} Story</span>
+                    <button type="button" onclick="speakEnglish('${dayPlan.story.replace(/'/g, "\\'")}', 0.88)" class="game-btn bg-[#FACC15] text-[#1E293B] en-font font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5">
+                        <span class="w-4 h-4">${gameIcon('sound')}</span>
+                        <span>Read Story Aloud</span>
+                    </button>
+                </div>
+                <p class="en-font font-bold text-base sm:text-lg text-[#1E293B] leading-relaxed bg-white p-4 rounded-2xl border-2 border-[#1E293B]">
+                    ${dayPlan.story}
+                </p>
+            </div>
+
+            <div class="bg-white border-[2.5px] border-[#1E293B] rounded-2xl p-4 sm:p-5 space-y-3 text-left">
+                <h3 class="en-font font-bold text-sm sm:text-base text-[#1E293B]">Reading Check: Which word or activity is in the story above?</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    ${choices.map(ch => `
+                        <button type="button" onclick="verifySingleChoice('${ch.replace(/'/g, "\\'")}', '${correctWord.replace(/'/g, "\\'")}')"
+                            class="game-btn bg-[#FEF9C3] text-[#1E293B] en-font font-bold text-sm py-3.5 px-4 rounded-2xl">
+                            ${ch}
+                        </button>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    /* Island 5: Writing Island (Word-Order Sentence Builder + Spelling Check, 100% English) */
+    function renderWriteIsland(container, dayPlan, grammarObj) {
+        const cleanSentence = grammarObj.example.replace(/[.!]/g, '');
+        const targetWords = cleanSentence.split(' ');
+        const shuffled = [...targetWords].sort(() => Math.random() - 0.5);
+        const spellTarget = dayPlan.words[0];
+
+        activeStageContext.targetSentenceWords = targetWords;
+        activeStageContext.shuffledWords = shuffled;
+        activeStageContext.pickedIndices = [];
+        activeStageContext.spellTarget = spellTarget;
+
+        container.innerHTML = `
+            <div class="bg-[#FEF9C3] border-[2.5px] border-[#1E293B] rounded-2xl p-4 sm:p-5 space-y-4 text-left">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <h3 class="en-font font-bold text-sm sm:text-base text-[#1E293B]">Part 1: Put the words in the correct order to make a sentence:</h3>
+                    <button type="button" onclick="speakEnglish('${cleanSentence.replace(/'/g, "\\'")}', 0.85)" class="game-btn bg-[#38BDF8] text-[#1E293B] en-font font-bold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+                        <span class="w-4 h-4">${gameIcon('sound')}</span>
+                        <span>Listen Hint</span>
+                    </button>
+                </div>
+
+                <!-- Built Sentence Box -->
+                <div id="write-built-box" class="min-h-[60px] bg-white border-[2.5px] border-dashed border-[#1E293B] rounded-2xl p-3 flex flex-wrap items-center justify-center gap-2 en-font">
+                    <span class="text-xs font-bold text-[#94A3B8]">Tap the word tiles below to build the sentence...</span>
+                </div>
+
+                <!-- Word Tiles Bank -->
+                <div id="write-bank-box" class="flex flex-wrap justify-center gap-2.5 pt-1"></div>
+
+                <div class="border-t-2 border-[#1E293B]/20 pt-4 space-y-2.5">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <h4 class="en-font font-bold text-sm text-[#1E293B]">Part 2: Type the vocabulary word shown in the picture:</h4>
+                        <button type="button" onclick="speakEnglish('${spellTarget.replace(/'/g, "\\'")}', 0.85)" class="game-btn bg-[#FACC15] text-[#1E293B] en-font font-bold text-xs px-3 py-1.5 rounded-xl flex items-center gap-1">
+                            <span class="w-4 h-4">${gameIcon('sound')}</span>
+                            <span>Hear Word</span>
+                        </button>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-center gap-3">
+                        <div class="w-16 h-16 shrink-0 bg-white border-2 border-[#1E293B] rounded-2xl p-1.5">
+                            ${vocabCartoonSVG(spellTarget)}
+                        </div>
+                        <input type="text" id="write-spelling-input" placeholder="Type '${spellTarget}' here..."
+                            class="w-full flex-1 px-4 py-3 rounded-2xl border-[2.5px] border-[#1E293B] bg-white en-font font-bold text-base text-[#1E293B] focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-3 pt-2">
+                    <button type="button" onclick="resetWriteTiles()" class="game-btn bg-white text-[#1E293B] en-font font-bold text-xs sm:text-sm px-4 py-2.5 rounded-2xl">
+                        Reset Tiles
+                    </button>
+                    <button type="button" onclick="checkWriteSentence()" class="game-btn bg-[#4ADE80] text-[#1E293B] en-font font-bold text-xs sm:text-sm px-6 py-2.5 rounded-2xl">
+                        Check Answer
+                    </button>
+                </div>
+            </div>
+        `;
+        refreshWriteTilesUI();
+    }
+
+    function refreshWriteTilesUI() {
+        const builtBox = document.getElementById('write-built-box');
+        const bankBox = document.getElementById('write-bank-box');
+        if (!builtBox || !bankBox || !activeStageContext) return;
+
+        const { shuffledWords, pickedIndices } = activeStageContext;
+
+        if (!pickedIndices.length) {
+            builtBox.innerHTML = `<span class="text-xs font-bold text-[#94A3B8]">Tap the word tiles below to build the sentence...</span>`;
+        } else {
+            builtBox.innerHTML = pickedIndices.map((wordIdx, pos) => `
+                <button type="button" onclick="unpickWriteTile(${pos})"
+                    class="game-btn bg-[#FACC15] text-[#1E293B] en-font font-bold text-sm sm:text-base px-3.5 py-1.5 rounded-xl">
+                    ${shuffledWords[wordIdx]}
+                </button>
+            `).join('');
         }
 
-        function doLogout() {
-            soundSystem.playClick();
-            document.getElementById('student-app').classList.add('hidden');
-            document.getElementById('teacher-app').classList.add('hidden');
-            document.getElementById('login-screen').classList.remove('hidden');
-            document.getElementById('login-username').value = '';
-            document.getElementById('login-password').value = '';
+        bankBox.innerHTML = shuffledWords.map((w, idx) => {
+            const used = pickedIndices.includes(idx);
+            return `
+                <button type="button" ${used ? 'disabled' : ''} onclick="pickWriteTile(${idx})"
+                    class="game-btn ${used ? 'bg-[#E2E8F0] opacity-40' : 'bg-[#38BDF8]'} text-[#1E293B] en-font font-bold text-sm sm:text-base px-4 py-2 rounded-xl">
+                    ${w}
+                </button>
+            `;
+        }).join('');
+    }
+
+    function pickWriteTile(idx) {
+        if (!activeStageContext.pickedIndices.includes(idx)) {
+            activeStageContext.pickedIndices.push(idx);
+            refreshWriteTilesUI();
         }
-<!-- ... existing code ... -->
-        function generate76CloudAccounts() {
-            soundSystem.playClick();
-            var classes = ['5A', '5B', '5C'];
-            var generated = [];
-            for (var i = 1; i <= 76; i++) {
-                var numStr = i < 10 ? '0' + i : '' + i;
-                var uname = 'star' + numStr;
-                var pass = '' + (1000 + i * 13);
-                var cls = classes[(i - 1) % 3];
-                var studentObj = {
-                    name: 'طالبة ' + numStr,
-                    username: uname,
-                    password: pass,
-                    classRoom: cls,
-                    stars: 0,
-                    gems: 0,
-                    crowns: 0,
-                    unlockedItems: { skin: ['fair'], hair: ['buns'], outfit: ['hoodie'], accessory: ['none'] },
-                    avatar: { skin: 'fair', hair: 'buns', outfit: 'hoodie', accessory: 'none' },
-                    currentWorld: 'sound_island',
-                    unlocked: { sound_island: 1, word_island: 1, story_city: 1, grammar_cavern: 1, quiz_arena: 1 },
-                    completed: { sound_island: [], word_island: [], story_city: [], grammar_cavern: [], quiz_arena: [] },
-                    reviewBox: []
-                };
-                generated.push(studentObj);
+    }
+
+    function unpickWriteTile(pos) {
+        activeStageContext.pickedIndices.splice(pos, 1);
+        refreshWriteTilesUI();
+    }
+
+    function resetWriteTiles() {
+        activeStageContext.pickedIndices = [];
+        const inp = document.getElementById('write-spelling-input');
+        if (inp) inp.value = '';
+        refreshWriteTilesUI();
+    }
+
+    function checkWriteSentence() {
+        const { shuffledWords, pickedIndices, targetSentenceWords, spellTarget } = activeStageContext;
+        const userSentence = pickedIndices.map(i => shuffledWords[i]).join(' ');
+        const expected = targetSentenceWords.join(' ');
+        const typedSpell = (document.getElementById('write-spelling-input')?.value || '').trim().toLowerCase();
+        const expectedSpell = (spellTarget || '').trim().toLowerCase();
+
+        if (userSentence.toLowerCase() !== expected.toLowerCase()) {
+            playGentleBump();
+            showToast('Check the word order in Part 1 and try again!', 'warn');
+            return;
+        }
+        if (typedSpell !== expectedSpell) {
+            playGentleBump();
+            showToast(`Check the spelling in Part 2: "${spellTarget}"`, 'warn');
+            return;
+        }
+        completeCurrentIslandStage();
+    }
+
+    function verifySingleChoice(chosen, expected) {
+        if (chosen === expected) {
+            completeCurrentIslandStage();
+        } else {
+            playGentleBump();
+            showToast('Almost! Check the Grammar Hint and try again.', 'warn');
+        }
+    }
+
+    /* Complete Stage, Award Stars, Unlock Wearable Avatar Gift & Update Daily Lock */
+    function completeCurrentIslandStage() {
+        const stu = currentStudent();
+        if (!stu || !activeStageContext) return;
+
+        const { day, islandKey } = activeStageContext;
+        const stageId = `d${day}_${islandKey}`;
+        const alreadyDone = Boolean(stu.completedStages[stageId]);
+
+        stu.completedStages[stageId] = true;
+        stu.stars += alreadyDone ? 3 : 10;
+
+        let newlyUnlocked = ALL_GIFT_POOL.find(g => !stu.unlockedGifts.includes(g.id));
+        if (newlyUnlocked) {
+            stu.unlockedGifts.push(newlyUnlocked.id);
+        } else {
+            const idx = (totalStagesDone(stu) - 1) % ALL_GIFT_POOL.length;
+            newlyUnlocked = ALL_GIFT_POOL[idx];
+        }
+        lastUnlockedGift = newlyUnlocked;
+
+        if (day === stu.unlockedDay && countDayCompletedIslands(day, stu) === 5 && stu.unlockedDay < 20) {
+            stu.completedDateForDay = todayDateString();
+        }
+
+        saveAppState();
+        refreshTopBar();
+        playClapChime();
+
+        document.getElementById('gift-modal-badge-icon').innerHTML = gameIcon('star');
+        document.getElementById('gift-modal-stars-text').textContent = alreadyDone
+            ? 'أحسنتِ! حصلتِ على +3 نجوم إضافية للمراجعة'
+            : 'رائعة! حصلتِ على +10 نجوم وهدية جديدة لشخصيتكِ!';
+
+        if (newlyUnlocked) {
+            document.getElementById('gift-modal-item-svg').innerHTML = renderGiftPreviewSVG(newlyUnlocked);
+            document.getElementById('gift-modal-item-name').textContent = newlyUnlocked.name;
+            document.getElementById('gift-modal-item-cat').textContent = newlyUnlocked.catLabel;
+        }
+
+        document.getElementById('gift-unlock-modal').classList.remove('hidden');
+    }
+
+    function wearUnlockedGiftNow() {
+        const stu = currentStudent();
+        if (stu && lastUnlockedGift) {
+            draftAvatar[lastUnlockedGift.category] = lastUnlockedGift.id;
+            stu.avatar[lastUnlockedGift.category] = lastUnlockedGift.id;
+            saveAppState();
+            refreshTopBar();
+            showToast(`تم ارتداء (${lastUnlockedGift.name}) على شخصيتكِ!`);
+        }
+        document.getElementById('gift-unlock-modal').classList.add('hidden');
+        switchScreen('avatar');
+    }
+
+    function closeGiftModalAndReturnMap() {
+        document.getElementById('gift-unlock-modal').classList.add('hidden');
+        switchScreen('map');
+    }
+
+    /* =======================================================================
+       11. DICTIONARY MODAL (ALL 31 WORDS + ALL 9 GRAMMAR RULES)
+    ======================================================================= */
+    function openDictionaryModal(defaultTab = 'vocab') {
+        document.getElementById('dictionary-modal').classList.remove('hidden');
+        switchDictTab(defaultTab);
+    }
+
+    function closeDictionaryModal() {
+        document.getElementById('dictionary-modal').classList.add('hidden');
+    }
+
+    function openGrammarHelperForDay(dayNum) {
+        const dayPlan = TWENTY_DAYS_PLAN.find(d => d.day === dayNum) || TWENTY_DAYS_PLAN[0];
+        openDictionaryModal('grammar');
+        setTimeout(() => {
+            const card = document.getElementById(`grammar-card-${dayPlan.grammarId.replace(/[^a-zA-Z]/g, '')}`);
+            if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                card.classList.add('ring-4', 'ring-[#FB7185]');
             }
-            allStudentsCache = generated;
-            saveLocalStudents();
-            renderTeacherPanel();
-            showFeedback('🎉👩‍🏫', 'تم توليد 76 حساباً بنجاح!', 'أصبحت جميع الحسابات صفرية وجاهزة لبدء المنافسة!');
-        }
+        }, 120);
+    }
 
-        function addSingleStudentCloud() {
-            soundSystem.playClick();
-            var name = document.getElementById('new-student-name').value.trim();
-            var uname = document.getElementById('new-student-user').value.trim().toLowerCase();
-            var pass = document.getElementById('new-student-pass').value.trim();
-            var cls = document.getElementById('new-student-class').value;
-            if (!name || !uname || !pass) {
-                showFeedback('⚠️', 'بيانات ناقصة', 'يرجى كتابة اسم الطالبة واسم المستخدم وكلمة المرور.');
-                return;
-            }
-            var studentObj = {
-                name: name,
-                username: uname,
-                password: pass,
-                classRoom: cls,
-                stars: 0,
-                gems: 0,
-                crowns: 0,
-                unlockedItems: { skin: ['fair'], hair: ['buns'], outfit: ['hoodie'], accessory: ['none'] },
-                avatar: { skin: 'fair', hair: 'buns', outfit: 'hoodie', accessory: 'none' },
-                currentWorld: 'sound_island',
-                unlocked: { sound_island: 1, word_island: 1, story_city: 1, grammar_cavern: 1, quiz_arena: 1 },
-                completed: { sound_island: [], word_island: [], story_city: [], grammar_cavern: [], quiz_arena: [] },
-                reviewBox: []
-            };
-            allStudentsCache.unshift(studentObj);
-            saveLocalStudents();
-            document.getElementById('new-student-name').value = '';
-            document.getElementById('new-student-user').value = '';
-            document.getElementById('new-student-pass').value = '';
-            renderTeacherPanel();
-            showFeedback('✅', 'تمت إضافة الطالبة!', 'تم حفظ حساب (' + name + ') بنجاح.');
-        }
+    function switchDictTab(tab) {
+        const vBtn = document.getElementById('dict-tab-vocab');
+        const gBtn = document.getElementById('dict-tab-grammar');
+        vBtn.className = `game-btn flex-1 ${tab === 'vocab' ? 'bg-[#38BDF8]' : 'bg-white'} text-[#1E293B] font-black text-xs sm:text-sm py-2.5 rounded-2xl`;
+        gBtn.className = `game-btn flex-1 ${tab === 'grammar' ? 'bg-[#A78BFA]' : 'bg-white'} text-[#1E293B] font-black text-xs sm:text-sm py-2.5 rounded-2xl`;
 
-        function copyAccountsForWhatsApp() {
-            soundSystem.playClick();
-            if (allStudentsCache.length === 0) {
-                showFeedback('ℹ️', 'لا توجد حسابات', 'اضغطي على زر توليد 76 حساباً أولاً.');
-                return;
-            }
-            var lines = ['🌟 بيانات الدخول لمنصة English Stars Adventure 🌟', ''];
-            allStudentsCache.forEach(function(st) {
-                lines.push('👤 ' + st.name + ' (' + (st.classRoom || '5A') + ') | المستخدم: ' + st.username + ' | الرمز: ' + st.password);
-            });
-            var text = lines.join('\n');
-            var ta = document.createElement('textarea');
+        const body = document.getElementById('dictionary-modal-body');
+        if (tab === 'vocab') {
+            body.innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    ${VOCABULARY_31.map((v, idx) => `
+                        <div class="bg-white border-[2.5px] border-[#1E293B] rounded-2xl p-3 flex items-center gap-3">
+                            <div class="w-14 h-14 shrink-0 bg-[#FEF9C3] rounded-xl border-2 border-[#1E293B] p-1">
+                                ${vocabCartoonSVG(v.en)}
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[10px] font-black bg-[#E0F2FE] px-1.5 rounded border border-[#1E293B]">${idx + 1}</span>
+                                    <span class="en-font font-bold text-sm text-[#1E293B] truncate">${v.en}</span>
+                                </div>
+                                <div class="text-xs font-black text-[#0369A1]">${v.ar}</div>
+                                <div class="en-font text-[10px] text-[#475569] truncate">${v.ex}</div>
+                            </div>
+                            <button type="button" onclick="speakEnglish('${v.en.replace(/'/g, "\\'")}', 0.92)" class="game-btn bg-[#FACC15] p-2 rounded-xl shrink-0">
+                                <span class="w-4 h-4 block">${gameIcon('sound')}</span>
+                            </button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        } else {
+            body.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    ${GRAMMAR_9.map((g, idx) => `
+                        <div id="grammar-card-${g.id.replace(/[^a-zA-Z]/g, '')}" class="bg-white border-[2.5px] border-[#1E293B] rounded-2xl p-4 space-y-2 transition text-left" dir="ltr">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="en-font font-bold text-sm sm:text-base text-[#1E293B]">${idx + 1}. ${g.title}</span>
+                                <button type="button" onclick="speakEnglish('${g.example.replace(/'/g, "\\'")}', 0.9)" class="game-btn bg-[#FACC15] p-1.5 rounded-xl">
+                                    <span class="w-4 h-4 block">${gameIcon('sound')}</span>
+                                </button>
+                            </div>
+                            <p class="en-font text-xs font-semibold text-[#334155] leading-relaxed">${g.ruleText}</p>
+                            <div class="bg-[#F3E8FF] border border-[#1E293B] rounded-xl px-3 py-1.5 en-font font-bold text-xs text-[#6B21A8]">
+                                ${g.formula}
+                            </div>
+                            <p class="en-font text-xs font-bold text-[#0369A1]">Example: ${g.example}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+    }
+
+    /* =======================================================================
+       12. SCREEN 5: TEACHER DASHBOARD, ANALYTICS & EXPORTS
+    ======================================================================= */
+    function openTeacherGate() {
+        document.getElementById('teacher-pin-input').value = '';
+        document.getElementById('teacher-pin-modal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('teacher-pin-input').focus(), 100);
+    }
+
+    function checkTeacherPin() {
+        const val = document.getElementById('teacher-pin-input').value.trim();
+        if (val === '1234') {
+            document.getElementById('teacher-pin-modal').classList.add('hidden');
+            playClapChime();
+            switchScreen('teacher');
+        } else {
+            playGentleBump();
+            showToast('الرمز السري غير صحيح، حاولي مرة أخرى', 'warn');
+        }
+    }
+
+    function onToggleTeacherPreview() {
+        previewAllDays = document.getElementById('teacher-preview-checkbox').checked;
+        showToast(previewAllDays ? 'تم تفعيل وضع المعاينة: جميع الأيام الـ 20 مفتوحة' : 'تمت إعادة القفل الزمني اليومي', 'info');
+    }
+
+    function gatherAllStudentsForReport() {
+        const real = appState.students.map(s => ({
+            name: s.name,
+            classSection: s.classSection,
+            diagnosticScore: s.diagnosticScore || 0,
+            unlockedDay: s.unlockedDay || 1,
+            stagesDone: totalStagesDone(s),
+            stars: s.stars || 0,
+            giftsCount: (s.unlockedGifts || []).length,
+            weakRules: s.weakRules || [],
+            isSample: false
+        }));
+        return [...real, ...SAMPLE_RECORDS];
+    }
+
+    function renderTeacherDashboard() {
+        const clsFilter = document.getElementById('teacher-class-select').value;
+        const all = gatherAllStudentsForReport();
+        const rows = clsFilter === 'ALL' ? all : all.filter(r => r.classSection === clsFilter);
+
+        document.getElementById('teacher-count-badge').textContent = `إجمالي الطالبات: ${rows.length}`;
+
+        const avgStages = rows.length ? Math.round(rows.reduce((a, b) => a + b.stagesDone, 0) / rows.length) : 0;
+        const avgStars = rows.length ? Math.round(rows.reduce((a, b) => a + b.stars, 0) / rows.length) : 0;
+        const needSupportCount = rows.filter(r => r.weakRules && r.weakRules.length > 0).length;
+
+        document.getElementById('teacher-kpi-grid').innerHTML = `
+            <div class="bg-[#E0F2FE] border-[2.5px] border-[#1E293B] rounded-2xl p-4">
+                <div class="text-xs font-black text-[#0369A1]">الطالبات المسجلات</div>
+                <div class="en-font font-bold text-2xl text-[#1E293B] mt-1">${rows.length}</div>
+            </div>
+            <div class="bg-[#DCFCE7] border-[2.5px] border-[#1E293B] rounded-2xl p-4">
+                <div class="text-xs font-black text-[#15803D]">متوسط الجزر المنجزة</div>
+                <div class="en-font font-bold text-2xl text-[#1E293B] mt-1">${avgStages} / 100</div>
+            </div>
+            <div class="bg-[#FEF9C3] border-[2.5px] border-[#1E293B] rounded-2xl p-4">
+                <div class="text-xs font-black text-[#A16207]">متوسط النجوم المكتسبة</div>
+                <div class="en-font font-bold text-2xl text-[#1E293B] mt-1">${avgStars}</div>
+            </div>
+            <div class="bg-[#FFE4E6] border-[2.5px] border-[#1E293B] rounded-2xl p-4">
+                <div class="text-xs font-black text-[#BE123C]">طالبات بمسار دعم بصري</div>
+                <div class="en-font font-bold text-2xl text-[#1E293B] mt-1">${needSupportCount}</div>
+            </div>
+        `;
+
+        document.getElementById('teacher-skills-bars').innerHTML = GRAMMAR_9.map(g => {
+            const weakCount = rows.filter(r => (r.weakRules || []).includes(g.id)).length;
+            const masteryPct = rows.length ? Math.max(15, Math.round(((rows.length - weakCount) / rows.length) * 100)) : 100;
+            return `
+            <div class="bg-[#FFFBEB] border-2 border-[#1E293B] rounded-xl p-3 space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-black">
+                    <span class="en-font text-[#1E293B]">${g.id}</span>
+                    <span class="text-[#15803D]">${masteryPct}% إتقان</span>
+                </div>
+                <div class="w-full h-3 bg-[#E2E8F0] rounded-full border border-[#1E293B] overflow-hidden">
+                    <div class="h-full bg-[#4ADE80]" style="width:${masteryPct}%"></div>
+                </div>
+            </div>`;
+        }).join('');
+
+        document.getElementById('teacher-students-tbody').innerHTML = rows.map(r => {
+            const weakHTML = (r.weakRules && r.weakRules.length)
+                ? r.weakRules.map(w => `<span class="inline-block bg-[#FECDD3] text-[#1E293B] en-font text-[11px] font-bold px-2 py-0.5 rounded-md border border-[#1E293B] ml-1">${w}</span>`).join('')
+                : `<span class="inline-block bg-[#BBF7D0] text-[#1E293B] text-[11px] font-black px-2 py-0.5 rounded-md border border-[#1E293B]">متقنة</span>`;
+
+            return `
+            <tr class="hover:bg-[#FEF9C3]/50">
+                <td class="p-3 font-black text-[#1E293B]">${r.name} ${r.isSample ? '<span class="text-[10px] text-[#64748B]">(نموذج)</span>' : ''}</td>
+                <td class="p-3 en-font font-bold">${r.classSection}</td>
+                <td class="p-3">اليوم ${r.unlockedDay} / 20</td>
+                <td class="p-3 en-font font-bold">${r.stagesDone} / 100</td>
+                <td class="p-3 en-font font-bold text-[#D97706]">${r.stars}</td>
+                <td class="p-3 font-black">${r.giftsCount}</td>
+                <td class="p-3 en-font font-bold">${r.diagnosticScore} / 9</td>
+                <td class="p-3">${weakHTML}</td>
+            </tr>`;
+        }).join('');
+    }
+
+    function exportCSVReport() {
+        const clsFilter = document.getElementById('teacher-class-select').value;
+        const all = gatherAllStudentsForReport();
+        const rows = clsFilter === 'ALL' ? all : all.filter(r => r.classSection === clsFilter);
+
+        const headers = ['اسم الطالبة', 'الفصل', 'اليوم المفتوح', 'الجزر المنجزة من 100', 'النجوم', 'الهدايا', 'درجة التشخيص من 9', 'مهارات الدعم'];
+        const csvLines = [
+            headers.join(','),
+            ...rows.map(r => [
+                `"${r.name}"`,
+                `"${r.classSection}"`,
+                r.unlockedDay,
+                r.stagesDone,
+                r.stars,
+                r.giftsCount,
+                r.diagnosticScore,
+                `"${(r.weakRules && r.weakRules.length) ? r.weakRules.join(' | ') : 'متقنة'}"`
+            ].join(','))
+        ];
+
+        const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `TopStars5_Report_${clsFilter}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        playClapChime();
+        showToast('تم تصدير تقرير Excel / CSV بنجاح');
+    }
+
+    /* =======================================================================
+       13. DATA SHARING, ENCODED TRANSFER (TS5:...) & TEACHER MERGE SYSTEM
+    ======================================================================= */
+    let currentShareMode = 'student';
+
+    function copyTextSafely(text, successMsg) {
+        try {
+            const ta = document.createElement('textarea');
             ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
             document.body.appendChild(ta);
             ta.select();
             document.execCommand('copy');
             document.body.removeChild(ta);
-            showFeedback('📋✅', 'تم النسخ بنجاح!', 'تم نسخ جميع حسابات الطالبات وكلمات المرور للحافظة، يمكنكِ لصقها في الواتساب مباشرة!');
+            playClapChime();
+            showToast(successMsg || 'تم النسخ بنجاح');
+        } catch (err) {
+            showToast('تعذر النسخ الآلي، يمكنكِ النسخ يدوياً من المربع', 'warn');
         }
+    }
 
-        /* -------- ي. تهيئة وربط جميع الأزرار عند تحميل الصفحة -------- */
-        function initAppBindings() {
-            refreshAllAvatars();
+    function encodePayloadToCode(obj) {
+        const jsonStr = JSON.stringify(obj);
+        const bytes = new TextEncoder().encode(jsonStr);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) {
+            bin += String.fromCharCode(bytes[i]);
+        }
+        return 'TS5:' + btoa(bin);
+    }
 
-            var loginForm = document.getElementById('login-form');
-            if (loginForm) {
-                loginForm.onsubmit = function(e) {
-                    e.preventDefault();
-                    doLogin(document.getElementById('login-username').value, document.getElementById('login-password').value);
-                };
+    function decodeCodeToPayload(rawInput) {
+        if (!rawInput) return null;
+        let cleaned = rawInput.trim();
+        const tsIndex = cleaned.indexOf('TS5:');
+        if (tsIndex !== -1) {
+            cleaned = cleaned.slice(tsIndex + 4).trim();
+        } else if (cleaned.includes('ts5_data=')) {
+            const match = cleaned.match(/ts5_data=([^&\s#]+)/);
+            if (match && match[1]) {
+                const dec = decodeURIComponent(match[1]);
+                cleaned = dec.startsWith('TS5:') ? dec.slice(4) : dec;
             }
+        }
+        if (cleaned.startsWith('{')) return JSON.parse(cleaned);
 
-            document.getElementById('quick-student-btn').onclick = function() {
-                document.getElementById('login-username').value = 'star01';
-                document.getElementById('login-password').value = '1013';
-                doLogin('star01', '1013');
-            };
+        const bin = atob(cleaned);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+    }
 
-            document.getElementById('quick-teacher-btn').onclick = function() {
-                var code = prompt('أدخلي رمز دخول المعلمة السري:');
-                if (code !== null) {
-                    doLogin('teacher', code);
+    function buildStudentShareObject(stu) {
+        return {
+            kind: 'topstars5_student_v2',
+            name: stu.name,
+            classSection: stu.classSection,
+            stars: stu.stars || 0,
+            diagnosticDone: Boolean(stu.diagnosticDone),
+            diagnosticScore: stu.diagnosticScore || 0,
+            weakRules: Array.isArray(stu.weakRules) ? stu.weakRules : [],
+            unlockedDay: stu.unlockedDay || 1,
+            completedDateForDay: stu.completedDateForDay || null,
+            completedStages: stu.completedStages || {},
+            unlockedGifts: stu.unlockedGifts || [],
+            avatar: stu.avatar || draftAvatar,
+            exportedAt: new Date().toISOString()
+        };
+    }
+
+    function formatStudentReportText(stu) {
+        const doneCount = totalStagesDone(stu);
+        const giftsCount = (stu.unlockedGifts || []).length;
+        const weakText = (stu.weakRules && stu.weakRules.length) ? stu.weakRules.join('، ') : 'متقنة لجميع المهارات';
+        return [
+            `تقرير منصة TOP STARS 5 — مدارس رواد الإبداع`,
+            `إشراف المعلمة: أ. ابتهال باوزير`,
+            `----------------------------------`,
+            `الطالبة: ${stu.name} | الفصل: ${stu.classSection}`,
+            `اليوم المفتوح: ${stu.unlockedDay} من 20`,
+            `الجزر المنجزة: ${doneCount} من 100 جزيرة`,
+            `النجوم: ${stu.stars} نجمة | الهدايا المفتوحة: ${giftsCount}`,
+            `نتيجة التشخيص: ${stu.diagnosticScore || 0} من 9`,
+            `مهارات الدعم البصري: ${weakText}`
+        ].join('\n');
+    }
+
+    function formatClassReportText() {
+        const clsFilter = document.getElementById('teacher-class-select') ? document.getElementById('teacher-class-select').value : 'ALL';
+        const all = gatherAllStudentsForReport();
+        const rows = clsFilter === 'ALL' ? all : all.filter(r => r.classSection === clsFilter);
+        const lines = [
+            `تقرير فصل (${clsFilter === 'ALL' ? 'جميع الفصول' : clsFilter}) — منصة TOP STARS 5`,
+            `إشراف: أ. ابتهال باوزير | عدد الطالبات: ${rows.length}`,
+            `----------------------------------`
+        ];
+        rows.forEach((r, idx) => {
+            const weak = (r.weakRules && r.weakRules.length) ? r.weakRules.join(', ') : 'متقنة';
+            lines.push(`${idx + 1}. ${r.name} (${r.classSection}) — يوم ${r.unlockedDay} — ${r.stagesDone}/100 جزيرة — ${r.stars} نجمة — ${weak}`);
+        });
+        return lines.join('\n');
+    }
+
+    function openShareModal(mode = 'student') {
+        currentShareMode = mode;
+        document.getElementById('share-data-modal').classList.remove('hidden');
+        setShareMode(mode);
+    }
+
+    function closeShareModal() {
+        document.getElementById('share-data-modal').classList.add('hidden');
+    }
+
+    function setShareMode(mode) {
+        currentShareMode = mode;
+        document.getElementById('share-tab-student').className = `game-btn flex-1 ${mode === 'student' ? 'bg-[#4ADE80]' : 'bg-white'} text-[#1E293B] font-black text-xs sm:text-sm py-2.5 rounded-2xl`;
+        document.getElementById('share-tab-class').className = `game-btn flex-1 ${mode === 'class' ? 'bg-[#4ADE80]' : 'bg-white'} text-[#1E293B] font-black text-xs sm:text-sm py-2.5 rounded-2xl`;
+
+        if (mode === 'class') {
+            const clsFilter = document.getElementById('teacher-class-select') ? document.getElementById('teacher-class-select').value : 'ALL';
+            const rows = gatherAllStudentsForReport();
+            const filtered = clsFilter === 'ALL' ? rows : rows.filter(r => r.classSection === clsFilter);
+            const payload = { kind: 'topstars5_class_v2', classFilter: clsFilter, students: filtered, exportedAt: new Date().toISOString() };
+            document.getElementById('share-modal-title').textContent = 'مشاركة بيانات الفصل الدراسي';
+            document.getElementById('share-modal-subtitle').textContent = 'انسخي رمز الفصل أو التقرير المنسق لمشاركته بسهولة';
+            document.getElementById('share-code-textarea').value = encodePayloadToCode(payload);
+            document.getElementById('share-formatted-text').value = formatClassReportText();
+            return;
+        }
+
+        const stu = currentStudent();
+        if (!stu || !stu.name.trim()) {
+            document.getElementById('share-modal-title').textContent = 'مشاركة واستعادة بيانات الطالبة';
+            document.getElementById('share-modal-subtitle').textContent = 'لا يوجد ملف طالبة نشط حالياً، الصقي رمز المشاركة بالأسفل لاستعادة ملفكِ';
+            document.getElementById('share-code-textarea').value = '';
+            document.getElementById('share-formatted-text').value = 'سجّلي اسم الطالبة أولاً أو الصقي رمز المشاركة في الأسفل لاستعادة البيانات.';
+            return;
+        }
+
+        document.getElementById('share-modal-title').textContent = `مشاركة بيانات وتقرير: ${stu.name}`;
+        document.getElementById('share-modal-subtitle').textContent = `الصف ${stu.classSection} • يمكنكِ نقل التقدم لجهاز آخر أو إرساله للمعلمة`;
+        document.getElementById('share-code-textarea').value = encodePayloadToCode(buildStudentShareObject(stu));
+        document.getElementById('share-formatted-text').value = formatStudentReportText(stu);
+    }
+
+    function copyShareCode() {
+        const val = document.getElementById('share-code-textarea').value.trim();
+        if (!val) {
+            showToast('لا يوجد رمز مشاركة لنسخه حالياً', 'warn');
+            return;
+        }
+        copyTextSafely(val, 'تم نسخ رمز المشاركة السريع بنجاح');
+    }
+
+    function copyFormattedReport() {
+        const val = document.getElementById('share-formatted-text').value.trim();
+        if (!val) return;
+        copyTextSafely(val, 'تم نسخ نص التقرير المنسق بنجاح');
+    }
+
+    function copyDataLink() {
+        const code = document.getElementById('share-code-textarea').value.trim();
+        if (!code) {
+            showToast('لا توجد بيانات لتوليد رابط مشاركة', 'warn');
+            return;
+        }
+        const baseUrl = `${window.location.origin}${window.location.pathname}`;
+        const link = `${baseUrl}#ts5_data=${encodeURIComponent(code)}`;
+        copyTextSafely(link, 'تم نسخ رابط البيانات المباشر بنجاح');
+    }
+
+    function shareViaWhatsApp() {
+        const text = document.getElementById('share-formatted-text').value.trim();
+        const code = document.getElementById('share-code-textarea').value.trim();
+        if (!text) return;
+        const combined = code ? `${text}\n\nرمز البيانات:\n${code}` : text;
+        window.open(`https://wa.me/?text=${encodeURIComponent(combined)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function applyDecodedStudentData(payload, focusTeacher = false) {
+        if (!payload || !payload.name) {
+            showToast('رمز البيانات غير صالح أو ناقص', 'warn');
+            return null;
+        }
+        const cleanName = String(payload.name).trim();
+        const cleanClass = payload.classSection || '5A';
+        const existingIdx = appState.students.findIndex(
+            s => s.name.trim().toLowerCase() === cleanName.toLowerCase() && s.classSection === cleanClass
+        );
+
+        const base = existingIdx !== -1 ? appState.students[existingIdx] : newStudentRecord(cleanName, cleanClass);
+        const restored = {
+            ...base,
+            name: cleanName,
+            classSection: cleanClass,
+            stars: typeof payload.stars === 'number' ? payload.stars : base.stars,
+            diagnosticDone: Boolean(payload.diagnosticDone !== undefined ? payload.diagnosticDone : base.diagnosticDone),
+            diagnosticScore: typeof payload.diagnosticScore === 'number' ? payload.diagnosticScore : base.diagnosticScore,
+            weakRules: Array.isArray(payload.weakRules) ? payload.weakRules : base.weakRules,
+            unlockedDay: typeof payload.unlockedDay === 'number' ? Math.min(20, Math.max(1, payload.unlockedDay)) : base.unlockedDay,
+            completedDateForDay: payload.completedDateForDay !== undefined ? payload.completedDateForDay : base.completedDateForDay,
+            completedStages: (payload.completedStages && typeof payload.completedStages === 'object') ? payload.completedStages : base.completedStages,
+            unlockedGifts: Array.isArray(payload.unlockedGifts) ? payload.unlockedGifts : base.unlockedGifts,
+            avatar: (payload.avatar && typeof payload.avatar === 'object') ? { ...base.avatar, ...payload.avatar } : base.avatar
+        };
+
+        if (existingIdx !== -1) appState.students[existingIdx] = restored;
+        else appState.students.unshift(restored);
+
+        if (!focusTeacher) {
+            appState.activeId = restored.id;
+            draftAvatar = JSON.parse(JSON.stringify(restored.avatar));
+            draftClassSection = restored.classSection;
+            selectedDayNumber = restored.unlockedDay || 1;
+        }
+
+        saveAppState();
+        refreshTopBar();
+        return restored;
+    }
+
+    function restoreStudentFromCode() {
+        const raw = document.getElementById('restore-code-textarea').value.trim();
+        if (!raw) {
+            showToast('الصقي رمز المشاركة أو رابط البيانات أولاً', 'warn');
+            return;
+        }
+        try {
+            const decoded = decodeCodeToPayload(raw);
+            const stu = applyDecodedStudentData(decoded, false);
+            if (!stu) return;
+            document.getElementById('restore-code-textarea').value = '';
+            playClapChime();
+            showToast(`تمت استعادة بيانات الطالبة ${stu.name} بنجاح`);
+            closeShareModal();
+            renderSavedProfilesList();
+            renderAvatarScreen();
+        } catch (err) {
+            playGentleBump();
+            showToast('تعذر قراءة الرمز، تأكدي من نسخه كاملاً', 'warn');
+        }
+    }
+
+    function sendCurrentStudentToTeacherRecords() {
+        const stu = currentStudent();
+        if (!stu || !stu.name.trim()) {
+            showToast('لا توجد بيانات طالبة نشطة لتجهيزها', 'warn');
+            return;
+        }
+        const code = encodePayloadToCode(buildStudentShareObject(stu));
+        const teacherInput = document.getElementById('teacher-import-code-input');
+        if (teacherInput) teacherInput.value = code;
+        copyTextSafely(code, `تم تجهيز ونسخ رمز الطالبة ${stu.name} لإرساله للمعلمة`);
+    }
+
+    function importCodeToTeacherDashboard() {
+        const raw = document.getElementById('teacher-import-code-input').value.trim();
+        if (!raw) {
+            showToast('الصقي رمز مشاركة الطالبة أو رابط البيانات أولاً', 'warn');
+            return;
+        }
+        try {
+            const decoded = decodeCodeToPayload(raw);
+            if (decoded && decoded.kind === 'topstars5_class_v2' && Array.isArray(decoded.students)) {
+                decoded.students.forEach(s => applyDecodedStudentData(s, true));
+                document.getElementById('teacher-import-code-input').value = '';
+                playClapChime();
+                renderTeacherDashboard();
+                showToast(`تم دمج وتحديث ${decoded.students.length} من بيانات الطالبات في لوحة المعلمة`);
+                return;
+            }
+            const stu = applyDecodedStudentData(decoded, true);
+            if (!stu) return;
+            document.getElementById('teacher-import-code-input').value = '';
+            playClapChime();
+            renderTeacherDashboard();
+            showToast(`تمت إضافة وتحديث الطالبة ${stu.name} في لوحة المعلمة فوراً`);
+        } catch (err) {
+            playGentleBump();
+            showToast('رمز المشاركة غير صحيح، تأكدي من لصق الرمز كاملاً', 'warn');
+        }
+    }
+
+    function exportJSONBackup() {
+        const clsFilter = document.getElementById('teacher-class-select').value;
+        const rows = gatherAllStudentsForReport();
+        const filtered = clsFilter === 'ALL' ? rows : rows.filter(r => r.classSection === clsFilter);
+        const payload = {
+            platform: 'TOP STARS 5',
+            school: 'مدارس رواد الإبداع',
+            teacher: 'أ. ابتهال باوزير',
+            classFilter: clsFilter,
+            exportedAt: new Date().toISOString(),
+            students: filtered
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `TopStars5_Backup_${clsFilter}.json`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        playClapChime();
+        showToast('تم تصدير ملف النسخة الاحتياطية JSON بنجاح');
+    }
+
+    function importJSONFile(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            try {
+                const parsed = JSON.parse(String(e.target.result || '{}'));
+                const list = Array.isArray(parsed.students) ? parsed.students : (Array.isArray(parsed) ? parsed : [parsed]);
+                let count = 0;
+                list.forEach(item => {
+                    if (item && item.name) {
+                        applyDecodedStudentData(item, true);
+                        count++;
+                    }
+                });
+                if (count > 0) {
+                    playClapChime();
+                    renderTeacherDashboard();
+                    showToast(`تم استيراد ${count} سجل بنجاح إلى لوحة المعلمة`);
+                } else {
+                    showToast('لم يتم العثور على سجلات طالبات داخل الملف', 'warn');
                 }
-            };
+            } catch (err) {
+                playGentleBump();
+                showToast('تعذر قراءة ملف JSON، تأكدي من صحة صيغة الملف', 'warn');
+            }
+        };
+        reader.readAsText(file, 'utf-8');
+        event.target.value = '';
+    }
 
-            document.getElementById('bgm-toggle-btn').onclick = function() {
-                soundSystem.toggleBGM();
-            };
+    /* =======================================================================
+       14. INITIALIZATION & STATIC SVG HYDRATION
+    ======================================================================= */
+    function hydrateStaticGameIcons() {
+        document.getElementById('brand-logo-box').innerHTML = gameIcon('star');
+        document.getElementById('hud-star-icon').innerHTML = gameIcon('star');
+        document.getElementById('hud-gift-icon').innerHTML = gameIcon('gift');
 
-            document.getElementById('student-logout-btn').onclick = doLogout;
-            document.getElementById('teacher-logout-btn').onclick = doLogout;
+        document.getElementById('nav-icon-avatar').innerHTML = gameIcon('avatar');
+        document.getElementById('nav-icon-map').innerHTML = gameIcon('islandMap');
+        document.getElementById('nav-icon-dict').innerHTML = gameIcon('book');
+        document.getElementById('nav-icon-share').innerHTML = gameIcon('share');
+        document.getElementById('nav-icon-teacher').innerHTML = gameIcon('teacher');
+        document.getElementById('nav-icon-sound').innerHTML = gameIcon('sound');
 
-            document.getElementById('header-avatar').onclick = function() { switchTab('avatar'); };
-            document.getElementById('map-mini-avatar').onclick = function() { switchTab('avatar'); };
-            document.getElementById('studio-avatar-stage').onclick = jumpAvatar;
-            document.getElementById('random-avatar-btn').onclick = randomizeAvatar;
+        document.getElementById('icon-saved-folder').innerHTML = gameIcon('book');
+        document.getElementById('banner-gift-icon').innerHTML = gameIcon('gift');
+        document.getElementById('btn-icon-compass').innerHTML = gameIcon('compass');
+        document.getElementById('btn-icon-rocket').innerHTML = gameIcon('rocket');
+        document.getElementById('btn-icon-book').innerHTML = gameIcon('book');
+        document.getElementById('btn-icon-share-sm').innerHTML = gameIcon('share');
+        document.getElementById('btn-icon-bulb').innerHTML = gameIcon('bulb');
 
-            document.getElementById('tab-btn-map').onclick = function() { switchTab('map'); };
-            document.getElementById('tab-btn-avatar').onclick = function() { switchTab('avatar'); };
-            document.getElementById('tab-btn-review').onclick = function() { switchTab('review'); };
+        document.getElementById('diag-header-icon').innerHTML = gameIcon('compass');
+        document.getElementById('diag-trophy-icon').innerHTML = gameIcon('star');
+        document.getElementById('map-header-icon').innerHTML = gameIcon('islandMap');
+        document.getElementById('lock-banner-icon').innerHTML = gameIcon('lock');
+        document.getElementById('teacher-header-icon').innerHTML = gameIcon('teacher');
+        document.getElementById('pin-modal-icon').innerHTML = gameIcon('teacher');
+        document.getElementById('share-modal-header-icon').innerHTML = gameIcon('share');
 
-            document.getElementById('close-mission-btn').onclick = function() {
-                soundSystem.playClick();
-                document.getElementById('mission-modal').classList.add('hidden');
-            };
-            document.getElementById('close-fb-btn').onclick = function() {
-                soundSystem.playClick();
-                document.getElementById('feedback-modal').classList.add('hidden');
-            };
+        document.getElementById('banner-islands-strip').innerHTML = FIVE_ISLANDS_SPEC.map(s => `
+            <div class="${s.bg} border-2 border-[#1E293B] rounded-xl px-2.5 py-1.5 flex items-center gap-2">
+                <span class="w-6 h-6 shrink-0">${gameIcon(s.icon)}</span>
+                <span class="font-black text-xs text-[#1E293B] truncate">${s.title}</span>
+            </div>
+        `).join('');
+    }
 
-            document.getElementById('gen-76-btn').onclick = generate76CloudAccounts;
-            document.getElementById('add-single-student-btn').onclick = addSingleStudentCloud;
-            document.getElementById('copy-whatsapp-btn').onclick = copyAccountsForWhatsApp;
-            document.getElementById('print-cards-btn').onclick = function() {
-                soundSystem.playClick();
-                window.print();
-            };
+    window.addEventListener('DOMContentLoaded', () => {
+        hydrateStaticGameIcons();
+        loadAppState();
+
+        try {
+            const hashStr = window.location.hash || '';
+            const searchStr = window.location.search || '';
+            const combined = `${hashStr}&${searchStr}`;
+            const match = combined.match(/ts5_data=([^&#]+)/);
+            if (match && match[1]) {
+                const decoded = decodeCodeToPayload(decodeURIComponent(match[1]));
+                const imported = applyDecodedStudentData(decoded, false);
+                if (imported) {
+                    showToast(`تم استيراد بيانات الطالبة ${imported.name} بنجاح`);
+                }
+            }
+        } catch (err) {}
+
+        const stu = currentStudent();
+        if (stu) {
+            checkCalendarDailyUnlock(stu);
+            draftAvatar = JSON.parse(JSON.stringify(stu.avatar));
+            draftClassSection = stu.classSection;
+            selectedDayNumber = stu.unlockedDay || 1;
         }
 
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initAppBindings);
-        } else {
-            initAppBindings();
-        }
+        refreshTopBar();
+        renderSavedProfilesList();
+        renderAvatarScreen();
+    });
     </script>
 </body>
 </html>
