@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Little Star ✨ | شهادة فخر واعتزاز</title>
+    
+    <!-- استيراد خط تجوال (Tajawal) وأميري (Amiri) للعربية وخطوط إنجليزية أنيقة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- مكتبة html2canvas و jsPDF لتحميل الشهادة كصورة أو PDF بدقة عالية -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <!-- مكتبة Canvas Confetti للاحتفال وتطاير النجوم والقلوب -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        serifAr: ['Amiri', 'serif'],
+                        englishTitle: ['Playfair Display', 'serif'],
+                        englishScript: ['Great Vibes', 'cursive'],
+                    },
+                    colors: {
+                        softPink: '#FDF2F8',
+                        blushPink: '#FCE7F3',
+                        lavender: '#F3E8FF',
+                        deepPurple: '#6B21A8',
+                        royalViolet: '#7E22CE',
+                        roseAccent: '#DB2777',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #FDF2F8 0%, #F3E8FF 50%, #FCE7F3 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* حركات عائمة ناعمة للعناصر الزخرفية في الخلفية */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: floatSlow 7s ease-in-out 2s infinite;
+        }
+        .animate-twinkle {
+            animation: twinkle 3s ease-in-out infinite;
+        }
+        .animate-pop-in {
+            animation: popIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* تصميم إطار الشهادة الفاخر */
+        .certificate-frame {
+            background: radial-gradient(circle at top right, #FFF5F9 0%, #FFFFFF 45%, #FAF5FF 100%);
+            box-shadow: 0 20px 50px -12px rgba(126, 34, 206, 0.18), 0 0 0 1px rgba(219, 39, 119, 0.15);
+            position: relative;
+        }
+
+        .certificate-inner-border {
+            border: 2px solid #E9D5FF;
+            outline: 4px double #FBCFE8;
+            outline-offset: -10px;
+        }
+
+        /* تنسيقات خاصة بالطباعة لضمان خروج الشهادة في صفحة واحدة بشكل مثالي */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate-container, #certificate-container * {
+                visibility: visible;
+            }
+            #certificate-container {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 10px;
+                box-shadow: none !important;
+                background: white !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 flex flex-col justify-between selection:bg-pink-200 selection:text-purple-900">
+
+    <!-- عناصر زخرفية عائمة في الخلفية (ورود، نجوم، فراشات، قلوب) -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 no-print" aria-hidden="true">
+        <!-- نجمة علوية يمنى -->
+        <svg class="w-10 h-10 text-yellow-300 absolute top-10 right-8 animate-twinkle" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z"/>
+        </svg>
+        <!-- قلب وردي -->
+        <svg class="w-12 h-12 text-pink-300/60 absolute top-28 left-12 animate-float" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <!-- فراشة لافندر -->
+        <svg class="w-14 h-14 text-purple-300/60 absolute bottom-32 right-12 animate-float-delayed" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 10.5c-1.5-3.5-5.5-6.5-8.5-5.5-2.5.8-3 4.5-1.5 7 1.2 2 3.5 2.5 5.5 2-1.5 1.5-2 4-.5 5.5 1.5 1.5 4 .5 5-2 1 2.5 3.5 3.5 5 2 1.5-1.5 1-4-.5-5.5 2 .5 4.3 0 5.5-2 1.5-2.5 1-6.2-1.5-7-3-1-7 2-8.5 5.5z"/>
+        </svg>
+        <!-- لمعات -->
+        <svg class="w-8 h-8 text-purple-400/50 absolute bottom-20 left-16 animate-twinkle" style="animation-delay: 1s;" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+        </svg>
+        <div class="w-72 h-72 bg-pink-200/30 rounded-full blur-3xl -top-10 -left-10 absolute"></div>
+        <div class="w-96 h-96 bg-purple-200/30 rounded-full blur-3xl bottom-0 right-0 absolute"></div>
+    </div>
+
+    <!-- الشريط العلوي: زر الصوت الاحتفالي الاختياري (صامت افتراضياً) -->
+    <header class="relative z-10 w-full max-w-5xl mx-auto px-4 pt-5 flex justify-between items-center no-print">
+        <div class="flex items-center gap-2 bg-white/80 backdrop-blur-md px-4 py-2 rounded-full shadow-sm border border-pink-100">
+            <span class="text-lg">🌷</span>
+            <span class="font-bold text-purple-900 text-sm sm:text-base">نجمة الإنجليزية</span>
+        </div>
+
+        <button id="soundToggleBtn" onclick="toggleSound()" class="flex items-center gap-2 bg-white/80 hover:bg-white backdrop-blur-md px-4 py-2 rounded-full shadow-sm border border-purple-100 text-purple-800 text-xs sm:text-sm font-medium transition-all duration-300 cursor-pointer active:scale-95" title="تفعيل أو كتم الصوت الاحتفالي">
+            <span id="soundIcon">🔇</span>
+            <span id="soundLabel">الصوت الاحتفالي: مغلق</span>
+        </button>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="relative z-10 flex-grow flex items-center justify-center px-4 py-8">
+        
+        <!-- ========================================== -->
+        <!-- القسم الأول: واجهة إدخال الاسم (الواجهة الرئيسية) -->
+        <!-- ========================================== -->
+        <section id="welcome-section" class="w-full max-w-xl bg-white/85 backdrop-blur-xl rounded-3xl p-6 sm:p-10 shadow-xl border-2 border-white text-center animate-pop-in">
+            
+            <!-- أيقونة تاج / نجمة علوية -->
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-tr from-pink-100 to-purple-100 border-2 border-pink-200 shadow-inner mb-5 relative">
+                <span class="text-4xl">✨</span>
+                <span class="absolute -top-1 -right-1 text-xl animate-bounce">🦋</span>
+                <span class="absolute -bottom-1 -left-1 text-lg">🌸</span>
+            </div>
+
+            <!-- عنوان الموقع -->
+            <h1 class="font-englishTitle text-3xl sm:text-5xl font-bold bg-gradient-to-r from-purple-700 via-pink-600 to-purple-700 bg-clip-text text-transparent mb-3 tracking-wide" dir="ltr">
+                My Little Star ✨
+            </h1>
+
+            <!-- العبارة الترحيبية -->
+            <h2 class="text-xl sm:text-2xl font-extrabold text-purple-950 mb-3 leading-relaxed">
+                أهلاً بنجمتي الجميلة، لقد حان الوقت لتكتشفي رسالتكِ الخاصة!
+            </h2>
+
+            <!-- العبارة التحفيزية -->
+            <p class="text-gray-600 text-base sm:text-lg mb-8 leading-relaxed max-w-md mx-auto">
+                لكل نجمة حكاية من الاجتهاد والتميز، وهذه شهادتكِ التي تستحقينها بكل حب وفخر. 💖
+            </p>
+
+            <!-- نموذج إدخال اسم الطالبة -->
+            <form id="certificateForm" onsubmit="generateCertificate(event)" class="space-y-5 max-w-md mx-auto">
+                <div class="text-right">
+                    <label for="studentNameInput" class="block text-sm font-bold text-purple-900 mb-2 mr-2">
+                        اكتبي اسمكِ الجميل هنا يا نجمتي: ✨
+                    </label>
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="studentNameInput" 
+                            placeholder="مثال: سارة أحمد..." 
+                            autocomplete="off"
+                            class="w-full px-5 py-4 rounded-2xl bg-pink-50/70 border-2 border-purple-200 focus:border-pink-500 focus:bg-white focus:outline-none text-lg font-bold text-purple-950 placeholder-purple-300 text-center shadow-inner transition-all"
+                        >
+                    </div>
+                    <!-- رسالة تنبيه لطيفة في حال ترك الحقل فارغاً -->
+                    <p id="errorMessage" class="hidden text-pink-600 text-sm font-bold mt-2 text-center animate-bounce">
+                        🌸 من فضلكِ اكتبي اسمكِ الجميل أولاً لنصنع شهادتكِ!
+                    </p>
+                </div>
+
+                <button 
+                    type="submit" 
+                    class="w-full py-4 px-8 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-500 hover:from-pink-600 hover:via-purple-700 hover:to-indigo-600 text-white font-extrabold text-lg sm:text-xl shadow-lg shadow-purple-300/50 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 flex items-center justify-center gap-3 cursor-pointer"
+                >
+                    <span>اصنعي شهادتي</span>
+                    <span class="text-2xl">♡</span>
+                </button>
+            </form>
+
+            <!-- زخرفة سفلية لطيفة -->
+            <div class="mt-8 pt-5 border-t border-pink-100 flex items-center justify-center gap-4 text-sm text-purple-700/80 font-medium">
+                <span>🌷 تقدير</span>
+                <span>•</span>
+                <span>⭐ إبداع</span>
+                <span>•</span>
+                <span>🦋 فخر</span>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- القسم الثاني: عرض الشهادة وأدوات التحكم -->
+        <!-- ========================================== -->
+        <section id="certificate-section" class="hidden w-full max-w-4xl mx-auto animate-pop-in">
+            
+            <!-- رسالة التهنئة العلوية اللطيفة -->
+            <div class="text-center mb-6 no-print">
+                <div class="inline-block bg-white/90 backdrop-blur-md px-6 py-3 rounded-2xl shadow-md border border-pink-200">
+                    <p class="text-purple-900 font-bold text-base sm:text-lg flex items-center justify-center gap-2">
+                        <span>🌟</span>
+                        <span>هذه الشهادة صُنعت خصيصًا لكِ، لأنكِ نجمة تستحق التقدير</span>
+                        <span>🌟</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- إطار الشهادة القابل للتحميل والطباعة -->
+            <div id="certificate-container" class="certificate-frame rounded-3xl p-3 sm:p-6 mx-auto">
+                <div class="certificate-inner-border rounded-2xl p-6 sm:p-12 relative overflow-hidden">
+                    
+                    <!-- زخارف الزوايا داخل الشهادة (ورود ونجوم وفراشات SVG) -->
+                    <!-- زاوية علوية يمنى -->
+                    <div class="absolute top-3 right-3 text-pink-400/70 pointer-events-none">
+                        <svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 64 64" fill="none">
+                            <path d="M8 8C24 8 40 16 48 32C32 24 16 24 8 8Z" fill="#F9A8D4" fill-opacity="0.5"/>
+                            <path d="M8 8C8 24 16 40 32 48C24 32 24 16 8 8Z" fill="#D8B4FE" fill-opacity="0.5"/>
+                            <circle cx="14" cy="14" r="4" fill="#F472B6"/>
+                        </svg>
+                    </div>
+                    <!-- زاوية علوية يسرى -->
+                    <div class="absolute top-3 left-3 text-purple-400/70 pointer-events-none transform -scale-x-100">
+                        <svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 64 64" fill="none">
+                            <path d="M8 8C24 8 40 16 48 32C32 24 16 24 8 8Z" fill="#F9A8D4" fill-opacity="0.5"/>
+                            <path d="M8 8C8 24 16 40 32 48C24 32 24 16 8 8Z" fill="#D8B4FE" fill-opacity="0.5"/>
+                            <circle cx="14" cy="14" r="4" fill="#C084FC"/>
+                        </svg>
+                    </div>
+                    <!-- زاوية سفلية يمنى -->
+                    <div class="absolute bottom-3 right-3 text-pink-400/70 pointer-events-none transform -scale-y-100">
+                        <svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 64 64" fill="none">
+                            <path d="M8 8C24 8 40 16 48 32C32 24 16 24 8 8Z" fill="#F9A8D4" fill-opacity="0.5"/>
+                            <path d="M8 8C8 24 16 40 32 48C24 32 24 16 8 8Z" fill="#D8B4FE" fill-opacity="0.5"/>
+                            <circle cx="14" cy="14" r="4" fill="#F472B6"/>
+                        </svg>
+                    </div>
+                    <!-- زاوية سفلية يسرى -->
+                    <div class="absolute bottom-3 left-3 text-purple-400/70 pointer-events-none transform scale-x-[-1] scale-y-[-1]">
+                        <svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 64 64" fill="none">
+                            <path d="M8 8C24 8 40 16 48 32C32 24 16 24 8 8Z" fill="#F9A8D4" fill-opacity="0.5"/>
+                            <path d="M8 8C8 24 16 40 32 48C24 32 24 16 8 8Z" fill="#D8B4FE" fill-opacity="0.5"/>
+                            <circle cx="14" cy="14" r="4" fill="#C084FC"/>
+                        </svg>
+                    </div>
+
+                    <!-- محتوى الشهادة النصي -->
+                    <div class="text-center relative z-10 space-y-4 sm:space-y-5">
+                        
+                        <!-- أيقونة علوية -->
+                        <div class="flex justify-center items-center gap-3 text-2xl">
+                            <span>🌸</span>
+                            <span class="text-3xl">👑</span>
+                            <span>🌸</span>
+                        </div>
+
+                        <!-- العنوان الإنجليزي والعربي -->
+                        <div>
+                            <h2 class="font-englishTitle text-2xl sm:text-4xl font-bold text-purple-800 tracking-wider uppercase" dir="ltr">
+                                Certificate of Appreciation
+                            </h2>
+                            <div class="flex items-center justify-center gap-3 my-2">
+                                <span class="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-pink-400"></span>
+                                <span class="text-pink-500 text-sm">✨ 🦋 ✨</span>
+                                <span class="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-pink-400"></span>
+                            </div>
+                            <h3 class="font-serifAr text-2xl sm:text-3xl font-bold text-pink-600">
+                                شهادة شكر وتقدير
+                            </h3>
+                        </div>
+
+                        <!-- عبارة الإهداء -->
+                        <p class="text-base sm:text-lg font-bold text-purple-900 pt-1">
+                            تُقدّم بكل حب وفخر إلى طالبتي الجميلة:
+                        </p>
+
+                        <!-- اسم الطالبة بخط كبير وجميل في المنتصف -->
+                        <div class="py-3 px-6 my-2 inline-block min-w-[260px] sm:min-w-[380px] rounded-2xl bg-gradient-to-r from-pink-50 via-purple-50 to-pink-50 border border-pink-200/80 shadow-sm">
+                            <p id="displayStudentName" class="text-3xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-800 via-pink-600 to-purple-800 py-1 leading-normal">
+                                اسم الطالبة
+                            </p>
+                        </div>
+
+                        <!-- نص الرسالة التربوية الدافئة -->
+                        <div class="max-w-2xl mx-auto space-y-3 text-gray-700 text-sm sm:text-base md:text-lg leading-relaxed sm:leading-loose font-medium px-2">
+                            <p>
+                                أشكركِ من القلب على مشاركتكِ الفعّالة، وحضوركِ الجميل، واجتهادكِ طوال الفصل الدراسي.
+                            </p>
+                            <p>
+                                أفخر بكِ وبكل خطوة قطعتِها في رحلة تعلّمكِ، فقد كانت قراءتكِ رائعة، ومستواكِ في اللغة الإنجليزية جميلًا ومميزًا، ولمستُ فيكِ تطورًا وجهدًا يستحقان كل الثناء.
+                            </p>
+                            <p>
+                                كنتِ إضافة جميلة لحصتي، وكان لوجودكِ ومشاركاتكِ أثرٌ لطيف لا يُنسى.
+                            </p>
+                            <p>
+                                أحببتُ حماسكِ ومحاولاتكِ المستمرة، وأتمنى أن تواصلي التقدم، وأن تثقي دائمًا بقدراتكِ، فكل خطوة صغيرة تخطينها تقرّبكِ من نجاح أكبر.
+                            </p>
+                            <p class="font-bold text-purple-900">
+                                أنا فخورة بكِ، وسعيدة لأنكِ كنتِ جزءًا من رحلتي التعليمية هذا الفصل.
+                                <br>
+                                تذكّري دائمًا أنكِ قادرة على التعلّم والإبداع والتميّز.
+                            </p>
+                        </div>
+
+                        <!-- العبارة الإنجليزية التحفيزية -->
+                        <div class="pt-2">
+                            <p class="font-englishTitle italic text-xl sm:text-2xl font-bold text-pink-600" dir="ltr">
+                                ✨ Keep shining, my little star! ✨
+                            </p>
+                        </div>
+
+                        <!-- توقيع المعلمة -->
+                        <div class="pt-4 mt-4 border-t border-purple-100 flex flex-col sm:flex-row items-center justify-between max-w-xl mx-auto gap-4 px-4">
+                            <div class="text-center sm:text-right">
+                                <p class="text-xs sm:text-sm text-gray-500 font-medium">معلمتكِ المحبة:</p>
+                                <p class="font-serifAr text-xl sm:text-2xl font-bold text-purple-900 mt-0.5">
+                                    ابتهال باوزير 🌷
+                                </p>
+                            </div>
+
+                            <!-- ختم نجمة الإنجليزية الذهبي/البنفسجي -->
+                            <div class="w-20 h-20 rounded-full border-2 border-dashed border-pink-400 bg-gradient-to-br from-pink-50 to-purple-100 flex flex-col items-center justify-center shadow-inner transform -rotate-6">
+                                <span class="text-lg">⭐</span>
+                                <span class="font-englishTitle text-[10px] font-bold text-purple-800 leading-tight" dir="ltr">My Little<br>Star</span>
+                                <span class="text-[10px] text-pink-600 font-bold">2026</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- أزرار التحكم التفاعلية (تحميل PNG، PDF، طباعة، عودة) -->
+            <!-- ========================================== -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4 no-print">
+                
+                <!-- زر تحميل كصورة PNG -->
+                <button onclick="downloadAsPNG()" id="btnDownloadPNG" class="flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer">
+                    <span>🖼️</span>
+                    <span>تحميل كصورة (PNG)</span>
+                </button>
+
+                <!-- زر تحميل كملف PDF -->
+                <button onclick="downloadAsPDF()" id="btnDownloadPDF" class="flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer">
+                    <span>📄</span>
+                    <span>تحميل كملف (PDF)</span>
+                </button>
+
+                <!-- زر الطباعة -->
+                <button onclick="printCertificate()" class="flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-purple-50 text-purple-900 border-2 border-purple-200 font-bold shadow-sm hover:shadow transition-all active:scale-95 cursor-pointer">
+                    <span>🖨️</span>
+                    <span>طباعة الشهادة</span>
+                </button>
+
+                <!-- زر العودة وإدخال اسم طالبة أخرى -->
+                <button onclick="resetToHome()" class="flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-pink-100/80 hover:bg-pink-200/80 text-pink-900 font-bold transition-all active:scale-95 cursor-pointer">
+                    <span>🔄</span>
+                    <span>إدخال اسم طالبة أخرى</span>
+                </button>
+            </div>
+
+            <!-- إشعار حالة التحميل -->
+            <div id="statusToast" class="hidden fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-purple-900 text-white px-6 py-3 rounded-full shadow-xl text-sm font-bold z-50 flex items-center gap-2">
+                <span>✨</span>
+                <span id="statusToastText">جاري تجهيز شهادتكِ الجميلة...</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- التذييل (Footer) بالعبارة الختامية المطلوبة -->
+    <footer class="relative z-10 w-full text-center py-6 px-4 no-print">
+        <div class="max-w-2xl mx-auto bg-white/70 backdrop-blur-sm rounded-2xl py-3 px-6 border border-white shadow-sm">
+            <p class="text-purple-900 font-bold text-sm sm:text-base">
+                «شكرًا لأنكِ جعلتِ هذا الفصل أجمل، سأظل فخورة بكِ دائمًا» 💖✨
+            </p>
+        </div>
+    </footer>
+
+    <!-- المنطق البرمجي والتفاعلي -->
+    <script>
+        // حالة الصوت الاحتفالي (مغلق افتراضياً كما هو مطلوب)
+        let isSoundEnabled = false;
+        let audioCtx = null;
+
+        /**
+         * تفعيل أو إيقاف الصوت الاحتفالي الاختياري
+         */
+        function toggleSound() {
+            isSoundEnabled = !isSoundEnabled;
+            const icon = document.getElementById('soundIcon');
+            const label = document.getElementById('soundLabel');
+            
+            if (isSoundEnabled) {
+                icon.textContent = '🔔';
+                label.textContent = 'الصوت الاحتفالي: مفعّل';
+                // تهيئة AudioContext وتشغيل نغمة ترحيبية خفيفة للتأكيد
+                playCelebrationChime();
+            } else {
+                icon.textContent = '🔇';
+                label.textContent = 'الصوت الاحتفالي: مغلق';
+            }
+        }
+
+        /**
+         * توليد نغمة احتفالية ناعمة وسحرية باستخدام Web Audio API بدون ملفات خارجية
+         */
+        function playCelebrationChime() {
+            if (!isSoundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                // نوتات موسيقية متناغمة تشبه بريق النجوم (C5, E5, G5, B5, C6)
+                const notes = [523.25, 659.25, 783.99, 987.77, 1046.50];
+                const now = audioCtx.currentTime;
+
+                notes.forEach((freq, index) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + index * 0.11);
+                    
+                    gain.gain.setValueAtTime(0.001, now + index * 0.11);
+                    gain.gain.exponentialRampToValueAtTime(0.15, now + index * 0.11 + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + index * 0.11 + 0.6);
+                    
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    
+                    osc.start(now + index * 0.11);
+                    osc.stop(now + index * 0.11 + 0.65);
+                });
+            } catch (e) {
+                console.warn('تعذر تشغيل الصوت:', e);
+            }
+        }
+
+        /**
+         * إطلاق تأثير النجوم والقلوب واللمعات المتطايرة
+         */
+        function triggerCelebrationStars() {
+            if (typeof confetti !== 'function') return;
+
+            const colors = ['#F472B6', '#C084FC', '#FBBF24', '#F9A8D4', '#E879F9'];
+            
+            // دفعة أولى من المنتصف
+            confetti({
+                particleCount: 70,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: colors,
+                shapes: ['star', 'circle'],
+                scalar: 1.2
+            });
+
+            // دفعتان من اليمين واليسار بعد لحظة قصيرة
+            setTimeout(() => {
+                confetti({
+                    particleCount: 40,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors,
+                    shapes: ['star']
+                });
+                confetti({
+                    particleCount: 40,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors,
+                    shapes: ['star']
+                });
+            }, 250);
+        }
+
+        /**
+         * إنشاء الشهادة وعرضها عند إدخال اسم الطالبة
+         */
+        function generateCertificate(event) {
+            event.preventDefault();
+            
+            const input = document.getElementById('studentNameInput');
+            const errorMsg = document.getElementById('errorMessage');
+            const studentName = input.value.trim();
+
+            if (!studentName) {
+                errorMsg.classList.remove('hidden');
+                input.focus();
+                return;
+            }
+
+            errorMsg.classList.add('hidden');
+            
+            // وضع اسم الطالبة في الشهادة
+            document.getElementById('displayStudentName').textContent = studentName;
+
+            // التبديل من واجهة الإدخال إلى واجهة الشهادة
+            document.getElementById('welcome-section').classList.add('hidden');
+            const certSection = document.getElementById('certificate-section');
+            certSection.classList.remove('hidden');
+
+            // التمرير لأعلى الصفحة بسلاسة
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // تشغيل النجوم الاحتفالية والصوت (إذا كان مفعلاً)
+            triggerCelebrationStars();
+            playCelebrationChime();
+        }
+
+        /**
+         * العودة إلى الواجهة الرئيسية لإدخال اسم طالبة أخرى
+         */
+        function resetToHome() {
+            document.getElementById('certificate-section').classList.add('hidden');
+            document.getElementById('welcome-section').classList.remove('hidden');
+            const input = document.getElementById('studentNameInput');
+            input.value = '';
+            input.focus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * إظهار رسالة حالة مؤقتة أثناء التحميل
+         */
+        function showToast(message) {
+            const toast = document.getElementById('statusToast');
+            const text = document.getElementById('statusToastText');
+            text.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        /**
+         * تحميل الشهادة كصورة PNG عالية الدقة
+         */
+        async function downloadAsPNG() {
+            const certElement = document.getElementById('certificate-container');
+            const studentName = document.getElementById('displayStudentName').textContent.trim() || 'نجمتي';
+            
+            showToast('جاري حفظ الشهادة كصورة عالية الجودة... 🖼️');
+
+            try {
+                const canvas = await html2canvas(certElement, {
+                    scale: 2.5, // دقة عالية للوضوح
+                    useCORS: true,
+                    backgroundColor: '#FFFFFF',
+                    logging: false
+                });
+
+                const link = document.createElement('a');
+                link.download = `شهادة-نجمة-الإنجليزية-${studentName}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                
+                showToast('تم تحميل صورتكِ بنجاح! 🌟');
+            } catch (error) {
+                console.error('خطأ أثناء تصدير الصورة:', error);
+                showToast('حدث خطأ بسيط، يمكنكِ استخدام زر الطباعة بدلاً من ذلك 🌸');
+            }
+        }
+
+        /**
+         * تحميل الشهادة كملف PDF منسق بمقاس A4 أفقي
+         */
+        async function downloadAsPDF() {
+            const certElement = document.getElementById('certificate-container');
+            const studentName = document.getElementById('displayStudentName').textContent.trim() || 'نجمتي';
+            
+            showToast('جاري تجهيز ملف الـ PDF الخاص بكِ... 📄');
+
+            try {
+                const canvas = await html2canvas(certElement, {
+                    scale: 2.5,
+                    useCORS: true,
+                    backgroundColor: '#FFFFFF',
+                    logging: false
+                });
+
+                const imgData = canvas.toDataURL('image/png');
+                const { jsPDF } = window.jspdf;
+                
+                // حساب أبعاد الشهادة لتتناسب تماماً مع صفحة PDF دون قص أو تشويه
+                const imgWidth = canvas.width;
+                const imgHeight = canvas.height;
+                const orientation = imgWidth > imgHeight ? 'l' : 'p';
+                
+                const pdf = new jsPDF({
+                    orientation: orientation,
+                    unit: 'px',
+                    format: [imgWidth, imgHeight]
+                });
+
+                pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
+                pdf.save(`شهادة-شكر-وتقدير-${studentName}.pdf`);
+                
+                showToast('تم تحميل ملف PDF بنجاح! 💖');
+            } catch (error) {
+                console.error('خطأ أثناء تصدير PDF:', error);
+                showToast('حدث خطأ بسيط، جربي التحميل كصورة أو الطباعة 🌸');
+            }
+        }
+
+        /**
+         * طباعة الشهادة مباشرة
+         */
+        function printCertificate() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
